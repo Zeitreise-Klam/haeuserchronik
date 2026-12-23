@@ -443,14 +443,10 @@ html2canvas: {
     };
 
     try {
-        alert("PDF-Erstellung beginnt!");
-
 		await html2pdf()
 			.set(optionen)
 			.from(inhalt)
 			.save();
-	
-        alert("PDF wurde erfolgreich erstellt!");
 
     } catch (fehler) {
         console.error("PDF-Fehler:", fehler);
