@@ -178,11 +178,11 @@ L.marker([48.227266, 14.785529])
 
     <!-- Foto -->
 	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 22_01.jpg"
+		<img src="fotos/Klam 22_01.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 22_02.jpg"
+		<img src="fotos/Klam 22_02.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
@@ -251,12 +251,11 @@ L.marker([48.227266, 14.785529])
     </table>
 
 	</div> <!-- Ende PDF-Inhalt -->
-<!--
-	<button onclick="alert('Button funktioniert!'); erstellePDF(this)"
+
+	<button onclick="erstellePDF(this)"
 		style="margin-top:12px; padding:7px 14px; cursor:pointer;">
 		PDF erstellen
 	</button>
--->	
 `);
 
 // --------------------------------
@@ -280,11 +279,11 @@ L.marker([48.225726, 14.783860])
 
     <!-- Foto -->
 	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 13_01.jpg"
+		<img src="fotos/Klam 13_01.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 13_02.jpg"
+		<img src="fotos/Klam 13_02.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
@@ -400,22 +399,12 @@ function schliesseGross() {
 // PDF aus Haus-Popup erstellen
 // --------------------------------
 
-function erstellePDF_test(button) {
-    alert("Die Funktion erstellePDF wurde aufgerufen!");
-}
-
-
 async function erstellePDF(button) {
 
     var inhalt = button.parentElement.querySelector(".pdf-inhalt");
 
-    if (!inhalt) {
-        alert("PDF-Inhalt nicht gefunden!");
-        return;
-    }
-
-    if (typeof html2pdf === "undefined") {
-        alert("PDF-Bibliothek nicht geladen!");
+    if (!inhalt || typeof html2pdf === "undefined") {
+        console.warn("PDF-Inhalt oder PDF-Bibliothek nicht gefunden.");
         return;
     }
 
@@ -428,12 +417,12 @@ async function erstellePDF(button) {
             quality: 0.95
         },
 
-html2canvas: {
-    scale: 2,
-    useCORS: false,
-    allowTaint: true,
-    logging: true
-},
+        html2canvas: {
+            scale: 2,
+            useCORS: false,
+            allowTaint: true,
+            logging: false
+        },
 
         jsPDF: {
             unit: 'mm',
@@ -443,14 +432,13 @@ html2canvas: {
     };
 
     try {
-		await html2pdf()
-			.set(optionen)
-			.from(inhalt)
-			.save();
+        await html2pdf()
+            .set(optionen)
+            .from(inhalt)
+            .save();
 
     } catch (fehler) {
         console.error("PDF-Fehler:", fehler);
-        alert("Fehler bei d. PDF-Erstellung:\n" + fehler.message);
     }
 }
 </script>
