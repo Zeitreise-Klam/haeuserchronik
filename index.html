@@ -446,32 +446,6 @@ async function erstellePDF(button) {
         await html2pdf()
             .set(optionen)
             .from(inhalt)
-            .toPdf()
-            .get('pdf')
-            .then(function(pdf) {
-
-                // Dezentes Wasserzeichen auf jeder PDF-Seite
-                var anzahlSeiten = pdf.internal.getNumberOfPages();
-                var seitenBreite = pdf.internal.pageSize.getWidth();
-                var seitenHoehe = pdf.internal.pageSize.getHeight();
-
-                for (var seite = 1; seite <= anzahlSeiten; seite++) {
-                    pdf.setPage(seite);
-                    pdf.setTextColor(225, 225, 225);
-                    pdf.setFontSize(25);
-                    pdf.setFont('helvetica', 'bold');
-
-                    pdf.text(
-                        'Digitale Häuserchronik',
-                        seitenBreite / 2,
-                        seitenHoehe / 2,
-                        {
-                            angle: -35,
-                            align: 'center'
-                        }
-                    );
-                }
-            })
             .save();
 
     } catch (fehler) {
