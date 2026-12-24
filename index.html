@@ -435,7 +435,7 @@ async function erstellePDF(button) {
     kopie.style.maxHeight = "none";
     kopie.style.overflow = "visible";
 
-    // Besitzer-Tabelle in normale Textzeilen umwandeln
+    // Besitzer-Tabelle für PDF dreispaltig aufbereiten
     var ueberschriften = kopie.querySelectorAll("h4");
 
     ueberschriften.forEach(function(h4) {
@@ -461,21 +461,27 @@ async function erstellePDF(button) {
 
             var neueZeile = document.createElement("div");
 
-            neueZeile.style.display = "grid";
-            neueZeile.style.gridTemplateColumns =
-                "30% 45% 25%";
+            neueZeile.style.display = "flex";
+            neueZeile.style.width = "100%";
             neueZeile.style.padding = "3px 6px";
+            neueZeile.style.boxSizing = "border-box";
             neueZeile.style.borderBottom = "1px solid #cccccc";
 
             if (index === 0) {
-                neueZeile.style.background = "#eeeeee";
+                neueZeile.style.backgroundColor = "#eeeeee";
                 neueZeile.style.fontWeight = "bold";
             }
 
-            zellen.forEach(function(zelle) {
+            var breiten = ["30%", "45%", "25%"];
 
-                var text = document.createElement("div");
-                text.textContent = zelle.textContent.trim();
+            zellen.forEach(function(zelle, i) {
+
+                var text = document.createElement("span");
+                text.textContent = zelle.innerText.trim();
+                text.style.display = "inline-block";
+                text.style.width = breiten[i] || "25%";
+                text.style.flexShrink = "0";
+
                 neueZeile.appendChild(text);
 
             });
