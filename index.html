@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Haus und Hof4</title>
+<title>Haus und Hof5</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -36,6 +36,7 @@ html, body { height:100%; margin:0; }
 
 <!-- PDF Bibliothek einbinden -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
 <script>
@@ -405,75 +406,267 @@ function schliesseGross() {
 // --------------------------------
 // PDF aus Haus-Popup erstellen neu
 // --------------------------------
+
+
 async function erstellePDF(button) {
 
     var inhalt = button.parentElement.querySelector(".pdf-inhalt");
 
-    if (!inhalt || typeof html2pdf === "undefined") {
-        console.warn("PDF-Inhalt oder PDF-Bibliothek nicht gefunden.");
+    if (!inhalt || !window.jspdf) {
+        console.error("PDF-Inhalt oder jsPDF nicht gefunden.");
         return;
     }
 
-    // Ursprüngliche Formatierung sichern
-    var alterStyle = inhalt.getAttribute("style");
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const breite = 210;
+    const hoehe = 297;
+    const rand = 18;
+    const nutzBreite = breite - 2 * rand;
+
+    var y = 30;
+
+    // Kopfzeile
+    function kopfzeile() {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(10);
+        pdf.text("DIGITALE HÄUSERCHRONIK – KLAM", rand, 13);
+        pdf.setDrawColor(160);
+        pdf.line(rand, 18, breite - rand, 18);
+    }
+
+    // Neue Seite
+    function neueSeite() {
+        pdf.addPage();
+        y = 30;
+        kopfzeile();
+    }
+
+    // Platz prüfen
+    function platzPruefen(bedarf) {
+        if (y + bedarf > hoehe - 22) {
+            neueSeite();
+        }
+    }
+
+    // Text ausgeben
+    function textAusgeben(text, x, maxBreite, groesse, fett) {
+
+        pdf.setFont("helvetica", fett ? "bold" : "normal");
+        pdf.setFontSize(groesse);
+
+        var zeilen = pdf.splitTextToSize(
+            String(text),
+            maxBreite
+        );
+
+        pdf.text(zeilen, x, y);
+        y += zeilen.length * (groesse * 0.42) + 2;
+    }
+
+    // Tabellen ausgeben
+    function tabelleAusgeben(tabelle) {
+
+        var zeilen = Array.from(tabelle.rows);
+
+        if (!zeilen.length) return;
+
+        var spalten = zeilen[0].cells.length;
+
+        var spaltenBreiten = spalten === 3
+            ? [35, 105, 34]
+            : [48, 126];
+
+        zeilen.forEach(function(zeile, index) {
+
+            var zellen = Array.from(zeile.cells).map(function(zelle) {
+                return zelle.textContent.trim().replace(/\s+/g, " ");
+            });
+
+            pdf.setFontSize(9);
+
+            var umbruch = zellen.map(function(wert, i) {
+                return pdf.splitTextToSize(
+                    wert,
+                    spaltenBreiten[i] - 4
+                );
+            });
+
+            var maxZeilen = Math.max(
+                ...umbruch.map(function(a) {
+                    return a.length;
+                })
+            );
+
+            var zellenHoehe = maxZeilen * 4.5 + 4;
+
+            platzPruefen(zellenHoehe);
+
+            var x = rand;
+
+            zellen.forEach(function(wert, i) {
+
+                if (index === 0 && zeile.cells[i].tagName === "TH") {
+                    pdf.setFillColor(235, 235, 235);
+                    pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe, "F");
+                    pdf.setFont("helvetica", "bold");
+                } else {
+                    pdf.setFont("helvetica", "normal");
+                }
+
+                pdf.setDrawColor(190);
+                pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe);
+
+                pdf.text(
+                    umbruch[i],
+                    x + 2,
+                    y + 0.5
+                );
+
+                x += spaltenBreiten[i];
+            });
+
+            y += zellenHoehe;
+        });
+
+        y += 5;
+    }
+
+    // Bilder aus dem Popup übernehmen
+    async function bilderAusgeben(container) {
+
+        var bilder = Array.from(container.querySelectorAll("img"));
+
+        if (!bilder.length) return;
+
+        var x = rand;
+        var bildBreite = bilder.length > 1 ? 82 : 120;
+        var abstand = 7;
+
+        for (const bild of bilder) {
+
+            if (!bild.complete) {
+                await new Promise(function(resolve) {
+                    bild.onload = resolve;
+                    bild.onerror = resolve;
+                });
+            }
+
+            if (!bild.naturalWidth) continue;
+
+            var faktor = Math.min(
+                bildBreite / bild.naturalWidth,
+                48 / bild.naturalHeight
+            );
+
+            var w = bild.naturalWidth * faktor;
+            var h = bild.naturalHeight * faktor;
+
+            platzPruefen(h + 8);
+
+            var canvas = document.createElement("canvas");
+            canvas.width = bild.naturalWidth;
+            canvas.height = bild.naturalHeight;
+
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(bild, 0, 0);
+
+            var daten = canvas.toDataURL("image/jpeg", 0.9);
+
+            pdf.addImage(daten, "JPEG", x, y, w, h);
+
+            x += bildBreite + abstand;
+        }
+
+        y += 55;
+    }
 
     try {
 
-        // Scrollbegrenzung des Leaflet-Popups aufheben
-        inhalt.style.maxHeight = "none";
-        inhalt.style.height = "auto";
-        inhalt.style.overflow = "visible";
-        inhalt.style.display = "block";
+        kopfzeile();
 
-        // Browser die neue Darstellung berechnen lassen
-        await new Promise(function(resolve) {
-            requestAnimationFrame(function() {
-                requestAnimationFrame(resolve);
-            });
-        });
+        // Titel
+        var titel = inhalt.querySelector("h3");
 
-        var optionen = {
-            margin: 10,
-            filename: "Hauschronik.pdf",
+        if (titel) {
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(15);
 
-            image: {
-                type: "jpeg",
-                quality: 0.95
-            },
+            var titelZeilen = pdf.splitTextToSize(
+                titel.textContent.trim(),
+                nutzBreite
+            );
 
-            html2canvas: {
-                scale: 2,
-                useCORS: false,
-                allowTaint: true,
-                logging: true
-            },
+            pdf.text(titelZeilen, rand, y);
+            y += titelZeilen.length * 7 + 5;
+        }
 
-            jsPDF: {
-                unit: "mm",
-                format: "a4",
-                orientation: "portrait"
+        // Inhalt in der ursprünglichen Reihenfolge verarbeiten
+        for (const element of Array.from(inhalt.children)) {
+
+            if (element.tagName === "DIV") {
+                await bilderAusgeben(element);
             }
-        };
 
-        await html2pdf()
-            .set(optionen)
-            .from(inhalt)
-            .save();
+            else if (element.tagName === "H4") {
+                platzPruefen(12);
+
+                y += 2;
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(11);
+                pdf.text(element.textContent.trim(), rand, y);
+
+                y += 5;
+            }
+
+            else if (element.tagName === "TABLE") {
+                tabelleAusgeben(element);
+            }
+
+            else if (element.tagName === "HR") {
+                y += 2;
+                pdf.setDrawColor(180);
+                pdf.line(rand, y, breite - rand, y);
+                y += 5;
+            }
+        }
+
+        // Fußzeile auf allen Seiten
+        var seiten = pdf.internal.getNumberOfPages();
+
+        for (var i = 1; i <= seiten; i++) {
+
+            pdf.setPage(i);
+
+            pdf.setDrawColor(160);
+            pdf.line(rand, hoehe - 15, breite - rand, hoehe - 15);
+
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(8);
+
+            pdf.text(
+                "Digitale Häuserchronik Klam",
+                rand,
+                hoehe - 9
+            );
+
+            pdf.text(
+                "Seite " + i,
+                breite - rand,
+                hoehe - 9,
+                { align: "right" }
+            );
+        }
+
+        pdf.save("Hauschronik.pdf");
 
     } catch (fehler) {
-
         console.error("PDF-Fehler:", fehler);
-
-    } finally {
-
-        // Ursprüngliche Formatierung wiederherstellen
-        if (alterStyle === null) {
-            inhalt.removeAttribute("style");
-        } else {
-            inhalt.setAttribute("style", alterStyle);
-        }
+        alert("Fehler bei der PDF-Erstellung. Bitte Konsole prüfen.");
     }
 }
+
 </script>
 
 </body>
