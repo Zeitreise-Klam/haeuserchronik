@@ -23,6 +23,7 @@ html, body { height:100%; margin:0; }
     border-radius: 4px;
     padding: 3px 6px;
 }
+
 /* Popup-Darstellung auf Smartphones */
 @media (max-width: 600px) {
 
@@ -48,6 +49,7 @@ html, body { height:100%; margin:0; }
         height: auto;
     }
 }
+
 </style>
 
 </head>
@@ -429,10 +431,8 @@ function schliesseGross() {
 
 
 // --------------------------------
-// PDF aus Haus-Popup erstellen neu
+// PDF erstellen
 // --------------------------------
-
-
 async function erstellePDF(button) {
 
     var inhalt = button.parentElement.querySelector(".pdf-inhalt");
@@ -545,8 +545,8 @@ async function erstellePDF(button) {
             );
 
 			var schriftGroesse = 8;
-			var zeilenAbstand = 3.8;
-			var zellenHoehe = maxZeilen * zeilenAbstand + 3;
+			var zeilenAbstand = 3.4;
+			var zellenHoehe = maxZeilen * zeilenAbstand + 2;
 
             platzPruefen(zellenHoehe);
 
@@ -566,7 +566,7 @@ async function erstellePDF(button) {
                 pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe);
 
 				var textHoehe = umbruch[i].length * zeilenAbstand;
-				var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 3;
+				var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 2;
 
 				pdf.text(
 					umbruch[i],
@@ -709,6 +709,52 @@ async function erstellePDF(button) {
 				{ align: "right" }
 			);
 		}
+
+		// --------------------------------
+		// Abkürzungsverzeichnis
+		// --------------------------------
+
+		var abkListe = [
+			["TG", "Theresianisches Gültbuch"],
+			["JL", "Josefinisches Lagebuch"],
+			["AGB", "Altes Grundbuch"],
+			["GB", "Grundbuch"],
+			["HS", "Herrschaft"],
+			["NÖLA", "Niederösterreichisches Landesarchiv"],
+			["OÖLA", "Oberösterreichisches Landesarchiv"],
+			["StB", "Steuerbuch"],
+			["nb", "nicht bekannt"]
+		];
+
+		// Platz für Abkürzungen und Fußzeile reservieren
+		var abkHoehe = 7 + abkListe.length * 4;
+
+		if (y + abkHoehe > hoehe - 22) {
+			neueSeite();
+		}
+
+		y = hoehe - 22 - abkHoehe;
+
+		pdf.setFont("helvetica", "bold");
+		pdf.setFontSize(9);
+		pdf.text("Abkürzungen", rand, y);
+
+		y += 5;
+
+		pdf.setFont("helvetica", "normal");
+		pdf.setFontSize(7.5);
+
+		abkListe.forEach(function(eintrag) {
+
+			pdf.setFont("helvetica", "bold");
+			pdf.text(eintrag[0], rand, y);
+
+			pdf.setFont("helvetica", "normal");
+			pdf.text(eintrag[1], rand + 22, y);
+
+			y += 4;
+		});
+
 
         pdf.save("Hauschronik.pdf");
 
