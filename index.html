@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Haus und Hof5</title>
+<title>Haus- und Hofchronik</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -427,14 +427,34 @@ async function erstellePDF(button) {
 
     var y = 30;
 
-    // Kopfzeile
-    function kopfzeile() {
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(10);
-        pdf.text("DIGITALE HÄUSERCHRONIK – KLAM", rand, 13);
-        pdf.setDrawColor(160);
-        pdf.line(rand, 18, breite - rand, 18);
-    }
+	// Kopfzeile
+	function kopfzeile() {
+
+		pdf.setFont("helvetica", "bold");
+		pdf.setFontSize(10);
+
+		pdf.text(
+			"DIGITALE HÄUSERCHRONIK",
+			rand,
+			13
+		);
+
+		// Aktuelles Datum rechts
+		pdf.setFont("helvetica", "normal");
+		pdf.setFontSize(9);
+
+		var datum = new Date().toLocaleDateString("de-AT");
+
+		pdf.text(
+			datum,
+			breite - rand,
+			13,
+			{ align: "right" }
+		);
+
+		pdf.setDrawColor(160);
+		pdf.line(rand, 18, breite - rand, 18);
+	}
 
     // Neue Seite
     function neueSeite() {
@@ -484,7 +504,7 @@ async function erstellePDF(button) {
                 return zelle.textContent.trim().replace(/\s+/g, " ");
             });
 
-            pdf.setFontSize(9);
+            pdf.setFontSize(8);
 
             var umbruch = zellen.map(function(wert, i) {
                 return pdf.splitTextToSize(
@@ -499,7 +519,9 @@ async function erstellePDF(button) {
                 })
             );
 
-            var zellenHoehe = maxZeilen * 4.5 + 4;
+			var schriftGroesse = 8;
+			var zeilenAbstand = 3.8;
+			var zellenHoehe = maxZeilen * zeilenAbstand + 3;
 
             platzPruefen(zellenHoehe);
 
@@ -518,11 +540,15 @@ async function erstellePDF(button) {
                 pdf.setDrawColor(190);
                 pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe);
 
-                pdf.text(
-                    umbruch[i],
-                    x + 2,
-                    y + 0.5
-                );
+				var textHoehe = umbruch[i].length * zeilenAbstand;
+				var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 3;
+
+				pdf.text(
+					umbruch[i],
+					x + 2,
+					textStart,
+					{ baseline: "middle" }
+				);
 
                 x += spaltenBreiten[i];
             });
@@ -632,32 +658,32 @@ async function erstellePDF(button) {
             }
         }
 
-        // Fußzeile auf allen Seiten
-        var seiten = pdf.internal.getNumberOfPages();
+		// Fußzeile auf allen Seiten
+		var seiten = pdf.internal.getNumberOfPages();
 
-        for (var i = 1; i <= seiten; i++) {
+		for (var i = 1; i <= seiten; i++) {
 
-            pdf.setPage(i);
+			pdf.setPage(i);
 
-            pdf.setDrawColor(160);
-            pdf.line(rand, hoehe - 15, breite - rand, hoehe - 15);
+			pdf.setDrawColor(160);
+			pdf.line(rand, hoehe - 15, breite - rand, hoehe - 15);
 
-            pdf.setFont("helvetica", "normal");
-            pdf.setFontSize(8);
+			pdf.setFont("helvetica", "normal");
+			pdf.setFontSize(8);
 
-            pdf.text(
-                "Digitale Häuserchronik Klam",
-                rand,
-                hoehe - 9
-            );
+			pdf.text(
+				"Digitale Häuserchronik © Wolfgang Kampelmüller",
+				rand,
+				hoehe - 9
+			);
 
-            pdf.text(
-                "Seite " + i,
-                breite - rand,
-                hoehe - 9,
-                { align: "right" }
-            );
-        }
+			pdf.text(
+				"Seite " + i + " von " + seiten,
+				breite - rand,
+				hoehe - 9,
+				{ align: "right" }
+			);
+		}
 
         pdf.save("Hauschronik.pdf");
 
