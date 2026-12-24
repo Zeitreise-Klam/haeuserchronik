@@ -272,6 +272,7 @@ L.marker([48.225726, 14.783860])
 })
 
 .bindPopup(`
+	<div class="pdf-inhalt">
     <!-- Titel -->
     <h3 style="margin:5px 0 10px 0;">
         Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)
@@ -350,6 +351,10 @@ L.marker([48.225726, 14.783860])
             <td style="padding:2px 6px;">1778</td>			
         </tr>
     </table>
+	</div>
+	<button onclick="erstellePDF(this)">
+		PDF erstellen
+	</button>	
 `);
 
 
