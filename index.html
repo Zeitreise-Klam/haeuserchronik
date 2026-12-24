@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Haus und Hof1</title>
+<title>Haus und Hof2</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -403,9 +403,8 @@ function schliesseGross() {
 
 
 // --------------------------------
-// PDF aus Haus-Popup erstellen
+// PDF aus Haus-Popup erstellen neu
 // --------------------------------
-
 async function erstellePDF(button) {
 
     var inhalt = button.parentElement.querySelector(".pdf-inhalt");
@@ -415,39 +414,116 @@ async function erstellePDF(button) {
         return;
     }
 
-    var optionen = {
-        margin: 10,
-        filename: 'Hauschronik.pdf',
+    // Eigenständige Kopie des Inhalts erstellen
+    var kopie = inhalt.cloneNode(true);
 
-        image: {
-            type: 'jpeg',
-            quality: 0.95
-        },
+    kopie.style.width = "760px";
+    kopie.style.maxWidth = "760px";
+    kopie.style.maxHeight = "none";
+    kopie.style.height = "auto";
+    kopie.style.overflow = "visible";
+    kopie.style.boxSizing = "border-box";
+    kopie.style.padding = "20px";
+    kopie.style.background = "white";
+    kopie.style.color = "black";
 
-        html2canvas: {
-            scale: 2,
-            useCORS: false,
-            allowTaint: true,
-            logging: false
-        },
+    // Außerhalb des Karten-Popups anzeigen
+    kopie.style.position = "fixed";
+    kopie.style.left = "0";
+    kopie.style.top = "0";
+    kopie.style.zIndex = "999999";
+    kopie.style.pointerEvents = "none";
 
-        jsPDF: {
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait'
-        }
-    };
+    document.body.appendChild(kopie);
 
     try {
-        await html2pdf()
+
+        // Warten, bis Bilder geladen sind
+        var bilder = Array.from(kopie.querySelectorAll("img"));
+
+        await Promise.all(bilder.map(function(bild) {
+            if (bild.complete) return Promise.resolve();
+
+            return new Promise(function(resolve) {
+                bild.onload = resolve;
+                bild.onerror = resolve;
+            });
+        }));
+
+        var optionen = {
+            margin: 10,
+            filename: "Hauschronik.pdf",
+
+            image: {
+                type: "jpeg",
+                quality: 0.95
+            },
+
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                logging: false,
+                windowWidth: 800
+            },
+
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            },
+
+            pagebreak: {
+                mode: ["css", "legacy"],
+                avoid: ["tr"]
+            }
+        };
+
+        // PDF erzeugen
+        var pdf = await html2pdf()
             .set(optionen)
-            .from(inhalt)
-            .save();
+            .from(kopie)
+            .toPdf()
+            .get("pdf");
+
+        // Wasserzeichen auf jeder Seite
+        var anzahlSeiten = pdf.internal.getNumberOfPages();
+
+        var seitenBreite = pdf.internal.pageSize.getWidth();
+        var seitenHoehe = pdf.internal.pageSize.getHeight();
+
+        for (var seite = 1; seite <= anzahlSeiten; seite++) {
+
+            pdf.setPage(seite);
+
+            pdf.setTextColor(225, 225, 225);
+            pdf.setFontSize(25);
+            pdf.setFont("helvetica", "bold");
+
+            pdf.text(
+                "Digitale Häuserchronik",
+                seitenBreite / 2,
+                seitenHoehe / 2,
+                {
+                    angle: -35,
+                    align: "center"
+                }
+            );
+        }
+
+        pdf.save("Hauschronik.pdf");
 
     } catch (fehler) {
+
         console.error("PDF-Fehler:", fehler);
+
+    } finally {
+
+        // Temporäre Kopie wieder entfernen
+        kopie.remove();
     }
 }
+
 </script>
 
 </body>
