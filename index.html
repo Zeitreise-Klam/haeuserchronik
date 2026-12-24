@@ -423,10 +423,10 @@ async function erstellePDF(button) {
     var container = document.createElement("div");
     var kopie = inhalt.cloneNode(true);
 
-    // Kopie außerhalb des Leaflet-Popups erzeugen
     container.style.position = "absolute";
-    container.style.left = "-10000px";
+    container.style.left = "0";
     container.style.top = "0";
+    container.style.zIndex = "-1";
     container.style.background = "#ffffff";
     container.style.width = inhalt.getBoundingClientRect().width + "px";
     container.style.overflow = "visible";
@@ -435,15 +435,68 @@ async function erstellePDF(button) {
     kopie.style.maxHeight = "none";
     kopie.style.overflow = "visible";
 
+    // Besitzer-Tabelle in normale Textzeilen umwandeln
+    var ueberschriften = kopie.querySelectorAll("h4");
+
+    ueberschriften.forEach(function(h4) {
+
+        if (h4.textContent.trim() !== "Besitzer") return;
+
+        var tabelle = h4.nextElementSibling;
+
+        if (!tabelle || tabelle.tagName !== "TABLE") return;
+
+        var zeilen = Array.from(tabelle.querySelectorAll("tr"));
+        var ersatz = document.createElement("div");
+
+        ersatz.style.marginTop = "5px";
+        ersatz.style.fontSize = "12px";
+        ersatz.style.lineHeight = "1.5";
+
+        zeilen.forEach(function(zeile, index) {
+
+            var zellen = Array.from(
+                zeile.querySelectorAll("th, td")
+            );
+
+            var neueZeile = document.createElement("div");
+
+            neueZeile.style.display = "grid";
+            neueZeile.style.gridTemplateColumns =
+                "30% 45% 25%";
+            neueZeile.style.padding = "3px 6px";
+            neueZeile.style.borderBottom = "1px solid #cccccc";
+
+            if (index === 0) {
+                neueZeile.style.background = "#eeeeee";
+                neueZeile.style.fontWeight = "bold";
+            }
+
+            zellen.forEach(function(zelle) {
+
+                var text = document.createElement("div");
+                text.textContent = zelle.textContent.trim();
+                neueZeile.appendChild(text);
+
+            });
+
+            ersatz.appendChild(neueZeile);
+
+        });
+
+        tabelle.replaceWith(ersatz);
+
+    });
+
     container.appendChild(kopie);
     document.body.appendChild(container);
 
     var optionen = {
         margin: 10,
-        filename: 'Hauschronik.pdf',
+        filename: "Hauschronik.pdf",
 
         image: {
-            type: 'jpeg',
+            type: "jpeg",
             quality: 0.95
         },
 
@@ -451,32 +504,30 @@ async function erstellePDF(button) {
             scale: 2,
             useCORS: false,
             allowTaint: true,
-            logging: false,
-            windowWidth: Math.max(
-                document.documentElement.clientWidth,
-                kopie.scrollWidth
-            )
+            logging: false
         },
 
         jsPDF: {
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait'
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait"
         }
     };
 
     try {
 
-        // Warten, bis alle Bilder geladen sind
+        // Bilder laden lassen
         var bilder = Array.from(kopie.querySelectorAll("img"));
 
         await Promise.all(bilder.map(function(img) {
+
             if (img.complete) return Promise.resolve();
 
             return new Promise(function(resolve) {
                 img.onload = resolve;
                 img.onerror = resolve;
             });
+
         }));
 
         // PDF erzeugen
@@ -484,10 +535,11 @@ async function erstellePDF(button) {
             .set(optionen)
             .from(kopie)
             .toPdf()
-            .get('pdf');
+            .get("pdf");
 
-        // Wasserzeichen auf jeder PDF-Seite
+        // Wasserzeichen auf jeder Seite
         var anzahlSeiten = pdf.internal.getNumberOfPages();
+
         var seitenBreite = pdf.internal.pageSize.getWidth();
         var seitenHoehe = pdf.internal.pageSize.getHeight();
 
@@ -496,21 +548,20 @@ async function erstellePDF(button) {
             pdf.setPage(seite);
             pdf.setTextColor(225, 225, 225);
             pdf.setFontSize(25);
-            pdf.setFont('helvetica', 'bold');
+            pdf.setFont("helvetica", "bold");
 
             pdf.text(
-                'Digitale Häuserchronik',
+                "Digitale Häuserchronik",
                 seitenBreite / 2,
                 seitenHoehe / 2,
                 {
                     angle: -35,
-                    align: 'center'
+                    align: "center"
                 }
             );
         }
 
-        // PDF speichern
-        pdf.save('Hauschronik.pdf');
+        pdf.save("Hauschronik.pdf");
 
     } catch (fehler) {
 
@@ -518,7 +569,6 @@ async function erstellePDF(button) {
 
     } finally {
 
-        // Temporäre Kopie wieder entfernen
         container.remove();
 
     }
