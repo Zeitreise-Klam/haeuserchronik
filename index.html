@@ -420,35 +420,7 @@ async function erstellePDF(button) {
         return;
     }
 
-    // Original vollständig kopieren
-    var container = document.createElement("div");
-    var kopie = inhalt.cloneNode(true);
-
-    container.style.position = "fixed";
-    container.style.left = "0";
-    container.style.top = "0";
-    container.style.zIndex = "99999";
-    container.style.background = "#ffffff";
-    container.style.width =
-        inhalt.getBoundingClientRect().width + "px";
-    container.style.overflow = "visible";
-
-    kopie.style.width = "100%";
-    kopie.style.height = "auto";
-    kopie.style.maxHeight = "none";
-    kopie.style.overflow = "visible";
-    kopie.style.background = "#ffffff";
-
-    // Beide Tabellen vollständig erhalten
-    kopie.querySelectorAll("table").forEach(function(tabelle) {
-        tabelle.style.width = "100%";
-        tabelle.style.borderCollapse = "collapse";
-        tabelle.style.overflow = "visible";
-    });
-
-    container.appendChild(kopie);
-    document.body.appendChild(container);
-
+    // Originalinhalt direkt verwenden
     var optionen = {
         margin: 10,
         filename: "Hauschronik.pdf",
@@ -463,27 +435,30 @@ async function erstellePDF(button) {
             useCORS: false,
             allowTaint: true,
             logging: false,
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: container.scrollWidth,
-            windowHeight: container.scrollHeight
+            backgroundColor: "#ffffff"
         },
 
         jsPDF: {
             unit: "mm",
             format: "a4",
             orientation: "portrait"
+        },
+
+        pagebreak: {
+            mode: ["css", "legacy"]
         }
     };
 
     try {
 
-        // Bilder laden lassen
-        var bilder = Array.from(kopie.querySelectorAll("img"));
+        // Bilder abwarten
+        var bilder = Array.from(inhalt.querySelectorAll("img"));
 
         await Promise.all(bilder.map(function(img) {
 
-            if (img.complete) return Promise.resolve();
+            if (img.complete && img.naturalWidth > 0) {
+                return Promise.resolve();
+            }
 
             return new Promise(function(resolve) {
                 img.onload = resolve;
@@ -492,10 +467,10 @@ async function erstellePDF(button) {
 
         }));
 
-        // PDF vollständig erzeugen
+        // PDF direkt aus dem sichtbaren Popup erzeugen
         var pdf = await html2pdf()
             .set(optionen)
-            .from(kopie)
+            .from(inhalt)
             .toPdf()
             .get("pdf");
 
@@ -528,10 +503,6 @@ async function erstellePDF(button) {
     } catch (fehler) {
 
         console.error("PDF-Fehler:", fehler);
-
-    } finally {
-
-        container.remove();
 
     }
 }
