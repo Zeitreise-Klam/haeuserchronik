@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Haus und Hof3</title>
+<title>Haus und Hof4</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -414,40 +414,66 @@ async function erstellePDF(button) {
         return;
     }
 
-    var optionen = {
-        margin: 10,
-        filename: "Hauschronik.pdf",
-
-        image: {
-            type: "jpeg",
-            quality: 0.95
-        },
-
-        html2canvas: {
-            scale: 2,
-            useCORS: false,
-            allowTaint: true,
-            logging: true
-        },
-
-        jsPDF: {
-            unit: "mm",
-            format: "a4",
-            orientation: "portrait"
-        }
-    };
+    // Ursprüngliche Formatierung sichern
+    var alterStyle = inhalt.getAttribute("style");
 
     try {
+
+        // Scrollbegrenzung des Leaflet-Popups aufheben
+        inhalt.style.maxHeight = "none";
+        inhalt.style.height = "auto";
+        inhalt.style.overflow = "visible";
+        inhalt.style.display = "block";
+
+        // Browser die neue Darstellung berechnen lassen
+        await new Promise(function(resolve) {
+            requestAnimationFrame(function() {
+                requestAnimationFrame(resolve);
+            });
+        });
+
+        var optionen = {
+            margin: 10,
+            filename: "Hauschronik.pdf",
+
+            image: {
+                type: "jpeg",
+                quality: 0.95
+            },
+
+            html2canvas: {
+                scale: 2,
+                useCORS: false,
+                allowTaint: true,
+                logging: true
+            },
+
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            }
+        };
+
         await html2pdf()
             .set(optionen)
             .from(inhalt)
             .save();
 
     } catch (fehler) {
+
         console.error("PDF-Fehler:", fehler);
+
+    } finally {
+
+        // Ursprüngliche Formatierung wiederherstellen
+        if (alterStyle === null) {
+            inhalt.removeAttribute("style");
+        } else {
+            inhalt.setAttribute("style", alterStyle);
+        }
     }
 }
-
 </script>
 
 </body>
