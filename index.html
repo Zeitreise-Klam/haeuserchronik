@@ -437,6 +437,9 @@ async function erstellePDF(button) {
 
     // Besitzer-Tabelle für PDF dreispaltig aufbereiten
     // Besitzer-Tabelle für PDF neu aufbauen
+    // Besitzer-Daten vor dem Entfernen auslesen
+    var besitzerDaten = [];
+
     var ueberschriften = kopie.querySelectorAll("h4");
 
     ueberschriften.forEach(function(h4) {
@@ -449,49 +452,25 @@ async function erstellePDF(button) {
 
         var zeilen = Array.from(tabelle.querySelectorAll("tr"));
 
-        var ersatz = document.createElement("table");
-
-        ersatz.style.width = "100%";
-        ersatz.style.tableLayout = "fixed";
-        ersatz.style.borderCollapse = "collapse";
-        ersatz.style.fontSize = "12px";
-        ersatz.style.color = "#000000";
-        ersatz.style.marginTop = "5px";
-
-        zeilen.forEach(function(zeile, index) {
-
-            var neueZeile = ersatz.insertRow();
+        zeilen.forEach(function(zeile) {
 
             var zellen = Array.from(
                 zeile.querySelectorAll("th, td")
             );
 
-            zellen.forEach(function(zelle, i) {
-
-                var neueZelle = neueZeile.insertCell();
-
-                neueZelle.textContent =
-                    zelle.textContent.trim();
-
-                neueZelle.style.padding = "4px 6px";
-                neueZelle.style.borderBottom =
-                    "1px solid #cccccc";
-                neueZelle.style.textAlign = "left";
-                neueZelle.style.width =
-                    ["30%", "45%", "25%"][i] || "25%";
-
-                if (index === 0) {
-                    neueZelle.style.backgroundColor = "#eeeeee";
-                    neueZelle.style.fontWeight = "bold";
-                }
-
-            });
-
-            neueZeile.style.pageBreakInside = "avoid";
+            besitzerDaten.push(
+                zellen.map(function(zelle) {
+                    return zelle.textContent.trim();
+                })
+            );
 
         });
 
-        tabelle.replaceWith(ersatz);
+        // Alte Tabelle aus PDF-Kopie entfernen
+        tabelle.remove();
+
+        // Überschrift ebenfalls entfernen
+        h4.remove();
 
     });
 
@@ -543,6 +522,48 @@ async function erstellePDF(button) {
             .from(kopie)
             .toPdf()
             .get("pdf");
+
+        // Besitzer direkt in die PDF schreiben
+        if (besitzerDaten.length > 0) {
+
+            var y = 245;
+
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(11);
+
+            pdf.text("Besitzer", 10, y);
+
+            y += 7;
+
+            besitzerDaten.forEach(function(zeile, index) {
+
+                pdf.setFont(
+                    "helvetica",
+                    index === 0 ? "bold" : "normal"
+                );
+
+                pdf.setFontSize(9);
+
+                if (index === 0) {
+                    pdf.setFillColor(238, 238, 238);
+                    pdf.rect(10, y - 4, 190, 7, "F");
+                }
+
+                pdf.text(zeile[0] || "", 12, y);
+                pdf.text(zeile[1] || "", 70, y);
+                pdf.text(zeile[2] || "", 165, y);
+
+                pdf.setDrawColor(210, 210, 210);
+                pdf.line(10, y + 3, 200, y + 3);
+
+                y += 7;
+
+            });
+
+        }
+
+
+
 
         // Wasserzeichen auf jeder Seite
         var anzahlSeiten = pdf.internal.getNumberOfPages();
