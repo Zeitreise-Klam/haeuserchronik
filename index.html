@@ -436,6 +436,7 @@ async function erstellePDF(button) {
     kopie.style.overflow = "visible";
 
     // Besitzer-Tabelle für PDF dreispaltig aufbereiten
+    // Besitzer-Tabelle für PDF neu aufbauen
     var ueberschriften = kopie.querySelectorAll("h4");
 
     ueberschriften.forEach(function(h4) {
@@ -447,46 +448,46 @@ async function erstellePDF(button) {
         if (!tabelle || tabelle.tagName !== "TABLE") return;
 
         var zeilen = Array.from(tabelle.querySelectorAll("tr"));
-        var ersatz = document.createElement("div");
 
-        ersatz.style.marginTop = "5px";
+        var ersatz = document.createElement("table");
+
+        ersatz.style.width = "100%";
+        ersatz.style.tableLayout = "fixed";
+        ersatz.style.borderCollapse = "collapse";
         ersatz.style.fontSize = "12px";
-        ersatz.style.lineHeight = "1.5";
+        ersatz.style.color = "#000000";
+        ersatz.style.marginTop = "5px";
 
         zeilen.forEach(function(zeile, index) {
+
+            var neueZeile = ersatz.insertRow();
 
             var zellen = Array.from(
                 zeile.querySelectorAll("th, td")
             );
 
-            var neueZeile = document.createElement("div");
-
-            neueZeile.style.display = "flex";
-            neueZeile.style.width = "100%";
-            neueZeile.style.padding = "3px 6px";
-            neueZeile.style.boxSizing = "border-box";
-            neueZeile.style.borderBottom = "1px solid #cccccc";
-
-            if (index === 0) {
-                neueZeile.style.backgroundColor = "#eeeeee";
-                neueZeile.style.fontWeight = "bold";
-            }
-
-            var breiten = ["30%", "45%", "25%"];
-
             zellen.forEach(function(zelle, i) {
 
-                var text = document.createElement("span");
-                text.textContent = zelle.innerText.trim();
-                text.style.display = "inline-block";
-                text.style.width = breiten[i] || "25%";
-                text.style.flexShrink = "0";
+                var neueZelle = neueZeile.insertCell();
 
-                neueZeile.appendChild(text);
+                neueZelle.textContent =
+                    zelle.textContent.trim();
+
+                neueZelle.style.padding = "4px 6px";
+                neueZelle.style.borderBottom =
+                    "1px solid #cccccc";
+                neueZelle.style.textAlign = "left";
+                neueZelle.style.width =
+                    ["30%", "45%", "25%"][i] || "25%";
+
+                if (index === 0) {
+                    neueZelle.style.backgroundColor = "#eeeeee";
+                    neueZelle.style.fontWeight = "bold";
+                }
 
             });
 
-            ersatz.appendChild(neueZeile);
+            neueZeile.style.pageBreakInside = "avoid";
 
         });
 
