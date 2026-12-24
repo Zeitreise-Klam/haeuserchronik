@@ -168,7 +168,6 @@ L.marker([48.227266, 14.785529])
 	offset: [0, 0], 
 	className: "haus-label"
 })
-
 .bindPopup(`
     <div class="pdf-inhalt">
 
@@ -179,11 +178,11 @@ L.marker([48.227266, 14.785529])
 
     <!-- Foto -->
 	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 22_01.jpg"
+		<img src="fotos/Klam 22_01.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 22_02.jpg"
+		<img src="fotos/Klam 22_02.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
@@ -273,8 +272,6 @@ L.marker([48.225726, 14.783860])
 })
 
 .bindPopup(`
-	<div class="pdf-inhalt">
-
     <!-- Titel -->
     <h3 style="margin:5px 0 10px 0;">
         Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)
@@ -282,11 +279,11 @@ L.marker([48.225726, 14.783860])
 
     <!-- Foto -->
 	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 13_01.jpg"
+		<img src="fotos/Klam 13_01.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 13_02.jpg"
+		<img src="fotos/Klam 13_02.jpg"
 			 onclick="zeigeGross(this.src)"
 			 style="width:130px; max-width:100%; cursor:zoom-in;"
 			 title="Zum Vergrößern anklicken">
@@ -353,13 +350,6 @@ L.marker([48.225726, 14.783860])
             <td style="padding:2px 6px;">1778</td>			
         </tr>
     </table>
-	
-    </div> <!-- Ende PDF-Inhalt -->
-
-    <button onclick="erstellePDF(this)"
-        style="margin-top:12px; padding:7px 14px; cursor:pointer;">
-        PDF erstellen
-    </button>
 `);
 
 
@@ -406,37 +396,17 @@ function schliesseGross() {
 
 
 // --------------------------------
-// PDF aus Haus-Popup
-// außerhalb des Popups erzeugen
+// PDF aus Haus-Popup erstellen
 // --------------------------------
 
 async function erstellePDF(button) {
 
-    var popup = button.closest(".leaflet-popup-content");
-    var inhalt = popup ? popup.querySelector(".pdf-inhalt") : null;
+    var inhalt = button.parentElement.querySelector(".pdf-inhalt");
 
     if (!inhalt || typeof html2pdf === "undefined") {
         console.warn("PDF-Inhalt oder PDF-Bibliothek nicht gefunden.");
         return;
     }
-
-    var container = document.createElement("div");
-    var kopie = inhalt.cloneNode(true);
-
-    // Kopie außerhalb des Leaflet-Popups erzeugen
-    container.style.position = "absolute";
-    container.style.left = "-10000px";
-    container.style.top = "0";
-    container.style.background = "#ffffff";
-    container.style.width = inhalt.getBoundingClientRect().width + "px";
-    container.style.overflow = "visible";
-
-    kopie.style.width = "100%";
-    kopie.style.maxHeight = "none";
-    kopie.style.overflow = "visible";
-
-    container.appendChild(kopie);
-    document.body.appendChild(container);
 
     var optionen = {
         margin: 10,
@@ -451,11 +421,7 @@ async function erstellePDF(button) {
             scale: 2,
             useCORS: false,
             allowTaint: true,
-            logging: false,
-            windowWidth: Math.max(
-                document.documentElement.clientWidth,
-                kopie.scrollWidth
-            )
+            logging: false
         },
 
         jsPDF: {
@@ -466,64 +432,15 @@ async function erstellePDF(button) {
     };
 
     try {
-
-        // Warten, bis alle Bilder geladen sind
-        var bilder = Array.from(kopie.querySelectorAll("img"));
-
-        await Promise.all(bilder.map(function(img) {
-            if (img.complete) return Promise.resolve();
-
-            return new Promise(function(resolve) {
-                img.onload = resolve;
-                img.onerror = resolve;
-            });
-        }));
-
-        // PDF erzeugen
-        var pdf = await html2pdf()
+        await html2pdf()
             .set(optionen)
-            .from(kopie)
-            .toPdf()
-            .get('pdf');
-
-        // Wasserzeichen auf jeder PDF-Seite
-        var anzahlSeiten = pdf.internal.getNumberOfPages();
-        var seitenBreite = pdf.internal.pageSize.getWidth();
-        var seitenHoehe = pdf.internal.pageSize.getHeight();
-
-        for (var seite = 1; seite <= anzahlSeiten; seite++) {
-
-            pdf.setPage(seite);
-            pdf.setTextColor(225, 225, 225);
-            pdf.setFontSize(25);
-            pdf.setFont('helvetica', 'bold');
-
-            pdf.text(
-                'Digitale Häuserchronik',
-                seitenBreite / 2,
-                seitenHoehe / 2,
-                {
-                    angle: -35,
-                    align: 'center'
-                }
-            );
-        }
-
-        // PDF speichern
-        pdf.save('Hauschronik.pdf');
+            .from(inhalt)
+            .save();
 
     } catch (fehler) {
-
         console.error("PDF-Fehler:", fehler);
-
-    } finally {
-
-        // Temporäre Kopie wieder entfernen
-        container.remove();
-
     }
 }
-
 </script>
 
 </body>
