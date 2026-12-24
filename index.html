@@ -467,6 +467,7 @@ async function erstellePDF(button) {
         });
 
         // Alte Tabelle aus PDF-Kopie entfernen
+		console.log("Ausgelesene Besitzer:", besitzerDaten);
         tabelle.remove();
 
         // Überschrift ebenfalls entfernen
@@ -526,7 +527,7 @@ async function erstellePDF(button) {
         // Besitzer direkt in die PDF schreiben
         if (besitzerDaten.length > 0) {
 
-            var y = 245;
+            var y = 220;
 
             pdf.setFont("helvetica", "bold");
             pdf.setFontSize(11);
