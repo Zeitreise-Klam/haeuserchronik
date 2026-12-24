@@ -406,7 +406,8 @@ function schliesseGross() {
 
 
 // --------------------------------
-// PDF aus Haus-Popup erstellen
+// PDF aus Haus-Popup
+// außerhalb des Popups erzeugen
 // --------------------------------
 
 async function erstellePDF(button) {
@@ -418,6 +419,24 @@ async function erstellePDF(button) {
         console.warn("PDF-Inhalt oder PDF-Bibliothek nicht gefunden.");
         return;
     }
+
+    var container = document.createElement("div");
+    var kopie = inhalt.cloneNode(true);
+
+    // Kopie außerhalb des Leaflet-Popups erzeugen
+    container.style.position = "absolute";
+    container.style.left = "-10000px";
+    container.style.top = "0";
+    container.style.background = "#ffffff";
+    container.style.width = inhalt.getBoundingClientRect().width + "px";
+    container.style.overflow = "visible";
+
+    kopie.style.width = "100%";
+    kopie.style.maxHeight = "none";
+    kopie.style.overflow = "visible";
+
+    container.appendChild(kopie);
+    document.body.appendChild(container);
 
     var optionen = {
         margin: 10,
@@ -432,7 +451,11 @@ async function erstellePDF(button) {
             scale: 2,
             useCORS: false,
             allowTaint: true,
-            logging: false
+            logging: false,
+            windowWidth: Math.max(
+                document.documentElement.clientWidth,
+                kopie.scrollWidth
+            )
         },
 
         jsPDF: {
@@ -443,41 +466,64 @@ async function erstellePDF(button) {
     };
 
     try {
-        await html2pdf()
+
+        // Warten, bis alle Bilder geladen sind
+        var bilder = Array.from(kopie.querySelectorAll("img"));
+
+        await Promise.all(bilder.map(function(img) {
+            if (img.complete) return Promise.resolve();
+
+            return new Promise(function(resolve) {
+                img.onload = resolve;
+                img.onerror = resolve;
+            });
+        }));
+
+        // PDF erzeugen
+        var pdf = await html2pdf()
             .set(optionen)
-            .from(inhalt)
+            .from(kopie)
             .toPdf()
-            .get('pdf')
-            .then(function(pdf) {
+            .get('pdf');
 
-                // Dezentes Wasserzeichen auf jeder PDF-Seite
-                var anzahlSeiten = pdf.internal.getNumberOfPages();
-                var seitenBreite = pdf.internal.pageSize.getWidth();
-                var seitenHoehe = pdf.internal.pageSize.getHeight();
+        // Wasserzeichen auf jeder PDF-Seite
+        var anzahlSeiten = pdf.internal.getNumberOfPages();
+        var seitenBreite = pdf.internal.pageSize.getWidth();
+        var seitenHoehe = pdf.internal.pageSize.getHeight();
 
-                for (var seite = 1; seite <= anzahlSeiten; seite++) {
-                    pdf.setPage(seite);
-                    pdf.setTextColor(225, 225, 225);
-                    pdf.setFontSize(25);
-                    pdf.setFont('helvetica', 'bold');
+        for (var seite = 1; seite <= anzahlSeiten; seite++) {
 
-                    pdf.text(
-                        'Digitale Häuserchronik',
-                        seitenBreite / 2,
-                        seitenHoehe / 2,
-                        {
-                            angle: -35,
-                            align: 'center'
-                        }
-                    );
+            pdf.setPage(seite);
+            pdf.setTextColor(225, 225, 225);
+            pdf.setFontSize(25);
+            pdf.setFont('helvetica', 'bold');
+
+            pdf.text(
+                'Digitale Häuserchronik',
+                seitenBreite / 2,
+                seitenHoehe / 2,
+                {
+                    angle: -35,
+                    align: 'center'
                 }
-            })
-            .save();
+            );
+        }
+
+        // PDF speichern
+        pdf.save('Hauschronik.pdf');
 
     } catch (fehler) {
+
         console.error("PDF-Fehler:", fehler);
+
+    } finally {
+
+        // Temporäre Kopie wieder entfernen
+        container.remove();
+
     }
 }
+
 </script>
 
 </body>
