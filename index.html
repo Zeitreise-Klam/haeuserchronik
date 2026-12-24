@@ -23,6 +23,31 @@ html, body { height:100%; margin:0; }
     border-radius: 4px;
     padding: 3px 6px;
 }
+/* Popup-Darstellung auf Smartphones */
+@media (max-width: 600px) {
+
+    .leaflet-popup-content-wrapper {
+        width: 88vw;
+        max-width: 88vw;
+    }
+
+    .leaflet-popup-content {
+        width: auto !important;
+        max-width: none !important;
+        margin: 12px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .leaflet-popup {
+        max-width: 92vw !important;
+    }
+
+    .leaflet-popup-content img {
+        max-width: 100%;
+        height: auto;
+    }
+}
 </style>
 
 </head>
