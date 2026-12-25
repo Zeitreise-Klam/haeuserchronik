@@ -185,208 +185,133 @@ function abk(kuerzel) {
 }
 
 // --------------------------------
-// Erste Hausmarkierung Klam 22
+// Häuser aus haeuser.json laden
 // --------------------------------
 
-L.marker([48.227266, 14.785529])
-.addTo(karte)
-.bindTooltip("Seilerhaus", {
-    permanent: true, 
-	direction: "right", 
-	offset: [0, 0], 
-	className: "haus-label"
-})
-.bindPopup(`
+function htmlSicher(wert) {
+    return String(wert == null ? "" : wert)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function zelle(text, fett) {
+    return `<tr>
+        <td style="padding:2px 4px;${fett ? "font-weight:bold;" : ""}">${text}</td>
+    </tr>`;
+}
+
+function erstelleHausPopup(haus) {
+    const bilder = (haus.bilder || []).map(function(bild) {
+        const pfad = "Fotos/" + bild.dateiname;
+        return `<img src="${htmlSicher(pfad)}"
+            onclick="zeigeGross(this.src)"
+            style="width:130px; max-width:100%; cursor:zoom-in;"
+            title="Zum Vergrößern anklicken"
+            alt="${htmlSicher(bild.beschreibung || bild.dateiname)}">`;
+    }).join("");
+
+    const pfarre = htmlSicher(haus.pfarre);
+    const pfarreAnzeige = pfarre.includes("Klam")
+        ? pfarre.replace(/Klam/g,
+            '<a href="https://de.wikipedia.org/wiki/Pfarrkirche_Klam" target="_blank">Klam</a>')
+        : pfarre;
+
+    const hausdaten = [
+        ["Adresse:", haus.adresse],
+        ["Gemeinde:", haus.gemeinde],
+        ["Bezirk:", haus.bezirk],
+        [abk("HS") + " / Amt:", haus.herrschaft_amt],
+        ["Pfarre:", pfarreAnzeige],
+        ["Adresse alt:", haus.adresse_alt]
+    ].map(function(e) {
+        return `<tr>
+            <td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
+            <td style="padding:2px 4px;">${e[1] || ""}</td>
+        </tr>`;
+    }).join("");
+
+    const besitzer = (haus.besitzer || []).map(function(e) {
+        return `<tr>
+            <td style="padding:2px 6px;">${e.quelle ? abk(htmlSicher(e.quelle)) : ""}</td>
+            <td style="padding:2px 6px;">${htmlSicher(e.name)}</td>
+            <td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
+        </tr>`;
+    }).join("");
+
+    return `
     <div class="pdf-inhalt">
+        <h3 style="margin:5px 0 10px 0;">${htmlSicher(haus.historische_bezeichnungen || haus.hausname)}</h3>
 
-    <!-- Titel -->
-    <h3 style="margin:5px 0 10px 0;">
-        Sailerhaus (AGB), Seilerhaus (JL), Seilerwerkstatt (TG)
-    </h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            ${bilder}
+        </div>
 
-    <!-- Foto -->
-	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 22_01.jpg"
-			 onclick="zeigeGross(this.src)"
-			 style="width:130px; max-width:100%; cursor:zoom-in;"
-			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 22_02.jpg"
-			 onclick="zeigeGross(this.src)"
-			 style="width:130px; max-width:100%; cursor:zoom-in;"
-			 title="Zum Vergrößern anklicken">
-	</div>
-	
-    <!-- Tabelle Haus -->
-    <h4 style="margin:10px 0 3px 0;">Hausdaten</h4>
+        <h4 style="margin:10px 0 3px 0;">Hausdaten</h4>
+        <table style="width:100%; border-collapse:collapse; line-height:1.2;">
+            ${hausdaten}
+        </table>
 
-    <table style="width:100%; border-collapse:collapse; line-height:1.2;">
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Adresse:</td>
-            <td style="padding:2px 4px;">Klam 22</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Gemeinde:</td>
-            <td style="padding:2px 4px;">Klam</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Bezirk:</td>
-            <td style="padding:2px 4px;">Perg</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">${abk("HS")} / Amt:</td>
-            <td style="padding:2px 4px;">Klam Markt</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Pfarre:</td>
-            <td style="padding:2px 4px;">
-			Saxen, ab 1784
-			<a href="https://de.wikipedia.org/wiki/Pfarrkirche_Klam"
-			   target="_blank">Klam</a>
-			</td>
-        </tr>
-		<tr>
-            <td style="padding:2px 4px; font-weight:bold;">Adresse alt:</td>
-            <td style="padding:2px 4px;"></td>
-        </tr>
-    </table>
+        <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
 
-    <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
-
-    <!-- Tabelle Besitzer -->
-    <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
-
-    <table style="width:100%; border-collapse:collapse; line-height:1.2;">
-        <tr style="background:#eeeeee;">
-            <th style="padding:3px 6px; text-align:left;">Quelle</th>
-            <th style="padding:3px 6px; text-align:left;">Besitzer</th>
-			<th style="padding:3px 6px; text-align:left;">Jahr</th>
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("TG")}</td>
-            <td style="padding:2px 6px;">Welßer Thomas</td>
-            <td style="padding:2px 6px;">${abk("nb")}</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("JL")}</td>
-            <td style="padding:2px 6px;">Steindl Anton</td>
-            <td style="padding:2px 6px;">${abk("nb")}</td>			
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("AGB")}</td>
-            <td style="padding:2px 6px;">Staindl Anton</td>
-            <td style="padding:2px 6px;">1781</td>			
-        </tr>
-    </table>
-
-	</div> <!-- Ende PDF-Inhalt -->
-
-	<button onclick="erstellePDF(this)"
-		style="margin-top:12px; padding:7px 14px; cursor:pointer;">
-		PDF erstellen
-	</button>
-`);
-
-// --------------------------------
-// Zweite Hausmarkierung Klam 13
-// --------------------------------
-L.marker([48.225726, 14.783860])
-.addTo(karte)
-
-.bindTooltip("Bachwirt", {
-    permanent: true,
-    direction: "right",
-    offset: [0, 0],
-    className: "haus-label"
-})
-
-.bindPopup(`
-	<div class="pdf-inhalt">
-	
-    <!-- Titel -->
-    <h3 style="margin:5px 0 10px 0;">
-        Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)
-    </h3>
-
-    <!-- Foto -->
-	<div style="display:flex; gap:10px; flex-wrap:wrap;">
-		<img src="Fotos/Klam 13_01.jpg"
-			 onclick="zeigeGross(this.src)"
-			 style="width:130px; max-width:100%; cursor:zoom-in;"
-			 title="Zum Vergrößern anklicken">
-		<img src="Fotos/Klam 13_02.jpg"
-			 onclick="zeigeGross(this.src)"
-			 style="width:130px; max-width:100%; cursor:zoom-in;"
-			 title="Zum Vergrößern anklicken">
-	</div>
-	
-    <!-- Tabelle Haus -->
-    <h4 style="margin:10px 0 3px 0;">Hausdaten</h4>
-
-    <table style="width:100%; border-collapse:collapse; line-height:1.2;">
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Adresse:</td>
-            <td style="padding:2px 4px;">Klam 13</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Gemeinde:</td>
-            <td style="padding:2px 4px;">Klam</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Bezirk:</td>
-            <td style="padding:2px 4px;">Perg</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">${abk("HS")} / Amt:</td>
-            <td style="padding:2px 4px;">Klam Markt</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 4px; font-weight:bold;">Pfarre:</td>
-            <td style="padding:2px 4px;">
-			Saxen, ab 1784
-			<a href="https://de.wikipedia.org/wiki/Pfarrkirche_Klam"
-			   target="_blank">Klam</a>
-			</td>
-        </tr>
-		<tr>
-            <td style="padding:2px 4px; font-weight:bold;">Adresse alt:</td>
-            <td style="padding:2px 4px;"></td>
-        </tr>
-    </table>
-
-    <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
-
-    <!-- Tabelle Besitzer -->
-    <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
-
-    <table style="width:100%; border-collapse:collapse; line-height:1.2;">
-        <tr style="background:#eeeeee;">
-            <th style="padding:3px 6px; text-align:left;">Quelle</th>
-            <th style="padding:3px 6px; text-align:left;">Besitzer</th>
-			<th style="padding:3px 6px; text-align:left;">Jahr</th>
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("TG")}</td>
-            <td style="padding:2px 6px;">Mayrfaltl Michael</td>
-            <td style="padding:2px 6px;">${abk("nb")}</td>
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("JL")}</td>
-            <td style="padding:2px 6px;">Schwarzmannseder Martin</td>
-            <td style="padding:2px 6px;">${abk("nb")}</td>			
-        </tr>
-        <tr>
-            <td style="padding:2px 6px;">${abk("AGB")}</td>
-            <td style="padding:2px 6px;">Schwarzmanseder Martin</td>
-            <td style="padding:2px 6px;">1778</td>			
-        </tr>
-    </table>
-	</div>
+        <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
+        <table style="width:100%; border-collapse:collapse; line-height:1.2;">
+            <tr style="background:#eeeeee;">
+                <th style="padding:3px 6px; text-align:left;">Quelle</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer</th>
+                <th style="padding:3px 6px; text-align:left;">Jahr</th>
+            </tr>
+            ${besitzer}
+        </table>
+    </div>
     <button onclick="erstellePDF(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
         PDF erstellen
-    </button>
-`);
+    </button>`;
+}
 
+async function haeuserLaden() {
+    try {
+        const antwort = await fetch("haeuser.json");
+        if (!antwort.ok) {
+            throw new Error("haeuser.json konnte nicht geladen werden (HTTP " + antwort.status + ").");
+        }
+
+        const daten = await antwort.json();
+        if (!daten.haeuser || !Array.isArray(daten.haeuser)) {
+            throw new Error("In haeuser.json wurde keine gültige Häuserliste gefunden.");
+        }
+
+        daten.haeuser.forEach(function(haus) {
+            const lat = Number(haus.breitengrad);
+            const lon = Number(haus.laengengrad);
+
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+                console.warn("Haus ohne gültige Koordinaten übersprungen:", haus.haus_id);
+                return;
+            }
+
+            L.marker([lat, lon])
+                .addTo(karte)
+                .bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
+                    permanent: true,
+                    direction: "right",
+                    offset: [0, 0],
+                    className: "haus-label"
+                })
+                .bindPopup(erstelleHausPopup(haus));
+        });
+
+        console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
+    } catch (fehler) {
+        console.error("Fehler beim Laden der Häuserdaten:", fehler);
+        alert("Die Häuserdaten konnten nicht geladen werden. Bitte prüfen, ob haeuser.json im selben GitHub-Ordner wie index.html liegt.");
+    }
+}
+
+haeuserLaden();
 
 </script>
 
