@@ -844,13 +844,20 @@ async function erstellePDF(button) {
 
 			pdf.setFont("helvetica", "normal");
 			pdf.setFontSize(8);
-
+			// Links
 			pdf.text(
-				"Digitale Häuserchronik   ---#---   © Wolfgang Kampelmüller",
+				"Digitale Häuserchronik",
 				rand,
 				hoehe - 9
 			);
-
+			// Mittig
+			pdf.text(
+				"© Wolfgang Kampelmüller",
+				breite / 2,
+				hoehe - 9,
+				{ align: "center" }
+			);
+			// rechts
 			pdf.text(
 				"Seite " + i + " von " + seiten,
 				breite - rand,
@@ -858,7 +865,6 @@ async function erstellePDF(button) {
 				{ align: "right" }
 			);
 		}
-
 
         pdf.save("Hauschronik.pdf");
 
