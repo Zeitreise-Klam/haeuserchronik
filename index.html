@@ -172,6 +172,7 @@ const abkuerzungen = {
     "NÖLA": "Niederösterreichisches Landesarchiv",
     "OÖLA": "Oberösterreichisches Landesarchiv",
     "StB": "Steuerbuch",
+	"KB": "Kirchenbuch",
     "nb": "nicht bekannt"
 };
 
@@ -497,31 +498,47 @@ async function erstellePDF(button) {
 				var textHoehe = umbruch[i].length * zeilenAbstand;
 				var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 2;
 
-				pdf.text(
-					umbruch[i],
-					x + 2,
-					textStart,
-					{ baseline: "middle" }
-				);
+				// Quellenkürzel mit Link-Optik
+				if (index > 0 && i === 0 && zeile.cells[i].querySelector("a")) {
+
+					pdf.setTextColor(0, 0, 200);
+					pdf.text(wert, x + 2, textStart, { baseline: "middle" });
+
+					// Unterstreichung
+					var linkBreite = pdf.getTextWidth(wert);
+					pdf.setDrawColor(0, 0, 200);
+					pdf.line(x + 2, textStart + 0.8, x + 2 + linkBreite, textStart + 0.8);
+
+					pdf.setTextColor(0, 0, 0);
+
+				} else {
+
+					pdf.text(
+						umbruch[i],
+						x + 2,
+						textStart,
+						{ baseline: "middle" }
+					);
+				}
 
 				// PDF-Link für die Quellenkürzel
 				if (index > 0 && i === 0) {
-				
-				    var linkElement = zeile.cells[i].querySelector("a");
-				
-				    if (linkElement) {
-				
-				        var zielURL = linkElement.href;
-				        var linkText = linkElement.textContent.trim();
-				
-				        pdf.link(
-				            x + 2,
-				            textStart - 3,
-				            pdf.getTextWidth(linkText),
-				            5,
-				            { url: zielURL }
-				        );
-				    }
+
+					var linkElement = zeile.cells[i].querySelector("a");
+
+					if (linkElement) {
+
+						var zielURL = linkElement.href;
+						var linkText = linkElement.textContent.trim();
+
+						pdf.link(
+							x + 2,
+							textStart - 3,
+							pdf.getTextWidth(linkText),
+							5,
+							{ url: zielURL }
+						);
+					}
 				}
 
 				x += spaltenBreiten[i];
