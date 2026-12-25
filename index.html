@@ -404,15 +404,19 @@ function erstelleHausPopup(haus) {
             title="Zum Vergrößern anklicken"
             alt="${htmlSicher(bild.beschreibung || bild.dateiname)}">`;
     }).join("");
-
-    const pfarre = htmlSicher(haus.pfarre);
-    const pfarreAnzeige = pfarre.includes("Klam")
-        ? pfarre.replace(/Klam/g,
-            '<a href="https://de.wikipedia.org/wiki/Pfarrkirche_Klam" target="_blank">Klam</a>')
-        : pfarre;
+		// Pfarre mit Link
+		const pfarre = htmlSicher(haus.pfarre || "");
+		const pfarreAnzeige = haus.pfarre_link
+			? `<a href="${htmlSicher(haus.pfarre_link)}" target="_blank" rel="noopener noreferrer">${pfarre}</a>`
+			: pfarre;
+		// Adresse mit Link			
+		const adresse = htmlSicher(haus.adresse || "");
+		const adresseAnzeige = haus.adresse_link
+			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
+			: adresse;			
 
     const hausdaten = [
-        ["Adresse:", haus.adresse],
+        ["Adresse:", adresseAnzeige],
         ["Gemeinde:", haus.gemeinde],
         ["Bezirk:", haus.bezirk],
         [abk("HS") + " / Amt:", haus.herrschaft_amt],
