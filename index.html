@@ -261,7 +261,7 @@ function erstelleHausPopup(haus) {
 
         <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
 
-        <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
+        <h4 style="margin:5px 0 3px 0;">Besitzer, Beruf, Anmerkung</h4>
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
@@ -450,7 +450,7 @@ async function erstellePDF(button) {
 		var spalten = zeilen[0].cells.length;
 
 		var spaltenBreiten = spalten === 3
-			? [35, 105, 34]
+			? [20, 130, 24]
 			: [48, 126];
 
 		zeilen.forEach(function(zeile, index) {
@@ -676,49 +676,62 @@ async function erstellePDF(button) {
 			);
 		}
 
-		// --------------------------------
-		// Abkürzungsverzeichnis
-		// --------------------------------
+			// Platz für Abkürzungen und Fußzeile reservieren
 
-		var abkListe = [
-			["TG", "Theresianisches Gültbuch"],
-			["JL", "Josefinisches Lagebuch"],
-			["AGB", "Altes Grundbuch"],
-			["GB", "Grundbuch"],
-			["HS", "Herrschaft"],
-			["NÖLA", "Niederösterreichisches Landesarchiv"],
-			["OÖLA", "Oberösterreichisches Landesarchiv"],
-			["StB", "Steuerbuch"],
-			["nb", "nicht bekannt"]
-		];
+			var abkLinks = [
+				["TG", "Theresianisches Gültbuch"],
+				["JL", "Josefinisches Lagebuch"],
+				["AGB", "Altes Grundbuch"],
+				["StB", "Steuerbuch"],
+				["nb", "nicht bekannt"]
+			];
 
-		// Platz für Abkürzungen und Fußzeile reservieren
-		var abkHoehe = 7 + abkListe.length * 4;
+			var abkRechts = [
+				["GB", "Grundbuch"],
+				["HS", "Herrschaft"],
+				["NÖLA", "Niederösterreichisches Landesarchiv"],
+				["OÖLA", "Oberösterreichisches Landesarchiv"]
+			];
 
-		if (y + abkHoehe > hoehe - 22) {
-			neueSeite();
-		}
+			var abkZeilen = Math.max(abkLinks.length, abkRechts.length);
+			var abkHoehe = 7 + abkZeilen * 4;
 
-		y = hoehe - 22 - abkHoehe;
+			if (y + abkHoehe > hoehe - 22) {
+				neueSeite();
+			}
 
-		pdf.setFont("helvetica", "bold");
-		pdf.setFontSize(9);
-		pdf.text("Abkürzungen", rand, y);
-
-		y += 5;
-
-		pdf.setFont("helvetica", "normal");
-		pdf.setFontSize(7.5);
-
-		abkListe.forEach(function(eintrag) {
+			y = hoehe - 22 - abkHoehe;
 
 			pdf.setFont("helvetica", "bold");
-			pdf.text(eintrag[0], rand, y);
+			pdf.setFontSize(9);
+			pdf.text("Abkürzungen", rand, y);
 
-			pdf.setFont("helvetica", "normal");
-			pdf.text(eintrag[1], rand + 22, y);
+			y += 5;
 
-			y += 4;
+			pdf.setFontSize(7.5);
+
+			for (var i = 0; i < abkZeilen; i++) {
+
+				// Linker Block
+				if (abkLinks[i]) {
+					pdf.setFont("helvetica", "bold");
+					pdf.text(abkLinks[i][0], rand, y);
+
+					pdf.setFont("helvetica", "normal");
+					pdf.text(abkLinks[i][1], rand + 12, y);
+				}
+
+				// Rechter Block
+				if (abkRechts[i]) {
+					pdf.setFont("helvetica", "bold");
+					pdf.text(abkRechts[i][0], rand + 100, y);
+
+					pdf.setFont("helvetica", "normal");
+					pdf.text(abkRechts[i][1], rand + 112, y);
+				}
+
+				y += 4;
+			}
 		});
 
 
