@@ -506,23 +506,22 @@ async function erstellePDF(button) {
 
 				// PDF-Link für die Quellenkürzel
 				if (index > 0 && i === 0) {
-
-					var linkElement = zeile.cells[i].querySelector("a");
-
-					if (linkElement && linkElement.getAttribute("href")) {
-
-						var zielURL = linkElement.getAttribute("href");
-
-						var linkBreite = pdf.getTextWidth(wert);
-
-						pdf.link(
-							x + 2,
-							textStart - 3,
-							linkBreite,
-							5,
-							{ url: zielURL }
-						);
-					}
+				
+				    var linkElement = zeile.cells[i].querySelector("a");
+				
+				    if (linkElement) {
+				
+				        var zielURL = linkElement.href;
+				        var linkText = linkElement.textContent.trim();
+				
+				        pdf.link(
+				            x + 2,
+				            textStart - 3,
+				            pdf.getTextWidth(linkText),
+				            5,
+				            { url: zielURL }
+				        );
+				    }
 				}
 
 				x += spaltenBreiten[i];
