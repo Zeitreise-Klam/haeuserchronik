@@ -148,11 +148,6 @@ html, body { height:100%; margin:0; }
 
 </div>
 
-
-
-
-
-
 <div id="karte"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -163,17 +158,12 @@ html, body { height:100%; margin:0; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-
 <script>
 
 // Karte auf Klam zentrieren
 var karte = L.map('karte').setView(
     [48.227266, 14.785529], 15
 );
-
-	L.marker([48.227266, 14.785529])
-    .addTo(karte)
-    .bindPopup("Test: Die Karte funktioniert!");
 	
 // CARTO-Karte einbinden
 // --------------------------------
