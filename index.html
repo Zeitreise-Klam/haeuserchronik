@@ -96,6 +96,41 @@ html, body { height:100%; margin:0; }
     background: rgba(0,0,0,0.4);
 }
 
+/* Suche nach Hausnamen */
+.haus-suche {
+    background: white;
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    width: 240px;
+}
+
+.haus-suche input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.haus-suche-ergebnisse {
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+}
+
+.haus-suche-ergebnisse div {
+    padding: 6px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.haus-suche-ergebnisse div:hover {
+    background: #eee;
+}
+
 </style>
 
 </head>
@@ -418,6 +453,9 @@ function erstelleHausPopup(haus) {
     </button>`;
 }
 
+// Häuser und zugehörige Kartenmarker speichern
+var hausMarkerListe = [];
+
 async function haeuserLaden() {
     try {
         const antwort = await fetch("haeuser.json");
@@ -439,17 +477,24 @@ async function haeuserLaden() {
                 return;
             }
 
-            L.marker([lat, lon])
-                .addTo(karte)
-                .bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
-                    permanent: true,
-                    direction: "right",
-                    offset: [0, 0],
-                    className: "haus-label"
-                })
-                .bindPopup(erstelleHausPopup(haus), {
-                    maxWidth: 460
-                });
+			const marker = L.marker([lat, lon])
+				.addTo(karte)
+				.bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
+					permanent: true,
+					direction: "right",
+					offset: [0, 0],
+					className: "haus-label"
+				})
+				.bindPopup(erstelleHausPopup(haus), {
+					maxWidth: 460
+				});
+
+			// Hausdaten und Marker gemeinsam speichern
+			hausMarkerListe.push({
+				haus: haus,
+				marker: marker
+			});
+
         });
 
         console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
@@ -459,6 +504,111 @@ async function haeuserLaden() {
         alert("Die Häuserdaten konnten nicht geladen werden. Bitte prüfen, ob haeuser.json im selben GitHub-Ordner wie index.html liegt.");
     }
 }
+
+
+
+
+// --------------------------------
+// Suche nach Hausnamen und historischen Bezeichnungen
+// --------------------------------
+
+var HausSucheControl = L.Control.extend({
+
+    options: {
+        position: "topleft"
+    },
+
+    onAdd: function() {
+
+        var container = L.DomUtil.create(
+            "div",
+            "haus-suche"
+        );
+
+        container.innerHTML = `
+            <input
+                type="text"
+                id="hausSucheEingabe"
+                placeholder="Hausname oder historische Bezeichnung..."
+            >
+            <div
+                id="hausSucheErgebnisse"
+                class="haus-suche-ergebnisse">
+            </div>
+        `;
+
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+
+        var eingabe = container.querySelector("input");
+        var ergebnisse = container.querySelector(
+            "#hausSucheErgebnisse"
+        );
+
+        eingabe.addEventListener("input", function() {
+
+            var suchtext = eingabe.value.trim().toLowerCase();
+
+            ergebnisse.innerHTML = "";
+
+            if (suchtext.length < 2) return;
+
+            var treffer = hausMarkerListe.filter(function(eintrag) {
+
+                var haus = eintrag.haus;
+
+                var hausname = String(
+                    haus.hausname || ""
+                ).toLowerCase();
+
+                var historischeNamen = String(
+                    haus.historische_bezeichnungen || ""
+                ).toLowerCase();
+
+                return hausname.includes(suchtext) ||
+                       historischeNamen.includes(suchtext);
+            });
+
+            if (treffer.length === 0) {
+                ergebnisse.innerHTML =
+                    "<div>Kein Haus gefunden</div>";
+                return;
+            }
+
+            treffer.forEach(function(eintrag) {
+
+                var haus = eintrag.haus;
+                var marker = eintrag.marker;
+
+                var zeile = document.createElement("div");
+
+                zeile.textContent =
+                    (haus.hausname || haus.adresse || "Unbekannt") +
+                    (haus.historische_bezeichnungen
+                        ? " – " + haus.historische_bezeichnungen
+                        : "");
+
+                zeile.addEventListener("click", function() {
+
+                    karte.setView(marker.getLatLng(), 17);
+
+                    marker.openPopup();
+
+                    eingabe.value = haus.hausname || "";
+                    ergebnisse.innerHTML = "";
+                });
+
+                ergebnisse.appendChild(zeile);
+            });
+        });
+
+        return container;
+    }
+});
+
+karte.addControl(new HausSucheControl());
+
+
 
 haeuserLaden();
 
