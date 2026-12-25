@@ -413,7 +413,9 @@ function erstelleHausPopup(haus) {
 		const adresse = htmlSicher(haus.adresse || "");
 		const adresseAnzeige = haus.adresse_link
 			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
-			: adresse;			
+			: adresse;
+			
+	console.log("Bemerkung zum Haus:", haus.haus_id, haus.bemerkung);
 
     const hausdaten = [
         ["Adresse:", adresseAnzeige],
@@ -421,7 +423,8 @@ function erstelleHausPopup(haus) {
         ["Bezirk:", haus.bezirk],
         [abk("HS") + " / Amt:", haus.herrschaft_amt],
         ["Pfarre:", pfarreAnzeige],
-        ["Adresse alt:", haus.adresse_alt]
+        ["Adresse alt:", haus.adresse_alt],
+		["Bemerkung:", haus.bemerkung]
     ].map(function(e) {
         return `<tr>
             <td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
