@@ -171,6 +171,10 @@ var karte = L.map('karte').setView(
     [48.227266, 14.785529], 15
 );
 
+	L.marker([48.227266, 14.785529])
+    .addTo(karte)
+    .bindPopup("Test: Die Karte funktioniert!");
+	
 // CARTO-Karte einbinden
 // --------------------------------
 // Verschiedene Kartenhintergründe
