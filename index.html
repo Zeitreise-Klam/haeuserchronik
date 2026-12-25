@@ -164,7 +164,7 @@ html, body { height:100%; margin:0; }
 var karte = L.map('karte').setView(
     [48.227266, 14.785529], 15
 );
-	
+
 // CARTO-Karte einbinden
 // --------------------------------
 // Verschiedene Kartenhintergründe
@@ -253,9 +253,6 @@ function hilfeSchliessen() {
     document.getElementById('hilfeFenster').style.display = 'none';
     document.getElementById('hilfeHintergrund').style.display = 'none';
 }
-
-
-
 
 // --------------------------------
 // Suchfunktion
@@ -405,11 +402,11 @@ function erstelleHausPopup(haus) {
 
         <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
 
-        <h4 style="margin:5px 0 3px 0;">Besitzer, Beruf, Anmerkung</h4>
+        <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
-                <th style="padding:3px 6px; text-align:left;">Besitzer</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer, Beruf, Anmerkung</th>
                 <th style="padding:3px 6px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
@@ -420,7 +417,6 @@ function erstelleHausPopup(haus) {
         PDF erstellen
     </button>`;
 }
-
 
 async function haeuserLaden() {
     try {
@@ -466,7 +462,6 @@ async function haeuserLaden() {
 
 haeuserLaden();
 
-
 </script>
 
 <!-- --------------------------------
@@ -507,10 +502,6 @@ function zeigeGross(bild) {
 function schliesseGross() {
     document.getElementById("bildGross").style.display = "none";
 }
-
-
-
-
 
 // --------------------------------
 // PDF erstellen
