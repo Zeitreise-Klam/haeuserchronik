@@ -43,6 +43,13 @@
           "bemerkung": ""
         }
       ],
+      "quellen": [
+        {
+          "quellen_id": "KLAM-022_1",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396"
+        }
+      ],
       "bilder": [
         {
           "dateiname": "Klam 22_01.jpg",
@@ -98,6 +105,13 @@
           "bemerkung": ""
         }
       ],
+      "quellen": [
+        {
+          "quellen_id": "KLAM-013_1",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397"
+        }
+      ],
       "bilder": [
         {
           "dateiname": "Klam 13_01.jpg",
@@ -151,6 +165,13 @@
           "name": "Spittersperger Ignatz",
           "jahr": "1781",
           "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quellen_id": "KLAM-023_1",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387"
         }
       ],
       "bilder": []
@@ -229,6 +250,7 @@
           "bemerkung": ""
         }
       ],
+      "quellen": [],
       "bilder": []
     },
     {
@@ -245,8 +267,8 @@
       "pfarre_link": "https://de.wikipedia.org/wiki/Pfarrkirche_Klam",
       "breitengrad": 48.2242886692215,
       "laengengrad": 14.7817223973065,
-      "adresse_alt": "adresse alt",
-      "bemerkung": "in Arbeit",
+      "adresse_alt": "",
+      "bemerkung": "",
       "besitzer": [
         {
           "quelle": "TG",
@@ -273,6 +295,7 @@
           "bemerkung": ""
         }
       ],
+      "quellen": [],
       "bilder": []
     }
   ]
