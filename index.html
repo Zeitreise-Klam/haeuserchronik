@@ -360,6 +360,9 @@ function schliesseGross() {
 }
 
 
+
+
+
 // --------------------------------
 // PDF erstellen
 // --------------------------------
@@ -663,7 +666,7 @@ async function erstellePDF(button) {
 			pdf.setFontSize(8);
 
 			pdf.text(
-				"Digitale Häuserchronik © Wolfgang Kampelmüller",
+				"Digitale Häuserchronik   ---#---   © Wolfgang Kampelmüller",
 				rand,
 				hoehe - 9
 			);
@@ -676,62 +679,45 @@ async function erstellePDF(button) {
 			);
 		}
 
-			// Platz für Abkürzungen und Fußzeile reservieren
+		// Abkürzungen – automatisch aus zentraler Definition
+		var eintraege = Object.entries(abkuerzungen);
 
-			var abkLinks = [
-				["TG", "Theresianisches Gültbuch"],
-				["JL", "Josefinisches Lagebuch"],
-				["AGB", "Altes Grundbuch"],
-				["StB", "Steuerbuch"],
-				["nb", "nicht bekannt"]
-			];
+		var abkLinks = eintraege.slice(0, Math.ceil(eintraege.length / 2));
+		var abkRechts = eintraege.slice(Math.ceil(eintraege.length / 2));
 
-			var abkRechts = [
-				["GB", "Grundbuch"],
-				["HS", "Herrschaft"],
-				["NÖLA", "Niederösterreichisches Landesarchiv"],
-				["OÖLA", "Oberösterreichisches Landesarchiv"]
-			];
+		var abkZeilen = Math.max(abkLinks.length, abkRechts.length);
+		var abkHoehe = 7 + abkZeilen * 4;
 
-			var abkZeilen = Math.max(abkLinks.length, abkRechts.length);
-			var abkHoehe = 7 + abkZeilen * 4;
+		if (y + abkHoehe > hoehe - 22) {
+			neueSeite();
+		}
 
-			if (y + abkHoehe > hoehe - 22) {
-				neueSeite();
+		y = hoehe - 22 - abkHoehe;
+
+		pdf.setFont("helvetica", "bold");
+		pdf.setFontSize(9);
+		pdf.text("Abkürzungen", rand, y);
+
+		y += 5;
+		pdf.setFontSize(7.5);
+
+		for (var i = 0; i < abkZeilen; i++) {
+			if (abkLinks[i]) {
+				pdf.setFont("helvetica", "bold");
+				pdf.text(abkLinks[i][0], rand, y);
+				pdf.setFont("helvetica", "normal");
+				pdf.text(abkLinks[i][1], rand + 12, y);
 			}
 
-			y = hoehe - 22 - abkHoehe;
-
-			pdf.setFont("helvetica", "bold");
-			pdf.setFontSize(9);
-			pdf.text("Abkürzungen", rand, y);
-
-			y += 5;
-
-			pdf.setFontSize(7.5);
-
-			for (var i = 0; i < abkZeilen; i++) {
-
-				// Linker Block
-				if (abkLinks[i]) {
-					pdf.setFont("helvetica", "bold");
-					pdf.text(abkLinks[i][0], rand, y);
-
-					pdf.setFont("helvetica", "normal");
-					pdf.text(abkLinks[i][1], rand + 12, y);
-				}
-
-				// Rechter Block
-				if (abkRechts[i]) {
-					pdf.setFont("helvetica", "bold");
-					pdf.text(abkRechts[i][0], rand + 100, y);
-
-					pdf.setFont("helvetica", "normal");
-					pdf.text(abkRechts[i][1], rand + 112, y);
-				}
-
-				y += 4;
+			if (abkRechts[i]) {
+				pdf.setFont("helvetica", "bold");
+				pdf.text(abkRechts[i][0], rand + 100, y);
+				pdf.setFont("helvetica", "normal");
+				pdf.text(abkRechts[i][1], rand + 112, y);
 			}
+
+			y += 4;
+		}
 
         pdf.save("Hauschronik.pdf");
 
