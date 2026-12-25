@@ -18,18 +18,24 @@
       "besitzer": [
         {
           "quelle": "TG",
+          "quelle_id": "KLAM-022_1",
+          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396",
           "name": "Welßer Thomas",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
+          "quelle_id": "KLAM-022_2",
+          "quelle_link": "",
           "name": "Steindl Anton",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "AGB",
+          "quelle_id": "KLAM-022_3",
+          "quelle_link": "",
           "name": "Staindl Anton",
           "jahr": "1781",
           "bemerkung": ""
@@ -65,18 +71,24 @@
       "besitzer": [
         {
           "quelle": "TG",
+          "quelle_id": "KLAM-013_1",
+          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397",
           "name": "Mayrfaltl Michael",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
+          "quelle_id": "KLAM-013_2",
+          "quelle_link": "",
           "name": "Schwarzmannseder Martin",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "AGB",
+          "quelle_id": "KLAM-013_3",
+          "quelle_link": "",
           "name": "Schwarzmanseder Martin",
           "jahr": "1778",
           "bemerkung": ""
@@ -112,18 +124,24 @@
       "besitzer": [
         {
           "quelle": "TG",
+          "quelle_id": "KLAM-023_1",
+          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387",
           "name": "Aßanger Eliaß",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
+          "quelle_id": "KLAM-023_2",
+          "quelle_link": "",
           "name": "Weindl Lorenz",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "AGB",
+          "quelle_id": "KLAM-023_3",
+          "quelle_link": "",
           "name": "Spittersperger Ignatz",
           "jahr": "1781",
           "bemerkung": ""
@@ -148,43 +166,57 @@
       "besitzer": [
         {
           "quelle": "KB",
-          "name": "Jakob Aichinger",
+          "quelle_id": "KLAM-OBH-001_1",
+          "quelle_link": "https://data.matricula-online.eu/de/oesterreich/oberoesterreich/saxen/201%252F03/?pg=40",
+          "name": "Jakob Aichinger, Bauer",
           "jahr": 1661,
           "bemerkung": "12.02.1661 Ehe mit Maria Lettner"
         },
         {
           "quelle": "HS",
-          "name": "Jakob Aichinger",
+          "quelle_id": "KLAM-OBH-001_2",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSV7-LJ3?view=explore&groupId=M9DY-D3Q&lang=de",
+          "name": "Jakob Aichinger, Bauer",
           "jahr": 1709,
           "bemerkung": "24.10.1709 Anstiftung Sohn Jakob"
         },
         {
           "quelle": "HS",
-          "name": "Jakob Aichinger",
+          "quelle_id": "KLAM-OBH-001_3",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-DC5?i=93&wc=MYQB-ZNG%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051712501&cc=1929847&lang=de&groupId=1929847",
+          "name": "Jakob Aichinger, Bauer",
           "jahr": 1743,
           "bemerkung": "13.05.1743 Anstiftung Sohn Jakob "
         },
         {
           "quelle": "HS",
-          "name": "Johann Aichinger",
+          "quelle_id": "KLAM-OBH-001_4",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
+          "name": "Johann Aichinger, Bauer",
           "jahr": 1771,
           "bemerkung": "06.09.1771 Witwe Magdalena Ehe mit Johann Achleitner  "
         },
         {
           "quelle": "HS",
-          "name": "Ignaz Achleitner",
+          "quelle_id": "KLAM-OBH-001_5",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
+          "name": "Ignaz Achleitner, Bauer",
           "jahr": 1828,
           "bemerkung": "27.03.1828 Übergabe an Sohn Ignaz "
         },
         {
           "quelle": "HS",
-          "name": "Johann Achleitner",
+          "quelle_id": "KLAM-OBH-001_6",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:33S7-95JQ-9TQK?i=560&wc=MY7T-6TL%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051721301&cc=1929847&lang=de&groupId=1929847",
+          "name": "Johann Achleitner, Bauer",
           "jahr": 1832,
           "bemerkung": "03.12.1832 Übergabe an Sohn Johann "
         },
         {
           "quelle": "NGB",
-          "name": "Ignaz Brandstetter",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Ignaz Brandstetter, Bauer, Bürgermeister",
           "jahr": "ca. 1912",
           "bemerkung": ""
         }
