@@ -235,14 +235,11 @@ function erstelleHausPopup(haus) {
 
     const besitzer = (haus.besitzer || []).map(function(e) {
         return `<tr>
-            //<td style="padding:2px 6px;">${e.quelle ? abk(htmlSicher(e.quelle)) : ""}</td	
-<td style="padding:2px 6px;">
-  ${e.quelle_link
-    ? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
-    : (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
-</td>
-
-			
+			<td style="padding:2px 6px;">
+			  ${e.quelle_link
+			    ? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
+			    : (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
+			</td>		
             <td style="padding:2px 6px;">${htmlSicher(e.name)}</td>
             <td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
         </tr>`;
