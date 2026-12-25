@@ -514,6 +514,36 @@ function erstelleHausPopup(haus) {
 				<td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
 			</tr>`;
 		}).join("");
+		
+        // Sonstige Quellen
+        const sonstigeQuellen = (haus.quellen || []).map(function(q) {
+            return `<tr>
+                <td style="padding:2px 6px;">${htmlSicher(q.quellen_id)}</td>
+                <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
+                <td style="padding:2px 6px;">
+                    ${q.link
+                        ? `<a href="${htmlSicher(q.link)}"
+                             target="_blank"
+                             rel="noopener noreferrer">Link</a>`
+                        : ""}
+                </td>
+            </tr>`;
+        }).join("");
+
+        const sonstigeQuellenTabelle = sonstigeQuellen
+            ? `
+                <h4 style="margin:10px 0 3px 0;">Sonstige Quellen</h4>
+                <table id="quellenTabelle"
+                       style="width:100%; border-collapse:collapse; line-height:1.2;">
+                    <tr style="background:#eeeeee;">
+                        <th style="padding:3px 6px; text-align:left;">Quellen-ID</th>
+                        <th style="padding:3px 6px; text-align:left;">Quellenart</th>
+                        <th style="padding:3px 6px; text-align:left;">Link</th>
+                    </tr>
+                    ${sonstigeQuellen}
+                </table>
+            `
+            : "";
 
 		return `
     <div class="pdf-inhalt">
@@ -539,6 +569,7 @@ function erstelleHausPopup(haus) {
             </tr>
             ${besitzer}
         </table>
+        ${sonstigeQuellenTabelle}
     </div>
     <button onclick="erstellePDF(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
@@ -861,9 +892,15 @@ function tabelleAusgeben(tabelle) {
 
     var spalten = zeilen[0].cells.length;
 
-    var spaltenBreiten = spalten === 3
-        ? [20, 130, 24]
-        : [48, 126];
+    var spaltenBreiten;
+
+    if (tabelle.id === "quellenTabelle") {
+        spaltenBreiten = [35, 115, 24];
+    } else {
+        spaltenBreiten = spalten === 3
+            ? [20, 130, 24]
+            : [48, 126];
+    }
 
     zeilen.forEach(function(zeile, index) {
 
