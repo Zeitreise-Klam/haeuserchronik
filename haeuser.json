@@ -232,11 +232,11 @@
       "gemeinde": "Klam",
       "bezirk": "Perg",
       "herrschaft_amt": "Klam Markt",
-      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre": "aösdfalskjd",
       "breitengrad": 48.2242886692215,
       "laengengrad": 14.7817223973065,
       "adresse_alt": "",
-      "bemerkung": "",
+      "bemerkung": "in Arbeit",
       "besitzer": [
         {
           "quelle": "TG",
@@ -244,6 +244,22 @@
           "quelle_link": "",
           "name": "Scheimpöckh Joseph",
           "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Erb Martin",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Erb Martin",
+          "jahr": 1781,
           "bemerkung": ""
         }
       ],
