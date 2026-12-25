@@ -15,13 +15,13 @@ html, body { height:100%; margin:0; }
 #karte { height:100%; }
 
 .haus-label {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: bold;
     color: #333;
     background: white;
     border: 1px solid #777;
     border-radius: 4px;
-    padding: 3px 6px;
+    padding: 2px 4px;
 }
 
 /* Popup auf größeren Bildschirmen verbreitern */
@@ -199,6 +199,14 @@ html, body { height:100%; margin:0; }
 var karte = L.map('karte').setView(
     [48.227266, 14.785529], 15
 );
+// Eigenes Haussymbol für die Marker
+var hausIcon = L.divIcon({
+    html: '<div style="font-size:26px; color:#8B0000;">⌂</div>',
+    className: "haus-marker",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -18]
+});
 
 // CARTO-Karte einbinden
 // --------------------------------
@@ -477,7 +485,7 @@ async function haeuserLaden() {
                 return;
             }
 
-			const marker = L.marker([lat, lon])
+			const marker = L.marker([lat, lon], {icon: hausIcon})
 				.addTo(karte)
 				.bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
 					permanent: true,
@@ -758,115 +766,123 @@ async function erstellePDF(button) {
         y += zeilen.length * (groesse * 0.42) + 2;
     }
 
-	// Tabellen ausgeben
-	function tabelleAusgeben(tabelle) {
 
-		var zeilen = Array.from(tabelle.rows);
+// Tabellen ausgeben
+function tabelleAusgeben(tabelle) {
 
-		if (!zeilen.length) return;
+    var zeilen = Array.from(tabelle.rows);
 
-		var spalten = zeilen[0].cells.length;
+    if (!zeilen.length) return;
 
-		var spaltenBreiten = spalten === 3
-			? [20, 130, 24]
-			: [48, 126];
+    var spalten = zeilen[0].cells.length;
 
-		zeilen.forEach(function(zeile, index) {
+    var spaltenBreiten = spalten === 3
+        ? [20, 130, 24]
+        : [48, 126];
 
-			var zellen = Array.from(zeile.cells).map(function(zelle) {
-				return zelle.textContent.trim().replace(/\s+/g, " ");
-			});
+    zeilen.forEach(function(zeile, index) {
 
-			pdf.setFontSize(8);
+        var zellen = Array.from(zeile.cells).map(function(zelle) {
+            return zelle.textContent.trim().replace(/\s+/g, " ");
+        });
 
-			var umbruch = zellen.map(function(wert, i) {
-				return pdf.splitTextToSize(
-					wert,
-					spaltenBreiten[i] - 4
-				);
-			});
+        pdf.setFontSize(8);
 
-			var maxZeilen = Math.max(
-				...umbruch.map(function(a) {
-					return a.length;
-				})
-			);
+        var umbruch = zellen.map(function(wert, i) {
+            return pdf.splitTextToSize(
+                wert,
+                spaltenBreiten[i] - 4
+            );
+        });
 
-			var schriftGroesse = 8;
-			var zeilenAbstand = 3.4;
-			var zellenHoehe = maxZeilen * zeilenAbstand + 2;
+        var maxZeilen = Math.max(
+            ...umbruch.map(function(a) {
+                return a.length;
+            })
+        );
 
-			platzPruefen(zellenHoehe);
+        var zeilenAbstand = 3.4;
+        var zellenHoehe = maxZeilen * zeilenAbstand + 2;
 
-			var x = rand;
+        platzPruefen(zellenHoehe);
 
-			zellen.forEach(function(wert, i) {
+        var x = rand;
 
-				if (index === 0 && zeile.cells[i].tagName === "TH") {
-					pdf.setFillColor(235, 235, 235);
-					pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe, "F");
-					pdf.setFont("helvetica", "bold");
-				} else {
-					pdf.setFont("helvetica", "normal");
-				}
+        zellen.forEach(function(wert, i) {
 
-				pdf.setDrawColor(190);
-				pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe);
+            if (index === 0 && zeile.cells[i].tagName === "TH") {
+                pdf.setFillColor(235, 235, 235);
+                pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe, "F");
+                pdf.setFont("helvetica", "bold");
+            } else {
+                pdf.setFont("helvetica", "normal");
+            }
 
-				var textHoehe = umbruch[i].length * zeilenAbstand;
-				var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 2;
+            pdf.setDrawColor(190);
+            pdf.rect(x, y - 3.5, spaltenBreiten[i], zellenHoehe);
 
-				// Quellenkürzel mit Link-Optik
-				if (index > 0 && i === 0 && zeile.cells[i].querySelector("a")) {
+            var textHoehe = umbruch[i].length * zeilenAbstand;
+            var textStart = y - 3.5 + (zellenHoehe - textHoehe) / 2 + 2;
 
-					pdf.setTextColor(0, 0, 200);
-					pdf.text(wert, x + 2, textStart, { baseline: "middle" });
+            // Prüfen, ob die Zelle einen Hyperlink enthält
+            var linkElement = zeile.cells[i].querySelector("a");
 
-					// Unterstreichung
-					var linkBreite = pdf.getTextWidth(wert);
-					pdf.setDrawColor(0, 0, 200);
-					pdf.line(x + 2, textStart + 0.8, x + 2 + linkBreite, textStart + 0.8);
+            if (linkElement) {
 
-					pdf.setTextColor(0, 0, 0);
+                var zielURL = linkElement.href;
 
-				} else {
+                pdf.setTextColor(0, 0, 200);
 
-					pdf.text(
-						umbruch[i],
-						x + 2,
-						textStart,
-						{ baseline: "middle" }
-					);
-				}
+                pdf.text(
+                    umbruch[i],
+                    x + 2,
+                    textStart,
+                    { baseline: "middle" }
+                );
 
-				// PDF-Link für die Quellenkürzel
-				if (index > 0 && i === 0) {
+                // Unterstreichung
+                var linkBreite = pdf.getTextWidth(wert);
 
-					var linkElement = zeile.cells[i].querySelector("a");
+                pdf.setDrawColor(0, 0, 200);
+                pdf.line(
+                    x + 2,
+                    textStart + 0.8,
+                    x + 2 + linkBreite,
+                    textStart + 0.8
+                );
 
-					if (linkElement) {
+                // Anklickbarer PDF-Link
+                pdf.link(
+                    x + 2,
+                    textStart - 3,
+                    Math.min(linkBreite, spaltenBreiten[i] - 4),
+                    5,
+                    { url: zielURL }
+                );
 
-						var zielURL = linkElement.href;
-						var linkText = linkElement.textContent.trim();
+                pdf.setTextColor(0, 0, 0);
 
-						pdf.link(
-							x + 2,
-							textStart - 3,
-							pdf.getTextWidth(linkText),
-							5,
-							{ url: zielURL }
-						);
-					}
-				}
+            } else {
 
-				x += spaltenBreiten[i];
-			});
+                pdf.setTextColor(0, 0, 0);
 
-			y += zellenHoehe;
-		});
+                pdf.text(
+                    umbruch[i],
+                    x + 2,
+                    textStart,
+                    { baseline: "middle" }
+                );
+            }
 
-		y += 5;
-	}
+            x += spaltenBreiten[i];
+        });
+
+        y += zellenHoehe;
+    });
+
+    y += 5;
+}
+
 
     // Bilder aus dem Popup übernehmen
     async function bilderAusgeben(container) {
