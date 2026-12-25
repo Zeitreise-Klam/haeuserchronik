@@ -590,7 +590,19 @@ var HausSucheControl = L.Control.extend({
 
                 zeile.addEventListener("click", function() {
 
-                    karte.setView(marker.getLatLng(), 17);
+				// Haus mittig in der Karte positionieren
+				karte.flyTo(marker.getLatLng(), 17, {
+					animate: true,
+					duration: 0.8
+				});
+
+				// Popup erst nach Abschluss des Zooms öffnen
+				karte.once("moveend", function() {
+					marker.openPopup();
+				});
+
+				eingabe.value = haus.hausname || "";
+				ergebnisse.innerHTML = "";
 
                     marker.openPopup();
 
