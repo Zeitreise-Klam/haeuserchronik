@@ -24,12 +24,18 @@ html, body { height:100%; margin:0; }
     padding: 3px 6px;
 }
 
+/* Popup auf größeren Bildschirmen verbreitern */
+.leaflet-popup-content {
+    min-width: 360px;
+}
+
 /* Popup-Darstellung auf Smartphones */
 @media (max-width: 600px) {
 
     .leaflet-popup-content-wrapper {
         width: 88vw;
         max-width: 88vw;
+		min-width: 0 !important;
     }
 
     .leaflet-popup-content {
@@ -50,10 +56,102 @@ html, body { height:100%; margin:0; }
     }
 }
 
+/* Hilfe-Fenster */
+.hilfe-fenster {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 520px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hilfe-fenster h3 {
+    margin-top: 0;
+}
+
+.hilfe-schliessen {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+    border: none;
+    background: none;
+}
+
+.hilfe-hintergrund {
+    display: none;
+    position: fixed;
+    z-index: 4999;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
 </style>
 
 </head>
 <body>
+<div id="hilfeHintergrund"
+     class="hilfe-hintergrund"
+     onclick="hilfeSchliessen()">
+</div>
+
+<div id="hilfeFenster" class="hilfe-fenster">
+
+    <button class="hilfe-schliessen"
+            onclick="hilfeSchliessen()">×</button>
+
+    <h3>Hilfe zur digitalen Häuserchronik</h3>
+
+    <h4>Bedienung der Karte</h4>
+    <p>
+        Über die Kartenauswahl rechts oben können verschiedene
+        Kartenhintergründe ausgewählt werden.
+        Mit der Suchfunktion links oben können Orte und Adressen
+        gesucht werden.
+    </p>
+
+    <h4>Häuser und Hofnamen</h4>
+    <p>
+        Die Markierungen zeigen die dokumentierten Häuser und Höfe.
+        Durch Anklicken einer Markierung werden die dazugehörigen
+        Informationen geöffnet.
+    </p>
+
+    <h4>Besitzer und Bewohner</h4>
+    <p>
+        Die Tabelle enthält die bisher ermittelten Besitzer und
+        Bewohner sowie die zugehörigen Quellen und Jahresangaben.
+    </p>
+
+    <h4>Abkürzungen und Quellen</h4>
+    <p>
+        Die Abkürzungen können durch Berühren mit der Maus erklärt
+        werden. Quellenkürzel mit einem Link können angeklickt werden.
+    </p>
+
+    <h4>Fotos und PDF</h4>
+    <p>
+        Fotos können durch Anklicken vergrößert werden.
+        Über die Schaltfläche „PDF erstellen“ kann eine
+        Hauschronik als PDF gespeichert werden.
+    </p>
+
+</div>
+
+
+
+
+
 
 <div id="karte"></div>
 
@@ -112,6 +210,58 @@ var karten = {
 L.control.layers(karten, null, {
     position: 'topright'
 }).addTo(karte);
+
+// --------------------------------
+// Hilfe-Button unter Kartenauswahl
+// --------------------------------
+
+var HilfeControl = L.Control.extend({
+    options: {
+        position: 'topright'
+    },
+
+    onAdd: function() {
+        var container = L.DomUtil.create(
+            'div',
+            'leaflet-bar leaflet-control'
+        );
+
+        var button = L.DomUtil.create('a', '', container);
+
+        button.href = '#';
+        button.innerHTML = '?';
+        button.title = 'Hilfe zur Häuserchronik';
+        button.style.width = '30px';
+        button.style.height = '30px';
+        button.style.lineHeight = '30px';
+        button.style.textAlign = 'center';
+        button.style.fontWeight = 'bold';
+        button.style.fontSize = '20px';
+        button.style.color = '#333';
+        button.style.background = 'white';
+
+        L.DomEvent.disableClickPropagation(container);
+
+        L.DomEvent.on(button, 'click', function(e) {
+            L.DomEvent.preventDefault(e);
+            document.getElementById('hilfeFenster').style.display = 'block';
+            document.getElementById('hilfeHintergrund').style.display = 'block';
+        });
+
+        return container;
+    }
+});
+
+karte.addControl(new HilfeControl());
+
+
+function hilfeSchliessen() {
+    document.getElementById('hilfeFenster').style.display = 'none';
+    document.getElementById('hilfeHintergrund').style.display = 'none';
+}
+
+
+
 
 // --------------------------------
 // Suchfunktion
@@ -306,8 +456,9 @@ async function haeuserLaden() {
                     offset: [0, 0],
                     className: "haus-label"
                 })
-                .bindPopup(erstelleHausPopup(haus));
-        });
+                .bindPopup(erstelleHausPopup(haus), {
+					maxWidth: 460
+				});
 
         console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
     } catch (fehler) {
@@ -652,33 +803,6 @@ async function erstellePDF(button) {
             }
         }
 
-		// Fußzeile auf allen Seiten
-		var seiten = pdf.internal.getNumberOfPages();
-
-		for (var i = 1; i <= seiten; i++) {
-
-			pdf.setPage(i);
-
-			pdf.setDrawColor(160);
-			pdf.line(rand, hoehe - 15, breite - rand, hoehe - 15);
-
-			pdf.setFont("helvetica", "normal");
-			pdf.setFontSize(8);
-
-			pdf.text(
-				"Digitale Häuserchronik   ---#---   © Wolfgang Kampelmüller",
-				rand,
-				hoehe - 9
-			);
-
-			pdf.text(
-				"Seite " + i + " von " + seiten,
-				breite - rand,
-				hoehe - 9,
-				{ align: "right" }
-			);
-		}
-
 		// Abkürzungen – automatisch aus zentraler Definition
 		var eintraege = Object.entries(abkuerzungen);
 
@@ -718,6 +842,34 @@ async function erstellePDF(button) {
 
 			y += 4;
 		}
+
+		// Fußzeile auf allen Seiten
+		var seiten = pdf.internal.getNumberOfPages();
+
+		for (var i = 1; i <= seiten; i++) {
+
+			pdf.setPage(i);
+
+			pdf.setDrawColor(160);
+			pdf.line(rand, hoehe - 15, breite - rand, hoehe - 15);
+
+			pdf.setFont("helvetica", "normal");
+			pdf.setFontSize(8);
+
+			pdf.text(
+				"Digitale Häuserchronik   ---#---   © Wolfgang Kampelmüller",
+				rand,
+				hoehe - 9
+			);
+
+			pdf.text(
+				"Seite " + i + " von " + seiten,
+				breite - rand,
+				hoehe - 9,
+				{ align: "right" }
+			);
+		}
+
 
         pdf.save("Hauschronik.pdf");
 
