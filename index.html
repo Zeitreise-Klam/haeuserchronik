@@ -201,10 +201,17 @@ var karte = L.map('karte').setView(
 );
 // Eigenes Haussymbol für die Marker
 var hausIcon = L.divIcon({
-    html: '<div style="font-size:26px; color:#8B0000;">⌂</div>',
+    html: `
+        <div style="
+            font-size: 25px;
+            color: #8B0000;
+            text-shadow: 1px 1px 2px white;
+            line-height: 28px;
+        ">🏠</div>
+    `,
     className: "haus-marker",
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
     popupAnchor: [0, -18]
 });
 
@@ -844,12 +851,12 @@ function tabelleAusgeben(tabelle) {
                 var linkBreite = pdf.getTextWidth(wert);
 
                 pdf.setDrawColor(0, 0, 200);
-                pdf.line(
-                    x + 2,
-                    textStart + 0.8,
-                    x + 2 + linkBreite,
-                    textStart + 0.8
-                );
+				pdf.line(
+					x + 2,
+					textStart + 1.5,
+					x + 2 + linkBreite,
+					textStart + 1.5
+				);
 
                 // Anklickbarer PDF-Link
                 pdf.link(
