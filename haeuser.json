@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "haeuser": [
+    {
+      "haus_id": "KLAM-022",
+      "hausname": "Sailerhaus",
+      "tooltip": "Sailerhaus",
+      "historische_bezeichnungen": "Sailerhaus (AGB), Seilerhaus (JL), Seilerwerkstatt (TG)",
+      "adresse": "Klam 22",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "breitengrad": 48.227266,
+      "laengengrad": 14.785529,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "name": "Welßer Thomas",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "name": "Steindl Anton",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "name": "Staindl Anton",
+          "jahr": "1781",
+          "bemerkung": ""
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "Klam 22_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        },
+        {
+          "dateiname": "Klam 22_02.jpg",
+          "beschreibung": "",
+          "reihenfolge": 2
+        }
+      ]
+    },
+    {
+      "haus_id": "KLAM-013",
+      "hausname": "Bachwirt",
+      "tooltip": "Bachwirt",
+      "historische_bezeichnungen": "Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)",
+      "adresse": "Klam 13",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "breitengrad": 48.225726,
+      "laengengrad": 14.78386,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "name": "Mayrfaltl Michael",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "name": "Schwarzmannseder Martin",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "name": "Schwarzmanseder Martin",
+          "jahr": "1778",
+          "bemerkung": ""
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "Klam 13_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        },
+        {
+          "dateiname": "Klam 13_02.jpg",
+          "beschreibung": "",
+          "reihenfolge": 2
+        }
+      ]
+    },
+    {
+      "haus_id": "KLAM-020",
+      "hausname": "Maurermeister",
+      "tooltip": "Maurermeister",
+      "historische_bezeichnungen": "Hufschmiede (AGB), Hufschmiede (JL), Hufschmiedwerkstatt (TG)",
+      "adresse": "Klam 23",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "breitengrad": 48.226914,
+      "laengengrad": 14.785205,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [],
+      "bilder": []
+    }
+  ]
+}
