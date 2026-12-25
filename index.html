@@ -489,6 +489,19 @@ async function haeuserLaden() {
 					maxWidth: 460
 				});
 
+				marker.on("popupclose", function() {
+					var suchfeld = document.getElementById("hausSucheEingabe");
+					var ergebnisse = document.getElementById("hausSucheErgebnisse");
+
+					if (suchfeld) {
+						suchfeld.value = "";
+					}
+
+					if (ergebnisse) {
+						ergebnisse.innerHTML = "";
+					}
+				});
+
 			// Hausdaten und Marker gemeinsam speichern
 			hausMarkerListe.push({
 				haus: haus,
