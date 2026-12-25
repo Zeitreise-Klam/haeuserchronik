@@ -96,7 +96,7 @@
       ]
     },
     {
-      "haus_id": "KLAM-020",
+      "haus_id": "KLAM-023",
       "hausname": "Maurermeister",
       "tooltip": "Maurermeister",
       "historische_bezeichnungen": "Hufschmiede (AGB), Hufschmiede (JL), Hufschmiedwerkstatt (TG)",
@@ -109,7 +109,86 @@
       "laengengrad": 14.785205,
       "adresse_alt": "",
       "bemerkung": "",
-      "besitzer": [],
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "name": "Aßanger Eliaß",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "name": "Weindl Lorenz",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "name": "Spittersperger Ignatz",
+          "jahr": "1781",
+          "bemerkung": ""
+        }
+      ],
+      "bilder": []
+    },
+    {
+      "haus_id": "KLAM-OBH-001",
+      "hausname": "Hubergut",
+      "tooltip": "Hubergut",
+      "historische_bezeichnungen": "10.1. Hubergut (AGB), Hubergut (JL), oA (zu Hörnpach) (TG)",
+      "adresse": "Oberhörnbach 1",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "herrschaft_amt": "Kreuzen Amt Hochschachen",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "breitengrad": 48.22896,
+      "laengengrad": 14.794199,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "KB",
+          "name": "Jakob Aichinger",
+          "jahr": 1661,
+          "bemerkung": "12.02.1661 Ehe mit Maria Lettner"
+        },
+        {
+          "quelle": "HS",
+          "name": "Jakob Aichinger",
+          "jahr": 1709,
+          "bemerkung": "24.10.1709 Anstiftung Sohn Jakob"
+        },
+        {
+          "quelle": "HS",
+          "name": "Jakob Aichinger",
+          "jahr": 1743,
+          "bemerkung": "13.05.1743 Anstiftung Sohn Jakob "
+        },
+        {
+          "quelle": "HS",
+          "name": "Johann Aichinger",
+          "jahr": 1771,
+          "bemerkung": "06.09.1771 Witwe Magdalena Ehe mit Johann Achleitner  "
+        },
+        {
+          "quelle": "HS",
+          "name": "Ignaz Achleitner",
+          "jahr": 1828,
+          "bemerkung": "27.03.1828 Übergabe an Sohn Ignaz "
+        },
+        {
+          "quelle": "HS",
+          "name": "Johann Achleitner",
+          "jahr": 1832,
+          "bemerkung": "03.12.1832 Übergabe an Sohn Johann "
+        },
+        {
+          "quelle": "NGB",
+          "name": "Ignaz Brandstetter",
+          "jahr": "ca. 1912",
+          "bemerkung": ""
+        }
+      ],
       "bilder": []
     }
   ]
