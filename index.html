@@ -506,15 +506,21 @@ async function erstellePDF(button) {
 
 				// PDF-Link für die Quellenkürzel
 				if (index > 0 && i === 0) {
+
 					var linkElement = zeile.cells[i].querySelector("a");
 
-					if (linkElement) {
+					if (linkElement && linkElement.getAttribute("href")) {
+
+						var zielURL = linkElement.getAttribute("href");
+
+						var linkBreite = pdf.getTextWidth(wert);
+
 						pdf.link(
 							x + 2,
-							textStart - 2.5,
-							pdf.getTextWidth(wert),
-							4,
-							{ url: linkElement.href }
+							textStart - 3,
+							linkBreite,
+							5,
+							{ url: zielURL }
 						);
 					}
 				}
