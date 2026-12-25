@@ -427,6 +427,7 @@ function erstelleHausPopup(haus) {
     </button>`;
 }
 
+
 async function haeuserLaden() {
     try {
         const antwort = await fetch("haeuser.json");
@@ -457,10 +458,12 @@ async function haeuserLaden() {
                     className: "haus-label"
                 })
                 .bindPopup(erstelleHausPopup(haus), {
-					maxWidth: 460
-				});
+                    maxWidth: 460
+                });
+        });
 
         console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
+
     } catch (fehler) {
         console.error("Fehler beim Laden der Häuserdaten:", fehler);
         alert("Die Häuserdaten konnten nicht geladen werden. Bitte prüfen, ob haeuser.json im selben GitHub-Ordner wie index.html liegt.");
@@ -468,6 +471,7 @@ async function haeuserLaden() {
 }
 
 haeuserLaden();
+
 
 </script>
 
