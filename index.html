@@ -414,8 +414,6 @@ function erstelleHausPopup(haus) {
 		const adresseAnzeige = haus.adresse_link
 			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
 			: adresse;
-			
-	console.log("Bemerkung zum Haus:", haus.haus_id, haus.bemerkung);
 
     const hausdaten = [
         ["Adresse:", adresseAnzeige],
