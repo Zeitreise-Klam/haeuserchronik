@@ -131,10 +131,83 @@ html, body { height:100%; margin:0; }
     background: #eee;
 }
 
+/* Passwortschutz */
+.passwort-hintergrund {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9e9e9;
+}
+
+.passwort-fenster {
+    width: 340px;
+    max-width: 90vw;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.passwort-fenster input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.passwort-fenster button {
+    padding: 9px 22px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.passwort-fehler {
+    color: darkred;
+    font-size: 13px;
+}
+
 </style>
 
 </head>
 <body>
+
+<div id="passwortSperre" class="passwort-hintergrund">
+
+    <div class="passwort-fenster">
+
+        <h2>Digitale Häuserchronik</h2>
+
+        <p>Bitte Passwort eingeben, um die Anwendung zu öffnen.</p>
+
+        <form onsubmit="passwortPruefen(event)">
+
+            <input
+                type="password"
+                id="passwortEingabe"
+                placeholder="Passwort"
+                required
+                autofocus
+            >
+
+            <br>
+
+            <button type="submit">Freischalten</button>
+
+        </form>
+
+        <p id="passwortFehler" class="passwort-fehler"></p>
+
+    </div>
+
+</div>
+
+
 <div id="hilfeHintergrund"
      class="hilfe-hintergrund"
      onclick="hilfeSchliessen()">
@@ -1078,6 +1151,45 @@ function tabelleAusgeben(tabelle) {
 }
 
 </script>
+<script>
 
+// --------------------------------
+// Passwortschutz
+// --------------------------------
+
+// HIER DEIN EIGENES PASSWORT EINTRAGEN
+const richtigesPasswort = "0815";
+
+function passwortPruefen(event) {
+
+    event.preventDefault();
+
+    const eingabe = document.getElementById("passwortEingabe").value;
+
+    if (eingabe === richtigesPasswort) {
+
+        sessionStorage.setItem("haeuserchronikFreigabe", "ja");
+
+        document.getElementById("passwortSperre").style.display = "none";
+
+    } else {
+
+        document.getElementById("passwortFehler").textContent =
+            "Das Passwort ist leider falsch.";
+
+        document.getElementById("passwortEingabe").value = "";
+        document.getElementById("passwortEingabe").focus();
+
+    }
+}
+
+// Prüfen, ob die Seite bereits in diesem Tab freigegeben wurde
+if (sessionStorage.getItem("haeuserchronikFreigabe") === "ja") {
+
+    document.getElementById("passwortSperre").style.display = "none";
+
+}
+
+</script>
 </body>
 </html>
