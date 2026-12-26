@@ -613,7 +613,7 @@ function gemeindeFilterErstellen(haeuser) {
     )].sort((a, b) => a.localeCompare(b, "de"));
 
     // Leaflet-Steuerelement erstellen
-    const filter = L.control({ position: "topleft" });
+    const filter = L.control({ position: "topright" });
 
     filter.onAdd = function() {
 
