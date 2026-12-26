@@ -518,7 +518,7 @@ function erstelleHausPopup(haus) {
         // Sonstige Quellen
         const sonstigeQuellen = (haus.quellen || []).map(function(q) {
             return `<tr>
-                <td style="padding:2px 6px;">${htmlSicher(q.quellen_kuerzel)}</td>
+                <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
                 <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
                 <td style="padding:2px 6px;">
                     ${q.link
@@ -532,7 +532,8 @@ function erstelleHausPopup(haus) {
 
         const sonstigeQuellenTabelle = sonstigeQuellen
             ? `
-                <h4 style="margin:10px 0 3px 0;">Sonstige Quellen</h4>
+				<hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+                <h4 style="margin:10px 0 3px 0; color:#1f5a94;">Sonstige Quellen</h4>
                 <table id="quellenTabelle"
                        style="width:100%; border-collapse:collapse; line-height:1.2;">
                     <tr style="background:#eeeeee;">
@@ -552,15 +553,14 @@ function erstelleHausPopup(haus) {
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
             ${bilder}
         </div>
-
-        <h4 style="margin:10px 0 3px 0;">Hausdaten</h4>
+		<hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+        <h4 style="margin:10px 0 3px 0; color:#1f5a94;">Hausdaten</h4>
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             ${hausdaten}
         </table>
 
         <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
-
-        <h4 style="margin:5px 0 3px 0;">Besitzer</h4>
+        <h4 style="margin:5px 0 3px 0; color:#1f5a94;">Besitzer</h4>
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
