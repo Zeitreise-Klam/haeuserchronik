@@ -613,7 +613,7 @@ function gemeindeFilterErstellen(haeuser) {
     )].sort((a, b) => a.localeCompare(b, "de"));
 
     // Leaflet-Steuerelement erstellen
-    const filter = L.control({ position: "topright" });
+    const filter = L.control({ position: "topleft" });
 
     filter.onAdd = function() {
 
@@ -641,23 +641,46 @@ function gemeindeFilterErstellen(haeuser) {
 
     filter.addTo(karte);
 
-    // Filter anwenden
-    document.getElementById("gemeindeFilter")
-        .addEventListener("change", function() {
+// Filter anwenden und Kartenausschnitt anpassen
+document.getElementById("gemeindeFilter")
+    .addEventListener("change", function() {
 
-            const auswahl = this.value;
+        const auswahl = this.value;
+        const sichtbareMarker = [];
 
-            hausMarkerListe.forEach(function(eintrag) {
+        hausMarkerListe.forEach(function(eintrag) {
 
-                if (!auswahl || eintrag.haus.gemeinde === auswahl) {
-                    eintrag.marker.addTo(karte);
-                } else {
-                    karte.removeLayer(eintrag.marker);
-                }
+            if (!auswahl || eintrag.haus.gemeinde === auswahl) {
 
-            });
+                eintrag.marker.addTo(karte);
+                sichtbareMarker.push(eintrag.marker);
+
+            } else {
+
+                karte.removeLayer(eintrag.marker);
+
+            }
+
         });
-}
+
+        // Zoom auf die ausgewählten Häuser
+        if (sichtbareMarker.length > 0) {
+
+            const gruppenBereich = L.featureGroup(sichtbareMarker);
+
+            karte.fitBounds(gruppenBereich.getBounds(), {
+                padding: [40, 40],
+                maxZoom: 16
+            });
+
+        } else {
+
+            // Keine Häuser gefunden: zurück zur Gesamtansicht
+            karte.setView([48.227266, 14.785529], 13);
+
+        }
+
+    });
 
 // Häuser und zugehörige Kartenmarker speichern
 var hausMarkerListe = [];
