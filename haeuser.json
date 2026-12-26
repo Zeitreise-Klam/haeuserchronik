@@ -20,15 +20,15 @@
       "besitzer": [
         {
           "quelle": "TG",
-          "quelle_id": "KLAM-022_1",
-          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396",
+          "quelle_id": "",
+          "quelle_link": "",
           "name": "Welßer Thomas",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
-          "quelle_id": "KLAM-022_2",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Steindl Anton",
           "jahr": "nb",
@@ -36,7 +36,7 @@
         },
         {
           "quelle": "AGB",
-          "quelle_id": "KLAM-022_3",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Staindl Anton",
           "jahr": "1781",
@@ -46,6 +46,7 @@
       "quellen": [
         {
           "quellen_id": "KLAM-022_1",
+          "quelle_kuerzel": "DORIS",
           "quellenart": "Hofnamen und Häusergeschichte",
           "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396"
         }
@@ -82,15 +83,15 @@
       "besitzer": [
         {
           "quelle": "TG",
-          "quelle_id": "KLAM-013_1",
-          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397",
+          "quelle_id": "",
+          "quelle_link": "",
           "name": "Mayrfaltl Michael",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
-          "quelle_id": "KLAM-013_2",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Schwarzmannseder Martin",
           "jahr": "nb",
@@ -98,7 +99,7 @@
         },
         {
           "quelle": "AGB",
-          "quelle_id": "KLAM-013_3",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Schwarzmanseder Martin",
           "jahr": "1778",
@@ -107,7 +108,8 @@
       ],
       "quellen": [
         {
-          "quellen_id": "KLAM-013_1",
+          "quellen_id": "KLAM-013_0",
+          "quelle_kuerzel": "DORIS",
           "quellenart": "Hofnamen und Häusergeschichte",
           "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397"
         }
@@ -144,15 +146,15 @@
       "besitzer": [
         {
           "quelle": "TG",
-          "quelle_id": "KLAM-023_1",
-          "quelle_link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387",
+          "quelle_id": "",
+          "quelle_link": "",
           "name": "Aßanger Eliaß",
           "jahr": "nb",
           "bemerkung": ""
         },
         {
           "quelle": "JL",
-          "quelle_id": "KLAM-023_2",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Weindl Lorenz",
           "jahr": "nb",
@@ -160,7 +162,7 @@
         },
         {
           "quelle": "AGB",
-          "quelle_id": "KLAM-023_3",
+          "quelle_id": "",
           "quelle_link": "",
           "name": "Spittersperger Ignatz",
           "jahr": "1781",
@@ -169,7 +171,8 @@
       ],
       "quellen": [
         {
-          "quellen_id": "KLAM-023_1",
+          "quellen_id": "KLAM-023_0",
+          "quelle_kuerzel": "DORIS",
           "quellenart": "Hofnamen und Häusergeschichte",
           "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387"
         }
@@ -250,7 +253,14 @@
           "bemerkung": ""
         }
       ],
-      "quellen": [],
+      "quellen": [
+        {
+          "quellen_id": "KLAM-OBH-001_0",
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33360"
+        }
+      ],
       "bilder": []
     },
     {
@@ -295,7 +305,14 @@
           "bemerkung": ""
         }
       ],
-      "quellen": [],
+      "quellen": [
+        {
+          "quellen_id": "KLAM-001_0",
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33375"
+        }
+      ],
       "bilder": []
     }
   ]
