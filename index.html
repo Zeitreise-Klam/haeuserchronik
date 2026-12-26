@@ -518,7 +518,7 @@ function erstelleHausPopup(haus) {
         // Sonstige Quellen
         const sonstigeQuellen = (haus.quellen || []).map(function(q) {
             return `<tr>
-                <td style="padding:2px 6px;">${htmlSicher(q.quellen_id)}</td>
+                <td style="padding:2px 6px;">${htmlSicher(q.quellen_kuerzel)}</td>
                 <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
                 <td style="padding:2px 6px;">
                     ${q.link
@@ -536,7 +536,7 @@ function erstelleHausPopup(haus) {
                 <table id="quellenTabelle"
                        style="width:100%; border-collapse:collapse; line-height:1.2;">
                     <tr style="background:#eeeeee;">
-                        <th style="padding:3px 6px; text-align:left;">Quellen-ID</th>
+                        <th style="padding:3px 6px; text-align:left;">Kürzel</th>
                         <th style="padding:3px 6px; text-align:left;">Quellenart</th>
                         <th style="padding:3px 6px; text-align:left;">Link</th>
                     </tr>
@@ -564,7 +564,7 @@ function erstelleHausPopup(haus) {
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
-                <th style="padding:3px 6px; text-align:left;">Besitzer, Beruf, Anmerkung</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer // Beruf // Anmerkung</th>
                 <th style="padding:3px 6px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
