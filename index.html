@@ -606,11 +606,17 @@ function erstelleHausPopup(haus) {
 function gemeindeFilterErstellen(haeuser) {
 
     // Vorhandene Gemeinden ermitteln
-    const gemeinden = [...new Set(
-        haeuser
-            .map(haus => String(haus.gemeinde || "").trim())
-            .filter(gemeinde => gemeinde !== "")
-    )].sort((a, b) => a.localeCompare(b, "de"));
+	const gemeinden = [...new Set(
+		haeuser
+			.filter(haus =>
+				Number.isFinite(Number(haus.breitengrad)) &&
+				Number.isFinite(Number(haus.laengengrad)) &&
+				String(haus.breitengrad).trim() !== "" &&
+				String(haus.laengengrad).trim() !== ""
+			)
+			.map(haus => String(haus.gemeinde || "").trim())
+			.filter(gemeinde => gemeinde !== "")
+	)].sort((a, b) => a.localeCompare(b, "de"));
 
     // Leaflet-Steuerelement erstellen
     const filter = L.control({ position: "topleft" });
