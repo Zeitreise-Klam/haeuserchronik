@@ -131,6 +131,22 @@ html, body { height:100%; margin:0; }
     background: #eee;
 }
 
+.gemeinde-filter {
+    background: white;
+    padding: 8px 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.gemeinde-filter select {
+    padding: 5px;
+    max-width: 180px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
 /* Passwortschutz */
 .passwort-hintergrund {
     position: fixed;
@@ -587,6 +603,62 @@ function erstelleHausPopup(haus) {
     </button>`;
 }
 
+function gemeindeFilterErstellen(haeuser) {
+
+    // Vorhandene Gemeinden ermitteln
+    const gemeinden = [...new Set(
+        haeuser
+            .map(haus => String(haus.gemeinde || "").trim())
+            .filter(gemeinde => gemeinde !== "")
+    )].sort((a, b) => a.localeCompare(b, "de"));
+
+    // Leaflet-Steuerelement erstellen
+    const filter = L.control({ position: "topright" });
+
+    filter.onAdd = function() {
+
+        const div = L.DomUtil.create("div", "gemeinde-filter");
+
+        div.innerHTML = `
+            <label for="gemeindeFilter"
+                style="font-weight:bold; margin-right:6px;">
+                Gemeinde:
+            </label>
+            <select id="gemeindeFilter">
+                <option value="">Alle Gemeinden</option>
+                ${gemeinden.map(gemeinde =>
+                    `<option value="${htmlSicher(gemeinde)}">
+                        ${htmlSicher(gemeinde)}
+                    </option>`
+                ).join("")}
+            </select>
+        `;
+
+        L.DomEvent.disableClickPropagation(div);
+
+        return div;
+    };
+
+    filter.addTo(karte);
+
+    // Filter anwenden
+    document.getElementById("gemeindeFilter")
+        .addEventListener("change", function() {
+
+            const auswahl = this.value;
+
+            hausMarkerListe.forEach(function(eintrag) {
+
+                if (!auswahl || eintrag.haus.gemeinde === auswahl) {
+                    eintrag.marker.addTo(karte);
+                } else {
+                    karte.removeLayer(eintrag.marker);
+                }
+
+            });
+        });
+}
+
 // Häuser und zugehörige Kartenmarker speichern
 var hausMarkerListe = [];
 
@@ -643,7 +715,8 @@ async function haeuserLaden() {
 			});
 
         });
-
+		
+		gemeindeFilterErstellen(daten.haeuser);
         console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
 
     } catch (fehler) {
