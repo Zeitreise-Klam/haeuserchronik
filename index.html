@@ -613,7 +613,7 @@ function gemeindeFilterErstellen(haeuser) {
     )].sort((a, b) => a.localeCompare(b, "de"));
 
     // Leaflet-Steuerelement erstellen
-    const filter = L.control({ position: "topright" });
+    const filter = L.control({ position: "topleft" });
 
     filter.onAdd = function() {
 
@@ -662,6 +662,8 @@ document.getElementById("gemeindeFilter")
         });
 
     });
+
+} // Ende gemeindeFilterErstellen()
 
 // Häuser und zugehörige Kartenmarker speichern
 var hausMarkerListe = [];
