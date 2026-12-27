@@ -103,7 +103,7 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
 <!-- PDF Bibliothek einbinden -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
+<script src="js/direktaufruf.js"></script>
 <script>
 
 // Karte auf Klam zentrieren
@@ -575,6 +575,7 @@ async function haeuserLaden() {
         });
 		
 		gemeindeFilterErstellen(daten.haeuser);
+		direktaufrufDatenBereit();
         console.log(daten.haeuser.length + " Häuser aus haeuser.json geladen.");
 
     } catch (fehler) {
@@ -1201,9 +1202,8 @@ function passwortPruefen(event) {
     if (eingabe === richtigesPasswort) {
 
         sessionStorage.setItem("haeuserchronikFreigabe", "ja");
-
         document.getElementById("passwortSperre").style.display = "none";
-
+		direktaufrufFreigeben();
     } else {
 
         document.getElementById("passwortFehler").textContent =
@@ -1217,9 +1217,8 @@ function passwortPruefen(event) {
 
 // Prüfen, ob die Seite bereits in diesem Tab freigegeben wurde
 if (sessionStorage.getItem("haeuserchronikFreigabe") === "ja") {
-
     document.getElementById("passwortSperre").style.display = "none";
-
+	direktaufrufFreigeben();
 }
 
 </script>
