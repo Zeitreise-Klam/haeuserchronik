@@ -55,12 +55,12 @@
       ],
       "bilder": [
         {
-          "dateiname": "Klam 22_01.jpg",
+          "dateiname": "A-PE-KL-0022_01.jpg",
           "beschreibung": "",
           "reihenfolge": 1
         },
         {
-          "dateiname": "Klam 22_02.jpg",
+          "dateiname": "A-PE-KL-0022_02.jpg",
           "beschreibung": "",
           "reihenfolge": 2
         }
@@ -120,12 +120,12 @@
       ],
       "bilder": [
         {
-          "dateiname": "Klam 13_01.jpg",
+          "dateiname": "A-PE-KL-0013_01.jpg",
           "beschreibung": "",
           "reihenfolge": 1
         },
         {
-          "dateiname": "Klam 13_02.jpg",
+          "dateiname": "A-PE-KL-0013_02.jpg",
           "beschreibung": "",
           "reihenfolge": 2
         }
@@ -323,7 +323,13 @@
           "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33375"
         }
       ],
-      "bilder": []
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0001_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
     },
     {
       "haus_id": "1",
@@ -1271,7 +1277,7 @@
       "hausname": "Flachenegger",
       "existiert": "",
       "tooltip": "Flachenegger",
-      "historische_bezeichnungen": "Flachenegger, Flachenegger (AGB), Flachenegghofstatt (JL), Flacheneggergut (TG)",
+      "historische_bezeichnungen": "Flachenegger (AGB), Flachenegghofstatt (JL), Flacheneggergut (TG)",
       "adresse": "Linden 15",
       "adresse_link": "",
       "gemeinde": "Klam",
