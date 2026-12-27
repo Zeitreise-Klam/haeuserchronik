@@ -573,14 +573,20 @@ function erstelleHausPopup(haus) {
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
             ${bilder}
         </div>
-
-		<h4 style="margin:10px 0 3px 0; color:#1f5a94;">
-			Hausdaten
-			${String(haus.existiert || "").trim().toLowerCase() === "nein"
-				? '<span style="font-size:13px; color:#b00000; font-weight:normal;"> (Haus existiert nicht mehr)</span>'
-				: ""}
-		</h4>		
 		
+		<table style="width:100%; border-collapse:collapse; margin-top:10px;">
+			<tr>
+				<td style="width:48px; padding:0 4px; color:#1f5a94; font-weight:bold;">
+					Hausdaten
+				</td>
+				<td style="padding:0 4px; font-size:13px; color:#b00000; font-weight:normal;">
+					${String(haus.existiert || "").trim().toLowerCase() === "nein"
+						? "Haus existiert nicht mehr"
+						: ""}
+				</td>
+			</tr>
+		</table>
+			
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             ${hausdaten}
         </table>
@@ -1119,6 +1125,33 @@ function tabelleAusgeben(tabelle) {
     y += 5;
 }
 
+// Überschrift Hausdaten mit Hinweis zum Hausbestand
+function hausdatenUeberschrift(element) {
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(11);
+    pdf.setTextColor(31, 90, 148);
+
+    pdf.text("Hausdaten", rand, y);
+
+    // Hinweis rechts neben der Überschrift
+    if (String(element?.parentElement?.querySelector("h4")?.textContent || "")
+        .toLowerCase().includes("haus existiert nicht mehr")) {
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(8);
+        pdf.setTextColor(176, 0, 0);
+
+        pdf.text(
+            "Haus existiert nicht mehr",
+            rand + 48,
+            y
+        );
+    }
+
+    pdf.setTextColor(0, 0, 0);
+    y += 5;
+}
 
     // Bilder aus dem Popup übernehmen
     async function bilderAusgeben(container) {
@@ -1196,16 +1229,25 @@ function tabelleAusgeben(tabelle) {
                 await bilderAusgeben(element);
             }
 
-            else if (element.tagName === "H4") {
-                platzPruefen(12);
+			else if (element.tagName === "H4") {
 
-                y += 2;
-                pdf.setFont("helvetica", "bold");
-                pdf.setFontSize(11);
-                pdf.text(element.textContent.trim(), rand, y);
+				platzPruefen(12);
+				y += 2;
 
-                y += 5;
-            }
+				if (element.textContent.trim().startsWith("Hausdaten")) {
+
+					hausdatenUeberschrift(inhalt.querySelector("table"));
+
+				} else {
+
+					pdf.setFont("helvetica", "bold");
+					pdf.setFontSize(11);
+					pdf.setTextColor(31, 90, 148);
+					pdf.text(element.textContent.trim(), rand, y);
+
+					y += 5;
+				}
+}
 
             else if (element.tagName === "TABLE") {
                 tabelleAusgeben(element);
