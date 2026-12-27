@@ -183,7 +183,13 @@
           "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387"
         }
       ],
-      "bilder": []
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0023_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
     },
     {
       "haus_id": "A-PE-KL-0051",
