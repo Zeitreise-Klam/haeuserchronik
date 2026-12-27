@@ -800,6 +800,12 @@ var HausSucheControl = L.Control.extend({
 
 		eingabe.addEventListener("input", function() {
 
+			var suchtext = eingabe.value.trim().toLowerCase();
+
+			ergebnisse.innerHTML = "";
+
+			if (suchtext.length < 2) return;
+
 			// Gemeindefilter auf "Alle Gemeinden" zurücksetzen
 			var gemeindeFilter = document.getElementById("gemeindeFilter");
 
@@ -808,42 +814,62 @@ var HausSucheControl = L.Control.extend({
 				gemeindeFilter.dispatchEvent(new Event("change"));
 			}
 
-			var suchtext = eingabe.value.trim().toLowerCase();
+			// Häuser nach Namen und historischen Bezeichnungen durchsuchen
+			var treffer = hausMarkerListe.filter(function(eintrag) {
 
-            treffer.forEach(function(eintrag) {
+				var haus = eintrag.haus;
 
-                var haus = eintrag.haus;
-                var marker = eintrag.marker;
+				var hausname = String(
+					haus.hausname || ""
+				).toLowerCase();
 
-                var zeile = document.createElement("div");
+				var historischeNamen = String(
+					haus.historische_bezeichnungen || ""
+				).toLowerCase();
 
-                zeile.textContent =
-                    (haus.hausname || haus.adresse || "Unbekannt") +
-                    (haus.historische_bezeichnungen
-                        ? " – " + haus.historische_bezeichnungen
-                        : "");
+				return hausname.includes(suchtext) ||
+					   historischeNamen.includes(suchtext);
+			});
 
-                zeile.addEventListener("click", function() {
+			if (treffer.length === 0) {
+				ergebnisse.innerHTML = "<div>Kein Haus gefunden</div>";
+				return;
+			}
 
-				// Haus mittig in der Karte positionieren
-				karte.flyTo(marker.getLatLng(), 17, {
-					animate: true,
-					duration: 0.8
+			// Suchergebnisse anzeigen
+			treffer.forEach(function(eintrag) {
+
+				var haus = eintrag.haus;
+				var marker = eintrag.marker;
+
+				var zeile = document.createElement("div");
+
+				zeile.textContent =
+					(haus.hausname || haus.adresse || "Unbekannt") +
+					(haus.historische_bezeichnungen
+						? " – " + haus.historische_bezeichnungen
+						: "");
+
+				zeile.addEventListener("click", function() {
+
+					// Haus mittig in der Karte positionieren
+					karte.flyTo(marker.getLatLng(), 17, {
+						animate: true,
+						duration: 0.8
+					});
+
+					// Popup nach Abschluss des Zooms öffnen
+					karte.once("moveend", function() {
+						marker.openPopup();
+					});
+
+					eingabe.value = haus.hausname || "";
+					ergebnisse.innerHTML = "";
 				});
 
-				// Popup erst nach Abschluss des Zooms öffnen
-				karte.once("moveend", function() {
-					marker.openPopup();
-				});
-
-                eingabe.value = haus.hausname || "";
-                ergebnisse.innerHTML = "";
-                });
-
-                ergebnisse.appendChild(zeile);
-            });
-        });
-
+				ergebnisse.appendChild(zeile);
+			});
+		});
         return container;
     }
 });
