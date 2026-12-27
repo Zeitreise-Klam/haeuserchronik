@@ -1228,16 +1228,17 @@ function hausdatenUeberschrift(element) {
                 await bilderAusgeben(element);
             }
 
-else if (element.tagName === "H4") {
-    platzPruefen(12);
+else if (element.tagName === "DIV" &&
+        element.querySelector("h4")) {
+		platzPruefen(12);
 
-    y += 2;
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(11);
-    pdf.setTextColor(31, 90, 148);
-    pdf.text(element.textContent.trim(), rand, y);
+		y += 2;
+		pdf.setFont("helvetica", "bold");
+		pdf.setFontSize(11);
+		pdf.setTextColor(31, 90, 148);
+		pdf.text("Hausdaten", rand, y);
 
-    y += 5;
+		y += 5;
 }
 
             else if (element.tagName === "TABLE") {
