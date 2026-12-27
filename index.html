@@ -836,13 +836,8 @@ var HausSucheControl = L.Control.extend({
 					marker.openPopup();
 				});
 
-				eingabe.value = haus.hausname || "";
-				ergebnisse.innerHTML = "";
-
-                    marker.openPopup();
-
-                    eingabe.value = haus.hausname || "";
-                    ergebnisse.innerHTML = "";
+                eingabe.value = haus.hausname || "";
+                ergebnisse.innerHTML = "";
                 });
 
                 ergebnisse.appendChild(zeile);
