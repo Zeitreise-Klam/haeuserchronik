@@ -1,1 +1,176 @@
+html, body { height:100%; margin:0; }
+#karte { height:100%; }
 
+.haus-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #333;
+    background: white;
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+/* Popup auf größeren Bildschirmen verbreitern */
+.leaflet-popup-content {
+    min-width: 360px;
+}
+
+/* Popup-Darstellung auf Smartphones */
+@media (max-width: 600px) {
+
+    .leaflet-popup-content-wrapper {
+        width: 88vw;
+        max-width: 88vw;
+    }
+
+    .leaflet-popup-content {
+        width: auto !important;
+        max-width: none !important;
+		min-width: 0 !important;
+        margin: 12px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .leaflet-popup {
+        max-width: 92vw !important;
+    }
+
+    .leaflet-popup-content img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Hilfe-Fenster */
+.hilfe-fenster {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 520px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hilfe-fenster h3 {
+    margin-top: 0;
+}
+
+.hilfe-schliessen {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+    border: none;
+    background: none;
+}
+
+.hilfe-hintergrund {
+    display: none;
+    position: fixed;
+    z-index: 4999;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Suche nach Hausnamen */
+.haus-suche {
+    background: white;
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    width: 240px;
+}
+
+.haus-suche input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.haus-suche-ergebnisse {
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+}
+
+.haus-suche-ergebnisse div {
+    padding: 6px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+.haus-suche-ergebnisse div:hover {
+    background: #eee;
+}
+
+.gemeinde-filter {
+    background: white;
+    padding: 8px 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.gemeinde-filter select {
+    padding: 5px;
+    max-width: 180px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+/* Passwortschutz */
+.passwort-hintergrund {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9e9e9;
+}
+
+.passwort-fenster {
+    width: 340px;
+    max-width: 90vw;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.passwort-fenster input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.passwort-fenster button {
+    padding: 9px 22px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.passwort-fehler {
+    color: darkred;
+    font-size: 13px;
+}
