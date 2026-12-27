@@ -577,7 +577,7 @@ function erstelleHausPopup(haus) {
             ${bilder}
         </div>
 		
-<div style="display:grid; grid-template-columns:52px 1fr; align-items:baseline; margin:10px 0 3px 0;">
+<div style="display:grid; grid-template-columns:105px 1fr; align-items:baseline; margin:10px 0 3px 0;">
     <h4 style="margin:0; color:#1f5a94;">
         Hausdaten
     </h4>
@@ -1221,37 +1221,62 @@ function hausdatenUeberschrift(element) {
             y += titelZeilen.length * 7 + 5;
         }
 
-        // Inhalt in der ursprünglichen Reihenfolge verarbeiten
-        for (const element of Array.from(inhalt.children)) {
+// Inhalt in der ursprünglichen Reihenfolge verarbeiten
+for (const element of Array.from(inhalt.children)) {
 
-            if (element.tagName === "DIV") {
-                await bilderAusgeben(element);
-            }
-
-else if (element.tagName === "DIV" &&
+    // Hausdaten-Überschrift im DIV
+    if (element.tagName === "DIV" &&
         element.querySelector("h4")) {
-		platzPruefen(12);
 
-		y += 2;
-		pdf.setFont("helvetica", "bold");
-		pdf.setFontSize(11);
-		pdf.setTextColor(31, 90, 148);
-		pdf.text("Hausdaten", rand, y);
+        platzPruefen(12);
 
-		y += 5;
+        y += 2;
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.setTextColor(31, 90, 148);
+
+        pdf.text(
+            element.querySelector("h4").textContent.trim(),
+            rand,
+            y
+        );
+
+        y += 5;
+    }
+
+    // Bilder
+    else if (element.tagName === "DIV") {
+        await bilderAusgeben(element);
+    }
+
+    // Normale Überschriften: Besitzer, Sonstige Quellen usw.
+    else if (element.tagName === "H4") {
+
+        platzPruefen(12);
+
+        y += 2;
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.setTextColor(31, 90, 148);
+
+        pdf.text(element.textContent.trim(), rand, y);
+
+        y += 5;
+    }
+
+    // Tabellen
+    else if (element.tagName === "TABLE") {
+        tabelleAusgeben(element);
+    }
+
+    // Trennlinien
+    else if (element.tagName === "HR") {
+        y += 2;
+        pdf.setDrawColor(180);
+        pdf.line(rand, y, breite - rand, y);
+        y += 5;
+    }
 }
-
-            else if (element.tagName === "TABLE") {
-                tabelleAusgeben(element);
-            }
-
-            else if (element.tagName === "HR") {
-                y += 2;
-                pdf.setDrawColor(180);
-                pdf.line(rand, y, breite - rand, y);
-                y += 5;
-            }
-        }
 
 		// Abkürzungen – automatisch aus zentraler Definition
 		var eintraege = Object.entries(abkuerzungen);
