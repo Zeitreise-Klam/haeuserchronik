@@ -394,7 +394,7 @@ function hilfeSchliessen() {
 }
 
 // --------------------------------
-// Suchfunktion
+// Suchfunktion Orts- und Adresssuche
 // --------------------------------
 
 var suchMarker = null;
@@ -577,14 +577,14 @@ function erstelleHausPopup(haus) {
             ${bilder}
         </div>
 		
-<div style="display:grid; grid-template-columns:105px 1fr; align-items:baseline; margin:10px 0 3px 0;">
-    <h4 style="margin:0; color:#1f5a94;">
-        Hausdaten
-    </h4>
-    ${String(haus.existiert || "").trim().toLowerCase() === "nein"
-        ? '<span style="font-size:13px; color:#b00000; font-weight:normal;">(Haus existiert nicht mehr)</span>'
-        : ""}
-</div>
+		<div style="display:grid; grid-template-columns:155px 1fr; align-items:baseline; margin:10px 0 3px 0;">
+			<h4 style="margin:0; color:#1f5a94;">
+				Hausdaten
+			</h4>
+			${String(haus.existiert || "").trim().toLowerCase() === "nein"
+				? '<span style="font-size:13px; color:#b00000; font-weight:normal;">(Haus existiert nicht mehr)</span>'
+				: ""}
+		</div>
 			
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             ${hausdaten}
@@ -761,9 +761,6 @@ async function haeuserLaden() {
     }
 }
 
-
-
-
 // --------------------------------
 // Suche nach Hausnamen und historischen Bezeichnungen
 // --------------------------------
@@ -801,35 +798,17 @@ var HausSucheControl = L.Control.extend({
             "#hausSucheErgebnisse"
         );
 
-        eingabe.addEventListener("input", function() {
+		eingabe.addEventListener("input", function() {
 
-            var suchtext = eingabe.value.trim().toLowerCase();
+			// Gemeindefilter auf "Alle Gemeinden" zurücksetzen
+			var gemeindeFilter = document.getElementById("gemeindeFilter");
 
-            ergebnisse.innerHTML = "";
+			if (gemeindeFilter && gemeindeFilter.value !== "") {
+				gemeindeFilter.value = "";
+				gemeindeFilter.dispatchEvent(new Event("change"));
+			}
 
-            if (suchtext.length < 2) return;
-
-            var treffer = hausMarkerListe.filter(function(eintrag) {
-
-                var haus = eintrag.haus;
-
-                var hausname = String(
-                    haus.hausname || ""
-                ).toLowerCase();
-
-                var historischeNamen = String(
-                    haus.historische_bezeichnungen || ""
-                ).toLowerCase();
-
-                return hausname.includes(suchtext) ||
-                       historischeNamen.includes(suchtext);
-            });
-
-            if (treffer.length === 0) {
-                ergebnisse.innerHTML =
-                    "<div>Kein Haus gefunden</div>";
-                return;
-            }
+			var suchtext = eingabe.value.trim().toLowerCase();
 
             treffer.forEach(function(eintrag) {
 
