@@ -44,15 +44,26 @@ function erstelleHausPopup(haus) {
 
 		// Besitzer
 		const besitzer = (haus.besitzer || []).map(function(e) {
+
+			const besitzerAnzeige = [
+				e.name,
+				e.beruf,
+				e.bemerkung
+			]
+			.filter(wert => wert && String(wert).trim() !== "")
+			.map(wert => htmlSicher(wert))
+			.join(" - ");
+
 			return `<tr>
 				<td style="padding:2px 6px;">
-				  ${e.quelle_link
-					? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
-					: (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
+					${e.quelle_link
+						? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
+						: (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
 				</td>
-				<td style="padding:2px 6px;">${htmlSicher(e.name)}</td>
+				<td style="padding:2px 6px;">${besitzerAnzeige}</td>
 				<td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
 			</tr>`;
+
 		}).join("");
 		
         // Sonstige Quellen
@@ -107,7 +118,7 @@ function erstelleHausPopup(haus) {
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
-                <th style="padding:3px 6px; text-align:left;">Besitzer // Beruf // Anmerkung</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer - Beruf - Anmerkung</th>
                 <th style="padding:3px 6px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
