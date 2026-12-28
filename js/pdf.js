@@ -409,7 +409,7 @@ for (const element of Array.from(inhalt.children)) {
 			pdf.setFontSize(8);
 			// Links
 			pdf.text(
-				"Digitale Häuserchronik",
+				"Digitale Häuserchronik – " + versionsnummer,
 				rand,
 				hoehe - 9
 			);
