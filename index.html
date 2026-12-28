@@ -18,13 +18,13 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
 </head>
 <body>
 
-<div id="passwortSperre" class="passwort-hintergrund">
+<div id="passwortSperre" class="passwort-hintergrund" style="display:none;">
 
     <div class="passwort-fenster">
 
         <h2>Digitale Häuserchronik</h2>
 
-        <p>Bitte Passwort eingeben, um die Anwendung zu öffnen.</p>
+        <p>Bitte Passwort eingeben, um das PDF zu erstellen.</p>
 
         <form onsubmit="passwortPruefen(event)">
 
@@ -47,7 +47,6 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
     </div>
 
 </div>
-
 
 <div id="hilfeHintergrund"
      class="hilfe-hintergrund"
@@ -264,8 +263,37 @@ haeuserLaden();
 // --------------------------------
 
 // HIER DEIN EIGENES PASSWORT EINTRAGEN
+// HIER DEIN EIGENES PASSWORT EINTRAGEN
 const richtigesPasswort = "0815";
 
+// PDF-Button zwischenspeichern
+var pdfButtonWartend = null;
+
+
+// PDF-Erstellung anfordern
+function pdfAnfordern(button) {
+
+    // Bereits in dieser Sitzung freigegeben?
+    if (sessionStorage.getItem("pdfFreigabe") === "ja") {
+
+        erstellePDF(button);
+        return;
+    }
+
+    // Button für später merken
+    pdfButtonWartend = button;
+
+    // Passwortfenster anzeigen
+    document.getElementById("passwortSperre").style.display = "flex";
+
+    document.getElementById("passwortEingabe").value = "";
+    document.getElementById("passwortFehler").textContent = "";
+
+    document.getElementById("passwortEingabe").focus();
+}
+
+
+// Passwort prüfen
 function passwortPruefen(event) {
 
     event.preventDefault();
@@ -274,9 +302,21 @@ function passwortPruefen(event) {
 
     if (eingabe === richtigesPasswort) {
 
-        sessionStorage.setItem("haeuserchronikFreigabe", "ja");
+        // PDF-Freigabe für diese Browsersitzung speichern
+        sessionStorage.setItem("pdfFreigabe", "ja");
+
+        // Passwortfenster schließen
         document.getElementById("passwortSperre").style.display = "none";
-		direktaufrufFreigeben();
+
+        // Gewünschtes PDF erstellen
+        if (pdfButtonWartend) {
+
+            var button = pdfButtonWartend;
+            pdfButtonWartend = null;
+
+            erstellePDF(button);
+        }
+
     } else {
 
         document.getElementById("passwortFehler").textContent =
@@ -284,14 +324,7 @@ function passwortPruefen(event) {
 
         document.getElementById("passwortEingabe").value = "";
         document.getElementById("passwortEingabe").focus();
-
     }
-}
-
-// Prüfen, ob die Seite bereits in diesem Tab freigegeben wurde
-if (sessionStorage.getItem("haeuserchronikFreigabe") === "ja") {
-    document.getElementById("passwortSperre").style.display = "none";
-	direktaufrufFreigeben();
 }
 
 </script>
