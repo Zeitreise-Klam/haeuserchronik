@@ -1,1 +1,249 @@
 
+// --------------------------------
+// Kartensteuerung
+// --------------------------------
+
+// Eigenes Haussymbol für die Marker
+var hausIcon = L.divIcon({
+    html: `
+        <div style="
+            font-size: 25px;
+            color: #8B0000;
+            text-shadow: 1px 1px 2px white;
+            line-height: 28px;
+        ">🏠</div>
+    `,
+    className: "haus-marker",
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -18]
+});
+
+
+// --------------------------------
+// Verschiedene Kartenhintergründe
+// --------------------------------
+
+// CARTO Voyager – mit API-Key
+var voyager = L.tileLayer(
+    'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5tlu_1_50088576875c1b4c800413d8',
+    {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        maxZoom: 20
+    }
+);
+
+// OpenTopoMap – Geländekarte
+var gelaendekarte = L.tileLayer(
+    'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; OpenTopoMap contributors',
+        maxZoom: 17
+    }
+);
+
+// Standardkarte
+voyager.addTo(karte);
+
+// Kartenauswahl
+var karten = {
+    "CARTO – Straßenkarte": voyager,
+    "OpenTopoMap – Gelände": gelaendekarte
+};
+
+L.control.layers(karten, null, {
+    position: 'topright'
+}).addTo(karte);
+
+
+// --------------------------------
+// Hilfe-Button unter Kartenauswahl
+// --------------------------------
+
+var HilfeControl = L.Control.extend({
+    options: {
+        position: 'topright'
+    },
+
+    onAdd: function() {
+        var container = L.DomUtil.create(
+            'div',
+            'leaflet-bar leaflet-control'
+        );
+
+        var button = L.DomUtil.create('a', '', container);
+
+        button.href = '#';
+        button.innerHTML = '?';
+        button.title = 'Hilfe zur Häuserchronik';
+        button.style.width = '30px';
+        button.style.height = '30px';
+        button.style.lineHeight = '30px';
+        button.style.textAlign = 'center';
+        button.style.fontWeight = 'bold';
+        button.style.fontSize = '20px';
+        button.style.color = '#333';
+        button.style.background = 'white';
+
+        L.DomEvent.disableClickPropagation(container);
+
+        L.DomEvent.on(button, 'click', function(e) {
+            L.DomEvent.preventDefault(e);
+            document.getElementById('hilfeFenster').style.display = 'block';
+            document.getElementById('hilfeHintergrund').style.display = 'block';
+        });
+
+        return container;
+    }
+});
+
+karte.addControl(new HilfeControl());
+
+
+function hilfeSchliessen() {
+    document.getElementById('hilfeFenster').style.display = 'none';
+    document.getElementById('hilfeHintergrund').style.display = 'none';
+}
+
+
+// --------------------------------
+// Suchfunktion Orts- und Adresssuche
+// --------------------------------
+
+var suchMarker = null;
+
+L.Control.geocoder({
+    defaultMarkGeocode: false,
+    position: 'topleft',
+    placeholder: 'Ort oder Adresse suchen...'
+})
+.on('markgeocode', function(e) {
+
+    // Altes Suchergebnis entfernen
+    if (suchMarker) {
+        karte.removeLayer(suchMarker);
+        suchMarker = null;
+    }
+
+    var ort = e.geocode.center;
+
+    // Rote Markierung erzeugen
+    suchMarker = L.marker(ort, {
+        icon: L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+            shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34]
+        })
+    }).addTo(karte);
+
+    // Bezeichnung anzeigen
+    suchMarker.bindPopup(
+        '<b>Suchergebnis</b><br>' +
+        e.geocode.name +
+        '<br><small>Zum Löschen Markierung anklicken</small>'
+    ).openPopup();
+
+    // Karte zum Suchergebnis bewegen
+    karte.setView(ort, 16);
+
+    // Suchmarkierung durch Anklicken löschen
+    suchMarker.on('click', function() {
+        karte.removeLayer(suchMarker);
+        suchMarker = null;
+    });
+
+}).addTo(karte);
+
+
+// --------------------------------
+// Gemeinde-Filter
+// --------------------------------
+
+function gemeindeFilterErstellen(haeuser) {
+
+    // Vorhandene Gemeinden ermitteln
+    const gemeinden = [...new Set(
+        haeuser
+            .filter(haus =>
+                Number.isFinite(Number(haus.breitengrad)) &&
+                Number.isFinite(Number(haus.laengengrad)) &&
+                String(haus.breitengrad).trim() !== "" &&
+                String(haus.laengengrad).trim() !== ""
+            )
+            .map(haus => String(haus.gemeinde || "").trim())
+            .filter(gemeinde => gemeinde !== "")
+    )].sort((a, b) => a.localeCompare(b, "de"));
+
+    // Leaflet-Steuerelement erstellen
+    const filter = L.control({ position: "topleft" });
+
+    filter.onAdd = function() {
+
+        const div = L.DomUtil.create("div", "gemeinde-filter");
+
+        div.innerHTML = `
+            <label for="gemeindeFilter"
+                style="font-weight:bold; margin-right:6px;">
+                Gemeinde:
+            </label>
+            <select id="gemeindeFilter">
+                <option value="">Alle Gemeinden</option>
+                ${gemeinden.map(gemeinde =>
+                    `<option value="${htmlSicher(gemeinde)}">
+                        ${htmlSicher(gemeinde)}
+                    </option>`
+                ).join("")}
+            </select>
+        `;
+
+        L.DomEvent.disableClickPropagation(div);
+
+        return div;
+    };
+
+    filter.addTo(karte);
+
+    // Filter anwenden und Kartenausschnitt anpassen
+    document.getElementById("gemeindeFilter")
+        .addEventListener("change", function() {
+
+            const auswahl = this.value;
+            const sichtbareMarker = [];
+
+            hausMarkerListe.forEach(function(eintrag) {
+
+                if (!auswahl || eintrag.haus.gemeinde === auswahl) {
+
+                    eintrag.marker.addTo(karte);
+                    sichtbareMarker.push(eintrag.marker);
+
+                } else {
+
+                    karte.removeLayer(eintrag.marker);
+
+                }
+
+            });
+
+            // Zoom auf die ausgewählten Häuser
+            if (sichtbareMarker.length > 0) {
+
+                const gruppenBereich = L.featureGroup(sichtbareMarker);
+
+                karte.fitBounds(gruppenBereich.getBounds(), {
+                    padding: [40, 40],
+                    maxZoom: 16
+                });
+
+            } else {
+
+                // Keine Häuser gefunden: zurück zur Gesamtansicht
+                karte.setView([48.227266, 14.785529], 13);
+
+            }
+
+        });
+
+} // Ende gemeindeFilterErstellen()
