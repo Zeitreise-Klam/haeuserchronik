@@ -52,7 +52,7 @@ function erstelleHausPopup(haus) {
 		]
 		.filter(wert => wert && String(wert).trim() !== "")
 		.map(wert => htmlSicher(wert))
-		.join(" - ");
+		.join(" – ");
 
 			return `<tr>
 				<td style="padding:2px 6px;">
@@ -125,7 +125,7 @@ function erstelleHausPopup(haus) {
         </table>
         ${sonstigeQuellenTabelle}
     </div>
-    <button onclick="erstellePDF(this)"
+    <button onclick="pdfAnfordern(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
         PDF erstellen
     </button>`;
