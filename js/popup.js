@@ -1,0 +1,136 @@
+function erstelleHausPopup(haus) {
+    const bilder = (haus.bilder || []).map(function(bild) {
+        const pfad = "Fotos/" + bild.dateiname;
+        return `<img src="${htmlSicher(pfad)}"
+            onclick="zeigeGross(this.src)"
+            style="width:130px; max-width:100%; cursor:zoom-in;"
+            title="Zum Vergrößern anklicken"
+            alt="${htmlSicher(bild.beschreibung || bild.dateiname)}">`;
+    }).join("");
+		// Pfarre mit Link
+		const pfarre = htmlSicher(haus.pfarre || "");
+		const pfarreAnzeige = haus.pfarre_link
+			? `<a href="${htmlSicher(haus.pfarre_link)}" target="_blank" rel="noopener noreferrer">${pfarre}</a>`
+			: pfarre;
+		// Adresse mit Link			
+		const adresse = htmlSicher(haus.adresse || "");
+		const adresseAnzeige = haus.adresse_link
+			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
+			: adresse;
+
+		const hausdaten = [
+			...(String(haus.existiert || "").trim().toLowerCase() === "nein"
+        ? [["Haus:", "existiert nicht mehr"]]
+        : []),
+        ["Adresse:", adresseAnzeige],
+        ["Gemeinde:", haus.gemeinde],
+		["Bezirk/Land/Staat:", [
+			haus.bezirk,
+			haus.bezirk_land,
+			haus.bezirk_staat
+		].filter(wert => wert && String(wert).trim() !== "").join(" – ")],
+        [abk("HS") + " / Amt:", haus.herrschaft_amt],
+        ["Pfarre:", pfarreAnzeige],
+        ["Adresse alt:", haus.adresse_alt],
+		["Bemerkung:", haus.bemerkung]
+    ].map(function(e) {
+        return `<tr>
+            <td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
+            <td style="padding:2px 4px;">${e[1] || ""}</td>
+        </tr>`;
+    }).join("");
+
+		const besitzer = (haus.besitzer || []).map(function(e) {
+			return `<tr>
+				<td style="padding:2px 6px;">
+				  ${e.quelle_link
+					? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
+					: (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
+				</td>
+				<td style="padding:2px 6px;">${htmlSicher(e.name)}</td>
+				<td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
+			</tr>`;
+		}).join("");
+		
+        // Sonstige Quellen
+        const sonstigeQuellen = (haus.quellen || []).map(function(q) {
+            return `<tr>
+                <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
+                <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
+                <td style="padding:2px 6px;">
+                    ${q.link
+                        ? `<a href="${htmlSicher(q.link)}"
+                             target="_blank"
+                             rel="noopener noreferrer">Link</a>`
+                        : ""}
+                </td>
+            </tr>`;
+        }).join("");
+
+        const sonstigeQuellenTabelle = sonstigeQuellen
+            ? `
+				<hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+                <h4 style="margin:10px 0 3px 0; color:#1f5a94;">Sonstige Quellen</h4>
+                <table id="quellenTabelle"
+                       style="width:100%; border-collapse:collapse; line-height:1.2;">
+                    <tr style="background:#eeeeee;">
+                        <th style="padding:3px 6px; text-align:left;">Kürzel</th>
+                        <th style="padding:3px 6px; text-align:left;">Quellenart</th>
+                        <th style="padding:3px 6px; text-align:left;">Link</th>
+                    </tr>
+                    ${sonstigeQuellen}
+                </table>
+            `
+            : "";
+
+		return `
+    <div class="pdf-inhalt">
+        <h3 style="margin:5px 0 10px 0;">${htmlSicher(haus.historische_bezeichnungen || haus.hausname)}</h3>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            ${bilder}
+        </div>
+		
+		<div style="display:grid; grid-template-columns:153px 1fr; align-items:baseline; margin:10px 0 3px 0;">
+			<h4 style="margin:0; color:#1f5a94;">
+				Hausdaten
+			</h4>
+			${String(haus.existiert || "").trim().toLowerCase() === "nein"
+				? '<span style="font-size:13px; color:#b00000; font-weight:normal;">(Haus existiert nicht mehr)</span>'
+				: ""}
+		</div>
+			
+        <table style="width:100%; border-collapse:collapse; line-height:1.2;">
+            ${hausdaten}
+        </table>
+
+        <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+        <h4 style="margin:5px 0 3px 0; color:#1f5a94;">Besitzer</h4>
+        <table style="width:100%; border-collapse:collapse; line-height:1.2;">
+            <tr style="background:#eeeeee;">
+                <th style="padding:3px 6px; text-align:left;">Quelle</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer // Beruf // Anmerkung</th>
+                <th style="padding:3px 6px; text-align:left;">Jahr</th>
+            </tr>
+            ${besitzer}
+        </table>
+        ${sonstigeQuellenTabelle}
+    </div>
+    <button onclick="erstellePDF(this)"
+        style="margin-top:12px; padding:7px 14px; cursor:pointer;">
+        PDF erstellen
+    </button>`;
+}
+
+// --------------------------------
+// Funktionen Bild groß zeigen
+// --------------------------------
+
+function zeigeGross(bild) {
+    document.getElementById("grossesBild").src = bild;
+    document.getElementById("bildGross").style.display = "flex";
+}
+
+function schliesseGross() {
+    document.getElementById("bildGross").style.display = "none";
+}
