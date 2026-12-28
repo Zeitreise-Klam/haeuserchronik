@@ -429,7 +429,8 @@ for (const element of Array.from(inhalt.children)) {
 			);
 		}
 
-        pdf.save("Hauschronik.pdf");
+		var hausId = inhalt.dataset.hausId || "Hauschronik";
+		pdf.save(hausId + ".pdf");
 
     } catch (fehler) {
         console.error("PDF-Fehler:", fehler);

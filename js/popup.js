@@ -98,7 +98,7 @@ function erstelleHausPopup(haus) {
             : "";
 
 		return `
-    <div class="pdf-inhalt">
+    <div class="pdf-inhalt" data-haus-id="${htmlSicher(haus.haus_id)}">
         <h3 style="margin:5px 0 10px 0;">${htmlSicher(haus.historische_bezeichnungen || haus.hausname)}</h3>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
