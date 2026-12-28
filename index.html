@@ -39,7 +39,9 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
             <br>
 
             <button type="submit">Freischalten</button>
-
+			<button type="button" onclick="passwortAbbrechen()">
+				Abbrechen
+			</button>
         </form>
 
         <p id="passwortFehler" class="passwort-fehler"></p>
@@ -326,7 +328,16 @@ function passwortPruefen(event) {
         document.getElementById("passwortEingabe").focus();
     }
 }
+// Passwortabfrage abbrechen
+function passwortAbbrechen() {
 
+    document.getElementById("passwortSperre").style.display = "none";
+
+    document.getElementById("passwortEingabe").value = "";
+    document.getElementById("passwortFehler").textContent = "";
+
+    pdfButtonWartend = null;
+}
 </script>
 </body>
 </html>
