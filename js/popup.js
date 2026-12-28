@@ -17,29 +17,32 @@ function erstelleHausPopup(haus) {
 		const adresseAnzeige = haus.adresse_link
 			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
 			: adresse;
-
+		// Hausdaten
 		const hausdaten = [
-			...(String(haus.existiert || "").trim().toLowerCase() === "nein"
-        ? [["Haus:", "existiert nicht mehr"]]
-        : []),
-        ["Adresse:", adresseAnzeige],
-        ["Gemeinde:", haus.gemeinde],
-		["Bezirk/Land/Staat:", [
-			haus.bezirk,
-			haus.bezirk_land,
-			haus.bezirk_staat
-		].filter(wert => wert && String(wert).trim() !== "").join(" – ")],
-        [abk("HS") + " / Amt:", haus.herrschaft_amt],
-        ["Pfarre:", pfarreAnzeige],
-        ["Adresse alt:", haus.adresse_alt],
-		["Bemerkung:", haus.bemerkung]
-    ].map(function(e) {
-        return `<tr>
-            <td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
-            <td style="padding:2px 4px;">${e[1] || ""}</td>
-        </tr>`;
-    }).join("");
+			["Haus_ID:", htmlSicher(haus.haus_id || "") +
+				(String(haus.existiert || "").trim().toLowerCase() === "nein"
+					? ' &nbsp; – &nbsp; <span style="color:#b00000;">(Haus existiert nicht mehr)</span>'
+					: "")
+			],
+			["Adresse:", adresseAnzeige],
+			["Gemeinde:", haus.gemeinde],
+			["Bezirk/Land/Staat:", [
+				haus.bezirk,
+				haus.bezirk_land,
+				haus.bezirk_staat
+			].filter(wert => wert && String(wert).trim() !== "").join(" – ")],
+			[abk("HS") + " / Amt:", haus.herrschaft_amt],
+			["Pfarre:", pfarreAnzeige],
+			["Adresse alt:", haus.adresse_alt],
+			["Bemerkung:", haus.bemerkung]
+		].map(function(e) {
+			return `<tr>
+				<td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
+				<td style="padding:2px 4px;">${e[1] || ""}</td>
+			</tr>`;
+		}).join("");
 
+		// Besitzer
 		const besitzer = (haus.besitzer || []).map(function(e) {
 			return `<tr>
 				<td style="padding:2px 6px;">
@@ -90,16 +93,11 @@ function erstelleHausPopup(haus) {
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
             ${bilder}
         </div>
+
+		<h4 style="margin:10px 0 3px 0; color:#1f5a94;">
+			Hausdaten
+		</h4>
 		
-		<div style="display:grid; grid-template-columns:153px 1fr; align-items:baseline; margin:10px 0 3px 0;">
-			<h4 style="margin:0; color:#1f5a94;">
-				Hausdaten
-			</h4>
-			${String(haus.existiert || "").trim().toLowerCase() === "nein"
-				? '<span style="font-size:13px; color:#b00000; font-weight:normal;">(Haus existiert nicht mehr)</span>'
-				: ""}
-		</div>
-			
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             ${hausdaten}
         </table>
