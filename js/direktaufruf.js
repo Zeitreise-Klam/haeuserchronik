@@ -1,32 +1,23 @@
-
 // --------------------------------
 // Direktaufruf eines Hauses über die Haus-ID
 // --------------------------------
 
 var direktaufrufDatenGeladen = false;
-var direktaufrufFreigegeben = false;
 var direktaufrufAusgefuehrt = false;
 
 
 // Hausdaten sind vollständig geladen
 function direktaufrufDatenBereit() {
+
     direktaufrufDatenGeladen = true;
     pruefeHausDirektaufruf();
 }
 
 
-// Passwort wurde erfolgreich eingegeben
-function direktaufrufFreigeben() {
-    direktaufrufFreigegeben = true;
-    pruefeHausDirektaufruf();
-}
-
-
-// Prüfen, ob beide Voraussetzungen erfüllt sind
+// Prüfen, ob Hausdaten geladen sind
 function pruefeHausDirektaufruf() {
 
     if (!direktaufrufDatenGeladen ||
-        !direktaufrufFreigegeben ||
         direktaufrufAusgefuehrt) {
         return;
     }
