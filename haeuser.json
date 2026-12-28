@@ -2,342 +2,6 @@
   "version": 1,
   "haeuser": [
     {
-      "haus_id": "A-PE-KL-0022",
-      "hausname": "Sailerhaus",
-      "existiert": "",
-      "tooltip": "Sailerhaus",
-      "historische_bezeichnungen": "Sailerhaus (AGB), Seilerhaus (JL), Seilerwerkstatt (TG)",
-      "adresse": "Klam 22",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Markt",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.227266,
-      "laengengrad": 14.785529,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Welßer Thomas",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Steindl Anton",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Staindl Anton",
-          "jahr": "1781",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396"
-        }
-      ],
-      "bilder": [
-        {
-          "dateiname": "A-PE-KL-0022_01.jpg",
-          "beschreibung": "",
-          "reihenfolge": 1
-        },
-        {
-          "dateiname": "A-PE-KL-0022_02.jpg",
-          "beschreibung": "",
-          "reihenfolge": 2
-        }
-      ]
-    },
-    {
-      "haus_id": "A-PE-KL-0013",
-      "hausname": "Bachwirt",
-      "existiert": "",
-      "tooltip": "Bachwirt",
-      "historische_bezeichnungen": "Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)",
-      "adresse": "Klam 13",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Markt",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.225726,
-      "laengengrad": 14.78386,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Mayrfaltl Michael",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Schwarzmannseder Martin",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Schwarzmanseder Martin",
-          "jahr": "1778",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397"
-        }
-      ],
-      "bilder": [
-        {
-          "dateiname": "A-PE-KL-0013_01.jpg",
-          "beschreibung": "",
-          "reihenfolge": 1
-        },
-        {
-          "dateiname": "A-PE-KL-0013_02.jpg",
-          "beschreibung": "",
-          "reihenfolge": 2
-        }
-      ]
-    },
-    {
-      "haus_id": "A-PE-KL-0023",
-      "hausname": "Maurermeister",
-      "existiert": "",
-      "tooltip": "Maurermeister",
-      "historische_bezeichnungen": "Hufschmiede (AGB), Hufschmiede (JL), Hufschmiedwerkstatt (TG)",
-      "adresse": "Klam 23",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Markt",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.226914,
-      "laengengrad": 14.785205,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Aßanger Eliaß",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Weindl Lorenz",
-          "jahr": "nb",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Spittersperger Ignatz",
-          "jahr": "1781",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387"
-        }
-      ],
-      "bilder": [
-        {
-          "dateiname": "A-PE-KL-0023_01.jpg",
-          "beschreibung": "",
-          "reihenfolge": 1
-        }
-      ]
-    },
-    {
-      "haus_id": "A-PE-KL-0051",
-      "hausname": "Hubergut",
-      "existiert": "",
-      "tooltip": "Hubergut",
-      "historische_bezeichnungen": "Hubergut (AGB), Hubergut (JL), oA (zu Hörnpach) (TG)",
-      "adresse": "Oberhörnbach 1",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Kreuzen Amt Hochschachen",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.22896,
-      "laengengrad": 14.794199,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "KB",
-          "quelle_id": "KLAM-OBH-001_1",
-          "quelle_link": "",
-          "name": "Jakob Aichinger, Bauer, Ehe mit Maria Lettner",
-          "jahr": "12.02.1661",
-          "bemerkung": "Ehe mit Maria Lettner"
-        },
-        {
-          "quelle": "HS",
-          "quelle_id": "KLAM-OBH-001_2",
-          "quelle_link": "",
-          "name": "Jakob Aichinger, Bauer, Anstiftung Sohn Jakob",
-          "jahr": "24.10.1709",
-          "bemerkung": "Anstiftung Sohn Jakob"
-        },
-        {
-          "quelle": "HS",
-          "quelle_id": "KLAM-OBH-001_3",
-          "quelle_link": "",
-          "name": "Jakob Aichinger, Bauer, Anstiftung Sohn Jakob ",
-          "jahr": "13.05.1743",
-          "bemerkung": "Anstiftung Sohn Jakob "
-        },
-        {
-          "quelle": "HS",
-          "quelle_id": "KLAM-OBH-001_4",
-          "quelle_link": "",
-          "name": "Johann Aichinger, Bauer, Witwe Magdalena Ehe mit Johann Achleitner  ",
-          "jahr": "06.09.1771",
-          "bemerkung": "Witwe Magdalena Ehe mit Johann Achleitner  "
-        },
-        {
-          "quelle": "HS",
-          "quelle_id": "KLAM-OBH-001_5",
-          "quelle_link": "",
-          "name": "Ignaz Achleitner, Bauer, Übergabe an Sohn Ignaz ",
-          "jahr": "27.03.1828",
-          "bemerkung": "Übergabe an Sohn Ignaz "
-        },
-        {
-          "quelle": "HS",
-          "quelle_id": "KLAM-OBH-001_6",
-          "quelle_link": "",
-          "name": "Johann Achleitner, Bauer, Übergabe an Sohn Johann ",
-          "jahr": "03.12.1832",
-          "bemerkung": "Übergabe an Sohn Johann "
-        },
-        {
-          "quelle": "NGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Ignaz Brandstetter, Bauer, Bürgermeister",
-          "jahr": "ca. 1912",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33360"
-        }
-      ],
-      "bilder": []
-    },
-    {
-      "haus_id": "A-PE-KL-0001",
-      "hausname": "Bäck- und Wirtshaus",
-      "existiert": "",
-      "tooltip": "Bäck- und Wirtshaus",
-      "historische_bezeichnungen": "Bäck- und Wirtshaus (AGB), Bäckenhaus (JL), Bäckerwerkstatt und Wirtshaus (TG)",
-      "adresse": "Klam 1",
-      "adresse_link": "https://maps.app.goo.gl/CRzLB6UKBrBhEg8N6",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Markt",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "https://de.wikipedia.org/wiki/Pfarrkirche_Klam",
-      "breitengrad": 48.2242886692215,
-      "laengengrad": 14.7817223973065,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Scheimpöckh Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Erb Martin",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Erb Martin",
-          "jahr": 1781,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33375"
-        }
-      ],
-      "bilder": [
-        {
-          "dateiname": "A-PE-KL-0001_01.jpg",
-          "beschreibung": "",
-          "reihenfolge": 1
-        }
-      ]
-    },
-    {
       "haus_id": "1",
       "hausname": "Burghof",
       "existiert": "",
@@ -575,60 +239,6 @@
         }
       ],
       "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "A-PE-NK-0001",
-      "hausname": "Daxbaurnhof ",
-      "existiert": "",
-      "tooltip": "Daxbaurnhof ",
-      "historische_bezeichnungen": "Daxbaurnhof (AGB), Dachsbaurngut (JL), Taxbaurnhof (TG)",
-      "adresse": "Niederkalmberg 3",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Bad Kreuzen Hofamt",
-      "pfarre": "Bad Kreuzen, Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.243971,
-      "laengengrad": 14.792234,
-      "adresse_alt": "Kalmberg 17, Niederkalmberg 3",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Geyrhofer Philipp ",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Achleithner Michael",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Achlehner Michael",
-          "jahr": "",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=32418"
-        }
-      ],
       "bilder": []
     },
     {
@@ -3190,7 +2800,7 @@
       "bilder": []
     },
     {
-      "haus_id": "74",
+      "haus_id": "A-UU-SF-0001",
       "hausname": "Kamplmühle",
       "existiert": "",
       "tooltip": "Kamplmühle",
@@ -3213,7 +2823,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Kampplmühlner Michael",
+          "name": "Kampplmühlner Michael, Müller",
           "jahr": "",
           "bemerkung": ""
         },
@@ -3221,7 +2831,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Kamplmühlner Philipp",
+          "name": "Kamplmühlner Philipp, Müller",
           "jahr": "",
           "bemerkung": ""
         },
@@ -3229,13 +2839,35 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Kamplmüller Philipp",
-          "jahr": "",
-          "bemerkung": ""
+          "name": "Kamplmüller Philipp, Müllermeister, Eintrag 1",
+          "jahr": 1790,
+          "bemerkung": "Eintrag 1"
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Kamplmüller Philipp, Müllermeister, Eintrag 2",
+          "jahr": 1761,
+          "bemerkung": "Eintrag 2"
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Kamplmühler Joseph, Müllermeister, Eintrag 3",
+          "jahr": 1846,
+          "bemerkung": "Eintrag 3"
         }
       ],
       "quellen": [],
-      "bilder": []
+      "bilder": [
+        {
+          "dateiname": "A-UU-SF-0001_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
     },
     {
       "haus_id": "75",
@@ -3256,37 +2888,12 @@
       "laengengrad": 14.354003,
       "adresse_alt": "Kolgrub, Allhut 7",
       "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Nisslmühlner Melchardt",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Foisner Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Foißner Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        }
-      ],
+      "besitzer": [],
       "quellen": [],
       "bilder": []
     },
     {
-      "haus_id": "76",
+      "haus_id": "A-UU-RT-0001",
       "hausname": "Hofbauernhaus",
       "existiert": "",
       "tooltip": "Hofbauernhaus",
@@ -3309,7 +2916,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Manzenreither Franz",
+          "name": "Manzenreither Franz, Bauer",
           "jahr": "",
           "bemerkung": ""
         },
@@ -3317,7 +2924,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Manzenreither Michael",
+          "name": "Manzenreither Michael, Bauer",
           "jahr": "",
           "bemerkung": ""
         },
@@ -3325,13 +2932,35 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "Manzenreiter Michael",
-          "jahr": "",
-          "bemerkung": ""
+          "name": "Manzenreiter Michael, Bauer, Eintrag 1",
+          "jahr": 1790,
+          "bemerkung": "Eintrag 1"
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Manzenreiter Michael, Bauer, Eintrag 2",
+          "jahr": 1773,
+          "bemerkung": "Eintrag 2"
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Manzenreiter Joseph, Bauer, Eintrag 3",
+          "jahr": 1810,
+          "bemerkung": "Eintrag 3"
         }
       ],
       "quellen": [],
-      "bilder": []
+      "bilder": [
+        {
+          "dateiname": "A-UU-RT-0001_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
     },
     {
       "haus_id": "77",
@@ -3546,10 +3175,26 @@
       "bemerkung": "",
       "besitzer": [
         {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "nb",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
           "name": "Achleitner Anton",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "nb",
           "jahr": "",
           "bemerkung": ""
         }
@@ -4523,702 +4168,6 @@
       "bilder": []
     },
     {
-      "haus_id": "134",
-      "hausname": "Achleitnerlehen",
-      "existiert": "nein",
-      "tooltip": "Achleitnerlehen",
-      "historische_bezeichnungen": "Achleitnerlehen (AGB), Achleitnerlehen (JL), Achleithen Lechen (TG)",
-      "adresse": "Wetzelsberg 25",
-      "adresse_link": "",
-      "gemeinde": "Pabneukirchen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Kreuzen Amt Neudorf",
-      "pfarre": "Pabneukirchen",
-      "pfarre_link": "",
-      "breitengrad": 48.343345,
-      "laengengrad": 14.80434,
-      "adresse_alt": "Puchberg, Wetzelsberg 23, 25",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Harrer Thomas",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Harrer Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "160",
-      "hausname": "Höllgruber",
-      "existiert": "",
-      "tooltip": "Höllgruber",
-      "historische_bezeichnungen": "Höllgruber, Hallgruber  (AGB), an der Höllgrub (JL), Höllgruebergut (TG)",
-      "adresse": "Neudorf 24",
-      "adresse_link": "",
-      "gemeinde": "Pabneukirchen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Bad Zell Gotteshaus",
-      "pfarre": "Pabneukirchen",
-      "pfarre_link": "",
-      "breitengrad": 48.350273,
-      "laengengrad": 14.832684,
-      "adresse_alt": "Neudorf 24, 32",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Fuerthlechner Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Fürtlechner Johann",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Luftensteiner Joseph",
-          "jahr": 1810,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "294",
-      "hausname": "Kammerhof",
-      "existiert": "",
-      "tooltip": "Kammerhof",
-      "historische_bezeichnungen": "Kamerhof (AGB), Kammerhof (JL), Cammerhof (TG)",
-      "adresse": "Wetzelsberg 12",
-      "adresse_link": "",
-      "gemeinde": "Pabneukirchen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Bad Kreuzen Amt Neudorf",
-      "pfarre": "Pabneukirchen",
-      "pfarre_link": "",
-      "breitengrad": 48.33702,
-      "laengengrad": 14.797499,
-      "adresse_alt": "Wetzelsberg 11",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Palmetzhofer Simon",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Palmetshofer Simon",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Palmetshofer Philipp",
-          "jahr": 1786,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "296",
-      "hausname": "Walterhof",
-      "existiert": "",
-      "tooltip": "Walterhof",
-      "historische_bezeichnungen": "Walterhof (AGB), Walterhof (JL), Waltenerhof (TG)",
-      "adresse": "Unter-Pabneukirchen 7",
-      "adresse_link": "",
-      "gemeinde": "Pabneukirchen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Bad Kreuzen Amt Neudorf",
-      "pfarre": "Pabneukirchen",
-      "pfarre_link": "",
-      "breitengrad": 48.301232,
-      "laengengrad": 14.791841,
-      "adresse_alt": "Pabneukirchen 7, 61, Winklgraben",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Mitterlechner Simon",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Wimer Jakob",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Wimmer Jakob",
-          "jahr": 1786,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "297",
-      "hausname": "Obergrimbergergut",
-      "existiert": "",
-      "tooltip": "Obergrimbergergut",
-      "historische_bezeichnungen": "Obergrinberg (AGB), Obergrimbergergut (JL), Obergrimberg (TG)",
-      "adresse": "Dörfl 14",
-      "adresse_link": "",
-      "gemeinde": "Waldhausen im Strudengau",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Dimbach Markt",
-      "pfarre": "Waldhausen im Strudengau",
-      "pfarre_link": "",
-      "breitengrad": 48.275063,
-      "laengengrad": 14.898392,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Leonhardsberger Martin",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Leonhardsberger Martin",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Höberstockmüllner Johann",
-          "jahr": 1788,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "298",
-      "hausname": "Marthofergut",
-      "existiert": "",
-      "tooltip": "Marthofergut",
-      "historische_bezeichnungen": "Marthof (AGB), Marthofergut (JL), Marthof (TG)",
-      "adresse": "Unterdörfl 11",
-      "adresse_link": "",
-      "gemeinde": "Bad Kreuzen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Waldhausen Stift Amt Hinterngloz",
-      "pfarre": "Bad Kreuzen",
-      "pfarre_link": "",
-      "breitengrad": 48.278922,
-      "laengengrad": 14.813452,
-      "adresse_alt": "Dörfl 21",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gassner Philipp",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gassner Martin",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gassner Martin",
-          "jahr": 1779,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "299",
-      "hausname": "Ysperleithen",
-      "existiert": "",
-      "tooltip": "Ysperleithen",
-      "historische_bezeichnungen": "Ysperleithen (AGB), Ischberleuthnergut (JL), Ysperleithen (TG)",
-      "adresse": "Handberg 36",
-      "adresse_link": "",
-      "gemeinde": "Waldhausen im Strudengau",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Waldhausen Stift Hofamt",
-      "pfarre": "Waldhausen im Strudengau",
-      "pfarre_link": "",
-      "breitengrad": 48.268859,
-      "laengengrad": 14.984848,
-      "adresse_alt": "Waldhausen 174, 177",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Lienhardsberger Urban",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Wurtzer Anton",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Wurzer Anton",
-          "jahr": 1781,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "300",
-      "hausname": "Äussere Hofstatt",
-      "existiert": "nein",
-      "tooltip": "Äussere Hofstatt",
-      "historische_bezeichnungen": "Hofstatt, äußere (AGB), Äussere Hofstatt (JL), Hofstattl (TG)",
-      "adresse": "Eizendorf 21",
-      "adresse_link": "",
-      "gemeinde": "Saxen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Amt Saxen",
-      "pfarre": "Saxen",
-      "pfarre_link": "",
-      "breitengrad": 48.193122,
-      "laengengrad": 14.771197,
-      "adresse_alt": "Eizendorf 21",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Lanzinger Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Lanzinger Leopold",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Lanzinger Leopold",
-          "jahr": 1780,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "301",
-      "hausname": "Hofstatt am Stein",
-      "existiert": "",
-      "tooltip": "Hofstatt am Stein",
-      "historische_bezeichnungen": "Hofstatt am Stein (AGB), Hofstatt an Stein (JL), Hofstatt am Stain (TG)",
-      "adresse": "Au 3",
-      "adresse_link": "",
-      "gemeinde": "Saxen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Baumgartenberg Stift Hofamt",
-      "pfarre": "Saxen",
-      "pfarre_link": "",
-      "breitengrad": 48.212615,
-      "laengengrad": 14.770872,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Fröschl Georg",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Göschl Mathias",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Göschl Mathias",
-          "jahr": 1781,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "302",
-      "hausname": "Hofaichinger",
-      "existiert": "nein",
-      "tooltip": "Hofaichinger",
-      "historische_bezeichnungen": "Hofaichinger (AGB), Hofaignergut (JL), Hof Aichel (TG)",
-      "adresse": "Froschau 8",
-      "adresse_link": "",
-      "gemeinde": "Saxen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Amt Saxen",
-      "pfarre": "Saxen",
-      "pfarre_link": "",
-      "breitengrad": 48.203338,
-      "laengengrad": 14.784308,
-      "adresse_alt": "Gstötten",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Halbmer Johann",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Achleitner Jakob",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Achleitner Jakob",
-          "jahr": 1767,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "303",
-      "hausname": "Lehen auf der Straß",
-      "existiert": "nein",
-      "tooltip": "Lehen auf der Straß",
-      "historische_bezeichnungen": "Lehen auf der Straß (AGB), Lehen bei der Straß (JL), Lehen auf der Strass (TG)",
-      "adresse": "Eizendorf 20",
-      "adresse_link": "",
-      "gemeinde": "Saxen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Baumgartenberg Stift Hofamt",
-      "pfarre": "Saxen",
-      "pfarre_link": "",
-      "breitengrad": 48.193549,
-      "laengengrad": 14.770757,
-      "adresse_alt": "Eizendorf 20",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Collman Jacob",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Haslingerin Elisabeth",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Haslinger Franz",
-          "jahr": 1790,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "304",
-      "hausname": "Stromayrrigl ",
-      "existiert": "",
-      "tooltip": "Stromayrrigl ",
-      "historische_bezeichnungen": "Stromayrrigl (AGB), Strohmayrrigel (JL), Stromayrriglergut (TG)",
-      "adresse": "Lehen 16",
-      "adresse_link": "",
-      "gemeinde": "Grein",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Grein Gotteshaus St.Ägidi",
-      "pfarre": "Grein",
-      "pfarre_link": "",
-      "breitengrad": 48.251449,
-      "laengengrad": 14.833085,
-      "adresse_alt": "Lehen 13",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Langeder Andre",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Langeder Martin",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Langeder Martin",
-          "jahr": 1775,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "305",
-      "hausname": "Priemühle",
-      "existiert": "",
-      "tooltip": "Priemühle",
-      "historische_bezeichnungen": "Priemühle (AGB), Priemühle (JL), Prühmühle (TG)",
-      "adresse": "Kreuznerstraße 67",
-      "adresse_link": "",
-      "gemeinde": "Grein",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Kreuzen Hofamt",
-      "pfarre": "Grein",
-      "pfarre_link": "",
-      "breitengrad": 48.233055,
-      "laengengrad": 14.842236,
-      "adresse_alt": "Lehen 27, Lehen 23",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Kerschbaummayr Eliaß",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Kerschbaumer Johann",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Kerschbaummayr Johann",
-          "jahr": 1790,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "306",
-      "hausname": "Schusterhäusel",
-      "existiert": "",
-      "tooltip": "Schusterhäusel",
-      "historische_bezeichnungen": "Fürnhamer Kramer (AGB), Schusterhäusel (JL)",
-      "adresse": "Klam 9",
-      "adresse_link": "",
-      "gemeinde": "Klam",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam",
-      "pfarre": "Saxen, ab 1784 Klam",
-      "pfarre_link": "",
-      "breitengrad": 48.225172,
-      "laengengrad": 14.783368,
-      "adresse_alt": "Klam 9",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Füerhammer Franz",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Fürnhammer Joseph",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Führnhamer Joseph",
-          "jahr": 1777,
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "307",
-      "hausname": "Tannamühle",
-      "existiert": "nein",
-      "tooltip": "Tannamühle",
-      "historische_bezeichnungen": "Tannamühle, Thonamühle",
-      "adresse": "Schaltberg 6",
-      "adresse_link": "",
-      "gemeinde": "Neustadtl an der Donau",
-      "bezirk": "Amstetten",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "",
-      "pfarre": "Neustadtl an der Donau",
-      "pfarre_link": "",
-      "breitengrad": 48.1955,
-      "laengengrad": 14.880372,
-      "adresse_alt": "",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Zuber Georg",
-          "jahr": "",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [],
-      "bilder": []
-    },
-    {
       "haus_id": "104",
       "hausname": "Rauchengut",
       "existiert": "",
@@ -5335,60 +4284,6 @@
       "bemerkung": "",
       "besitzer": [],
       "quellen": [],
-      "bilder": []
-    },
-    {
-      "haus_id": "A-PE-SA-0001",
-      "hausname": "Rabbäckgütl in Raba",
-      "existiert": "",
-      "tooltip": "Rabbäckgütl in Raba",
-      "historische_bezeichnungen": "Gütl in Rada (AGB), Rabbäckgütl in Raba (JL), Hofstatt Rohrbach (Gmain Raböckh) (TG)",
-      "adresse": "Letten 3",
-      "adresse_link": "",
-      "gemeinde": "Saxen",
-      "bezirk": "Perg",
-      "bezirk_land": "OÖ.",
-      "bezirk_staat": "Österreich",
-      "herrschaft_amt": "Klam Amt Klam",
-      "pfarre": "Saxen",
-      "pfarre_link": "",
-      "breitengrad": 48.22177,
-      "laengengrad": 14.805475,
-      "adresse_alt": "Rohrbach",
-      "bemerkung": "",
-      "besitzer": [
-        {
-          "quelle": "TG",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gmainer Matthiaß",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "JL",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gmeiner Andreas",
-          "jahr": "",
-          "bemerkung": ""
-        },
-        {
-          "quelle": "AGB",
-          "quelle_id": "",
-          "quelle_link": "",
-          "name": "Gmainer Andreas",
-          "jahr": "",
-          "bemerkung": ""
-        }
-      ],
-      "quellen": [
-        {
-          "quelle_kuerzel": "DORIS",
-          "quellenart": "Hofnamen und Häusergeschichte",
-          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=35727"
-        }
-      ],
       "bilder": []
     },
     {
@@ -6487,6 +5382,46 @@
           "quelle_id": "",
           "quelle_link": "",
           "name": "",
+          "jahr": "",
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "134",
+      "hausname": "Achleitnerlehen",
+      "existiert": "nein",
+      "tooltip": "Achleitnerlehen",
+      "historische_bezeichnungen": "Achleitnerlehen (AGB), Achleitnerlehen (JL), Achleithen Lechen (TG)",
+      "adresse": "Wetzelsberg 25",
+      "adresse_link": "",
+      "gemeinde": "Pabneukirchen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Kreuzen Amt Neudorf",
+      "pfarre": "Pabneukirchen",
+      "pfarre_link": "",
+      "breitengrad": 48.343345,
+      "laengengrad": 14.80434,
+      "adresse_alt": "Puchberg, Wetzelsberg 23, 25",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Harrer Thomas",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Harrer Joseph",
           "jahr": "",
           "bemerkung": ""
         }
@@ -7648,6 +6583,54 @@
           "quelle_link": "",
           "name": "Walterer Michael",
           "jahr": 1796,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "160",
+      "hausname": "Höllgruber",
+      "existiert": "",
+      "tooltip": "Höllgruber",
+      "historische_bezeichnungen": "Höllgruber, Hallgruber  (AGB), an der Höllgrub (JL), Höllgruebergut (TG)",
+      "adresse": "Neudorf 24",
+      "adresse_link": "",
+      "gemeinde": "Pabneukirchen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Bad Zell Gotteshaus",
+      "pfarre": "Pabneukirchen",
+      "pfarre_link": "",
+      "breitengrad": 48.350273,
+      "laengengrad": 14.832684,
+      "adresse_alt": "Neudorf 24, 32",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Fuerthlechner Joseph",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Fürtlechner Johann",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Luftensteiner Joseph",
+          "jahr": 1810,
           "bemerkung": ""
         }
       ],
@@ -13852,6 +12835,1098 @@
         }
       ],
       "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "294",
+      "hausname": "Kammerhof",
+      "existiert": "",
+      "tooltip": "Kammerhof",
+      "historische_bezeichnungen": "Kamerhof (AGB), Kammerhof (JL), Cammerhof (TG)",
+      "adresse": "Wetzelsberg 12",
+      "adresse_link": "",
+      "gemeinde": "Pabneukirchen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Bad Kreuzen Amt Neudorf",
+      "pfarre": "Pabneukirchen",
+      "pfarre_link": "",
+      "breitengrad": 48.33702,
+      "laengengrad": 14.797499,
+      "adresse_alt": "Wetzelsberg 11",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Palmetzhofer Simon",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Palmetshofer Simon",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Palmetshofer Philipp",
+          "jahr": 1786,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "296",
+      "hausname": "Walterhof",
+      "existiert": "",
+      "tooltip": "Walterhof",
+      "historische_bezeichnungen": "Walterhof (AGB), Walterhof (JL), Waltenerhof (TG)",
+      "adresse": "Unter-Pabneukirchen 7",
+      "adresse_link": "",
+      "gemeinde": "Pabneukirchen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Bad Kreuzen Amt Neudorf",
+      "pfarre": "Pabneukirchen",
+      "pfarre_link": "",
+      "breitengrad": 48.301232,
+      "laengengrad": 14.791841,
+      "adresse_alt": "Pabneukirchen 7, 61, Winklgraben",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Mitterlechner Simon",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Wimer Jakob",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Wimmer Jakob",
+          "jahr": 1786,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "297",
+      "hausname": "Obergrimbergergut",
+      "existiert": "",
+      "tooltip": "Obergrimbergergut",
+      "historische_bezeichnungen": "Obergrinberg (AGB), Obergrimbergergut (JL), Obergrimberg (TG)",
+      "adresse": "Dörfl 14",
+      "adresse_link": "",
+      "gemeinde": "Waldhausen im Strudengau",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Dimbach Markt",
+      "pfarre": "Waldhausen im Strudengau",
+      "pfarre_link": "",
+      "breitengrad": 48.275063,
+      "laengengrad": 14.898392,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Leonhardsberger Martin",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Leonhardsberger Martin",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Höberstockmüllner Johann",
+          "jahr": 1788,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "298",
+      "hausname": "Marthofergut",
+      "existiert": "",
+      "tooltip": "Marthofergut",
+      "historische_bezeichnungen": "Marthof (AGB), Marthofergut (JL), Marthof (TG)",
+      "adresse": "Unterdörfl 11",
+      "adresse_link": "",
+      "gemeinde": "Bad Kreuzen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Waldhausen Stift Amt Hinterngloz",
+      "pfarre": "Bad Kreuzen",
+      "pfarre_link": "",
+      "breitengrad": 48.278922,
+      "laengengrad": 14.813452,
+      "adresse_alt": "Dörfl 21",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gassner Philipp",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gassner Martin",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gassner Martin",
+          "jahr": 1779,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "299",
+      "hausname": "Ysperleithen",
+      "existiert": "",
+      "tooltip": "Ysperleithen",
+      "historische_bezeichnungen": "Ysperleithen (AGB), Ischberleuthnergut (JL), Ysperleithen (TG)",
+      "adresse": "Handberg 36",
+      "adresse_link": "",
+      "gemeinde": "Waldhausen im Strudengau",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Waldhausen Stift Hofamt",
+      "pfarre": "Waldhausen im Strudengau",
+      "pfarre_link": "",
+      "breitengrad": 48.268859,
+      "laengengrad": 14.984848,
+      "adresse_alt": "Waldhausen 174, 177",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Lienhardsberger Urban",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Wurtzer Anton",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Wurzer Anton",
+          "jahr": 1781,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "300",
+      "hausname": "Äussere Hofstatt",
+      "existiert": "nein",
+      "tooltip": "Äussere Hofstatt",
+      "historische_bezeichnungen": "Hofstatt, äußere (AGB), Äussere Hofstatt (JL), Hofstattl (TG)",
+      "adresse": "Eizendorf 21",
+      "adresse_link": "",
+      "gemeinde": "Saxen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Amt Saxen",
+      "pfarre": "Saxen",
+      "pfarre_link": "",
+      "breitengrad": 48.193122,
+      "laengengrad": 14.771197,
+      "adresse_alt": "Eizendorf 21",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Lanzinger Joseph",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Lanzinger Leopold",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Lanzinger Leopold",
+          "jahr": 1780,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "301",
+      "hausname": "Hofstatt am Stein",
+      "existiert": "",
+      "tooltip": "Hofstatt am Stein",
+      "historische_bezeichnungen": "Hofstatt am Stein (AGB), Hofstatt an Stein (JL), Hofstatt am Stain (TG)",
+      "adresse": "Au 3",
+      "adresse_link": "",
+      "gemeinde": "Saxen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Baumgartenberg Stift Hofamt",
+      "pfarre": "Saxen",
+      "pfarre_link": "",
+      "breitengrad": 48.212615,
+      "laengengrad": 14.770872,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Fröschl Georg",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Göschl Mathias",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Göschl Mathias",
+          "jahr": 1781,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "302",
+      "hausname": "Hofaichinger",
+      "existiert": "nein",
+      "tooltip": "Hofaichinger",
+      "historische_bezeichnungen": "Hofaichinger (AGB), Hofaignergut (JL), Hof Aichel (TG)",
+      "adresse": "Froschau 8",
+      "adresse_link": "",
+      "gemeinde": "Saxen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Amt Saxen",
+      "pfarre": "Saxen",
+      "pfarre_link": "",
+      "breitengrad": 48.203338,
+      "laengengrad": 14.784308,
+      "adresse_alt": "Gstötten",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Halbmer Johann",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Achleitner Jakob",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Achleitner Jakob",
+          "jahr": 1767,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "303",
+      "hausname": "Lehen auf der Straß",
+      "existiert": "nein",
+      "tooltip": "Lehen auf der Straß",
+      "historische_bezeichnungen": "Lehen auf der Straß (AGB), Lehen bei der Straß (JL), Lehen auf der Strass (TG)",
+      "adresse": "Eizendorf 20",
+      "adresse_link": "",
+      "gemeinde": "Saxen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Baumgartenberg Stift Hofamt",
+      "pfarre": "Saxen",
+      "pfarre_link": "",
+      "breitengrad": 48.193549,
+      "laengengrad": 14.770757,
+      "adresse_alt": "Eizendorf 20",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Collman Jacob",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Haslingerin Elisabeth",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Haslinger Franz",
+          "jahr": 1790,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "304",
+      "hausname": "Stromayrrigl ",
+      "existiert": "",
+      "tooltip": "Stromayrrigl ",
+      "historische_bezeichnungen": "Stromayrrigl (AGB), Strohmayrrigel (JL), Stromayrriglergut (TG)",
+      "adresse": "Lehen 16",
+      "adresse_link": "",
+      "gemeinde": "Grein",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Grein Gotteshaus St.Ägidi",
+      "pfarre": "Grein",
+      "pfarre_link": "",
+      "breitengrad": 48.251449,
+      "laengengrad": 14.833085,
+      "adresse_alt": "Lehen 13",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Langeder Andre",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Langeder Martin",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Langeder Martin",
+          "jahr": 1775,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "305",
+      "hausname": "Priemühle",
+      "existiert": "",
+      "tooltip": "Priemühle",
+      "historische_bezeichnungen": "Priemühle (AGB), Priemühle (JL), Prühmühle (TG)",
+      "adresse": "Kreuznerstraße 67",
+      "adresse_link": "",
+      "gemeinde": "Grein",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Kreuzen Hofamt",
+      "pfarre": "Grein",
+      "pfarre_link": "",
+      "breitengrad": 48.233055,
+      "laengengrad": 14.842236,
+      "adresse_alt": "Lehen 27, Lehen 23",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Kerschbaummayr Eliaß",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Kerschbaumer Johann",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Kerschbaummayr Johann",
+          "jahr": 1790,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [],
+      "bilder": []
+    },
+    {
+      "haus_id": "A-PE-KL-0009",
+      "hausname": "Schusterhäusel",
+      "existiert": "",
+      "tooltip": "Schusterhäusel",
+      "historische_bezeichnungen": "Fürnhamer Kramer (AGB), Schusterhäusel (JL)",
+      "adresse": "Klam 9",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.225172,
+      "laengengrad": 14.783368,
+      "adresse_alt": "Klam 9",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Füerhammer Franz, Bürger, Schuster, Abstammung: Tannamühle, Neustadtl/Donau",
+          "jahr": "",
+          "bemerkung": "Abstammung: Tannamühle, Neustadtl/Donau"
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Fürnhammer Joseph",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Führnhamer Joseph, Hausbesitzer und Krämer",
+          "jahr": 1777,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33383"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0009_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
+    },
+    {
+      "haus_id": "A-AM-SB-0001",
+      "hausname": "Tannamühle",
+      "existiert": "nein",
+      "tooltip": "Tannamühle",
+      "historische_bezeichnungen": "Tannamühle, Thonamühle",
+      "adresse": "Schaltberg 6",
+      "adresse_link": "",
+      "gemeinde": "Neustadtl an der Donau",
+      "bezirk": "Amstetten",
+      "bezirk_land": "NÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Seisenegg",
+      "pfarre": "Neustadtl an der Donau",
+      "pfarre_link": "",
+      "breitengrad": 48.1955,
+      "laengengrad": 14.880372,
+      "adresse_alt": "",
+      "bemerkung": "Erste urk. Erwähnung der Mühle 1449. 1940 abgetragen.",
+      "besitzer": [
+        {
+          "quelle": "TF",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Stärmühlner Gregor",
+          "jahr": 1750,
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JF",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Zuber Georg",
+          "jahr": 1787,
+          "bemerkung": ""
+        },
+        {
+          "quelle": "FK",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Schoder Mathias",
+          "jahr": 1820,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "HuH",
+          "quellenart": "Haus und Hof",
+          "link": "https://huh.oefr.at/karte/?id=20679"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-AM-SB-0001_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
+    },
+    {
+      "haus_id": "A-PE-KL-0001",
+      "hausname": "Bäck- und Wirtshaus",
+      "existiert": "",
+      "tooltip": "Bäck- und Wirtshaus",
+      "historische_bezeichnungen": "Bäck- und Wirtshaus (AGB), Bäckenhaus (JL), Bäckerwerkstatt und Wirtshaus (TG)",
+      "adresse": "Klam 1",
+      "adresse_link": "https://maps.app.goo.gl/CRzLB6UKBrBhEg8N6",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "https://de.wikipedia.org/wiki/Pfarrkirche_Klam",
+      "breitengrad": 48.2242886692215,
+      "laengengrad": 14.7817223973065,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Scheimpöckh Joseph",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Erb Martin, Marktrichter, Bäcker und Wirt",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Erb Martin, Marktrichter, Bäcker und Wirt",
+          "jahr": 1781,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33375"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0001_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
+    },
+    {
+      "haus_id": "A-PE-KL-0013",
+      "hausname": "Bachwirt",
+      "existiert": "",
+      "tooltip": "Bachwirt",
+      "historische_bezeichnungen": "Bachwirt (AGB), Bachwirtshaus (JL), Wirtshaus (TG)",
+      "adresse": "Klam 13",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.225726,
+      "laengengrad": 14.78386,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Mayrfaltl Michael, Bürger, Gastgeber",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Schwarzmannseder Martin, Maurer",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Schwarzmanseder Martin, Maurer",
+          "jahr": "1778",
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33397"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0013_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        },
+        {
+          "dateiname": "A-PE-KL-0013_02.jpg",
+          "beschreibung": "",
+          "reihenfolge": 2
+        }
+      ]
+    },
+    {
+      "haus_id": "A-PE-KL-0022",
+      "hausname": "Sailerhaus",
+      "existiert": "",
+      "tooltip": "Sailerhaus",
+      "historische_bezeichnungen": "Sailerhaus (AGB), Seilerhaus (JL), Seilerwerkstatt (TG)",
+      "adresse": "Klam 22",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.227266,
+      "laengengrad": 14.785529,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Welßer Thomas, Bürger, Seiler",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Steindl Anton, Sailermeister",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Staindl Anton, Sailermeister",
+          "jahr": "1781",
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33396"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0022_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        },
+        {
+          "dateiname": "A-PE-KL-0022_02.jpg",
+          "beschreibung": "",
+          "reihenfolge": 2
+        }
+      ]
+    },
+    {
+      "haus_id": "A-PE-KL-0023",
+      "hausname": "Maurermeister",
+      "existiert": "",
+      "tooltip": "Maurermeister",
+      "historische_bezeichnungen": "Hufschmiede (AGB), Hufschmiede (JL), Hufschmiedwerkstatt (TG)",
+      "adresse": "Klam 23",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Markt",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.226914,
+      "laengengrad": 14.785205,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Aßanger Eliaß, Hufschmied",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Weindl Lorenz, Hufschmiedmeister",
+          "jahr": "nb",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Spittersperger Ignatz, Curschmied",
+          "jahr": "1781",
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33387"
+        }
+      ],
+      "bilder": [
+        {
+          "dateiname": "A-PE-KL-0023_01.jpg",
+          "beschreibung": "",
+          "reihenfolge": 1
+        }
+      ]
+    },
+    {
+      "haus_id": "A-PE-KL-0051",
+      "hausname": "Hubergut",
+      "existiert": "",
+      "tooltip": "Hubergut",
+      "historische_bezeichnungen": "Hubergut (AGB), Hubergut (JL), oA (zu Hörnpach) (TG)",
+      "adresse": "Oberhörnbach 1",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Kreuzen Amt Hochschachen",
+      "pfarre": "Saxen, ab 1784 Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.22896,
+      "laengengrad": 14.794199,
+      "adresse_alt": "",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "KB",
+          "quelle_id": "A-PE-KL-0051_01",
+          "quelle_link": "https://data.matricula-online.eu/de/oesterreich/oberoesterreich/saxen/201%252F03/?pg=40",
+          "name": "Jakob Aichinger, Bauer, Ehe mit Maria Lettner",
+          "jahr": "12.02.1661",
+          "bemerkung": "Ehe mit Maria Lettner"
+        },
+        {
+          "quelle": "HS",
+          "quelle_id": "A-PE-KL-0051_02",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSV7-LJ3?view=explore&groupId=M9DY-D3Q&lang=de",
+          "name": "Jakob Aichinger, Bauer, Anstiftung Sohn Jakob",
+          "jahr": "24.10.1709",
+          "bemerkung": "Anstiftung Sohn Jakob"
+        },
+        {
+          "quelle": "HS",
+          "quelle_id": "A-PE-KL-0051_03",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-DC5?i=93&wc=MYQB-ZNG%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051712501&cc=1929847&lang=de&groupId=1929847",
+          "name": "Jakob Aichinger, Bauer, Anstiftung Sohn Jakob ",
+          "jahr": "13.05.1743",
+          "bemerkung": "Anstiftung Sohn Jakob "
+        },
+        {
+          "quelle": "HS",
+          "quelle_id": "A-PE-KL-0051_04",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
+          "name": "Johann Aichinger, Bauer, Witwe Magdalena Ehe mit Johann Achleitner  ",
+          "jahr": "06.09.1771",
+          "bemerkung": "Witwe Magdalena Ehe mit Johann Achleitner  "
+        },
+        {
+          "quelle": "HS",
+          "quelle_id": "A-PE-KL-0051_05",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
+          "name": "Ignaz Achleitner, Bauer, Übergabe an Sohn Ignaz ",
+          "jahr": "27.03.1828",
+          "bemerkung": "Übergabe an Sohn Ignaz "
+        },
+        {
+          "quelle": "HS",
+          "quelle_id": "A-PE-KL-0051_06",
+          "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:33S7-95JQ-9TQK?i=560&wc=MY7T-6TL%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051721301&cc=1929847&lang=de&groupId=1929847",
+          "name": "Johann Achleitner, Bauer, Übergabe an Sohn Johann ",
+          "jahr": "03.12.1832",
+          "bemerkung": "Übergabe an Sohn Johann "
+        },
+        {
+          "quelle": "NGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Ignaz Brandstetter, Bauer, Bürgermeister",
+          "jahr": "ca. 1912",
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=33360"
+        }
+      ],
+      "bilder": []
+    },
+    {
+      "haus_id": "A-PE-NK-0001",
+      "hausname": "Daxbaurnhof ",
+      "existiert": "",
+      "tooltip": "Daxbaurnhof ",
+      "historische_bezeichnungen": "Daxbaurnhof (AGB), Dachsbaurngut (JL), Taxbaurnhof (TG)",
+      "adresse": "Niederkalmberg 3",
+      "adresse_link": "",
+      "gemeinde": "Klam",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Bad Kreuzen Hofamt",
+      "pfarre": "Bad Kreuzen, Klam",
+      "pfarre_link": "",
+      "breitengrad": 48.243971,
+      "laengengrad": 14.792234,
+      "adresse_alt": "Kalmberg 17, Niederkalmberg 3",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Geyrhofer Philipp , Bauer",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Achleithner Michael, Bauer",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Achlehner Michael, Bauer",
+          "jahr": 1773,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=32418"
+        }
+      ],
+      "bilder": []
+    },
+    {
+      "haus_id": "A-PE-SA-0001",
+      "hausname": "Rabbäckgütl in Raba",
+      "existiert": "",
+      "tooltip": "Rabbäckgütl in Raba",
+      "historische_bezeichnungen": "Gütl in Rada (AGB), Rabbäckgütl in Raba (JL), Hofstatt Rohrbach (Gmain Raböckh) (TG)",
+      "adresse": "Letten 3",
+      "adresse_link": "",
+      "gemeinde": "Saxen",
+      "bezirk": "Perg",
+      "bezirk_land": "OÖ.",
+      "bezirk_staat": "Österreich",
+      "herrschaft_amt": "Klam Amt Klam",
+      "pfarre": "Saxen",
+      "pfarre_link": "",
+      "breitengrad": 48.22177,
+      "laengengrad": 14.805475,
+      "adresse_alt": "Rohrbach",
+      "bemerkung": "",
+      "besitzer": [
+        {
+          "quelle": "TG",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gmainer Matthiaß, Bauer",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "JL",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gmeiner Andreas, Bauer",
+          "jahr": "",
+          "bemerkung": ""
+        },
+        {
+          "quelle": "AGB",
+          "quelle_id": "",
+          "quelle_link": "",
+          "name": "Gmainer Andreas, Bauer",
+          "jahr": 1767,
+          "bemerkung": ""
+        }
+      ],
+      "quellen": [
+        {
+          "quelle_kuerzel": "DORIS",
+          "quellenart": "Hofnamen und Häusergeschichte",
+          "link": "https://service.ooe.gv.at/at.gv.ooe.webgis/webgis-api/datalinq/report/geschichte@hofnamen-und-haeusergeschichte@report?objektnummer=35727"
+        }
+      ],
       "bilder": []
     }
   ]
