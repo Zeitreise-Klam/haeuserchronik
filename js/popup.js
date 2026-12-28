@@ -45,14 +45,14 @@ function erstelleHausPopup(haus) {
 		// Besitzer
 		const besitzer = (haus.besitzer || []).map(function(e) {
 
-			const besitzerAnzeige = [
-				e.name,
-				e.beruf,
-				e.bemerkung
-			]
-			.filter(wert => wert && String(wert).trim() !== "")
-			.map(wert => htmlSicher(wert))
-			.join(" - ");
+		const besitzerAnzeige = [
+			e.name,
+			e.beruf,
+			e.bemerkung
+		]
+		.filter(wert => wert && String(wert).trim() !== "")
+		.map(wert => htmlSicher(wert))
+		.join(" - ");
 
 			return `<tr>
 				<td style="padding:2px 6px;">
