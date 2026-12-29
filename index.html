@@ -62,6 +62,14 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
 
     <h3>Hilfe zur digitalen Häuserchronik</h3>
 
+    <h4>Vorwort, Zweck</h4>
+    <p>
+        Ausschlaggebend für die Erstellung dieser Häuserchronik war,
+		dass es zwar ausgeszeichnete Systeme zum Ermitteln derartiger
+		Informationen (siehe Quellenverzeichnisse) gibt, aber nicht unter
+		einer gemeinsamen Oberfläche aufrufbar sind.
+    </p>
+	
     <h4>Bedienung der Karte</h4>
     <p>
         Über die Kartenauswahl rechts oben können verschiedene
@@ -93,8 +101,23 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
     <p>
         Fotos können durch Anklicken vergrößert werden.
         Über die Schaltfläche „PDF erstellen“ kann eine
-        Hauschronik als PDF gespeichert werden.
+        Hauschronik als PDF nach Eingabe eines Passwortes
+		gespeichert werden.
     </p>
+	
+	<h4>Qellenverzeichnisse</h4>
+    <p>
+        DORIS -> Digitales Oberösterr. Raum-Informations-System
+		HuH -> Hausgeschichte digital von Wolfgang Zehetner
+		FS -> FamilySearch, öffentliche genealogische Datenbank
+		MO -> Matricula Online, Kirchenbücher
+    </p>
+
+	<h4>Rechteinhaber</h4>
+    <p>
+        © Wolfgang Kampelmüller
+    </p>
+
 
 </div>
 
@@ -118,14 +141,20 @@ var karte = L.map('karte').setView(
 
 const abkuerzungen = {
     "TG": "Theresianisches Gültbuch",
+	"TF": "Theresianisches Fassion",
     "JL": "Josefinisches Lagebuch",
+	"JF": "Josephinische Fassion",
     "AGB": "Altes Grundbuch",
+	"FK": "Franziszeischer Kataster",
+	"NGB": "Neues Grundbuch",
     "GB": "Grundbuch",
     "HS": "Herrschaft",
     "NÖLA": "Niederösterreichisches Landesarchiv",
     "OÖLA": "Oberösterreichisches Landesarchiv",
-    "StB": "Steuerbuch",
-	"KB": "Kirchenbuch",
+	"DORIS": "Digitale OÖ. Raum-Informations-System",
+	"HuH": "Haus und Hof von Wolfgang Zehetner",
+	"MO": "Matricula Online",
+	"FS": "FamilySearch",
     "nb": "nicht bekannt"
 };
 
