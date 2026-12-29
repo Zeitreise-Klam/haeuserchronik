@@ -98,6 +98,29 @@ function erstelleHausPopup(haus) {
             : "";
 
 		return `
+		
+        // --------------------------------
+        // MyHeritage-Personen vorbereiten
+        // --------------------------------
+
+        const myheritage = haus.myheritage || [];
+
+        // Daten für das zusätzliche Fenster bereitstellen
+        window.myHeritageNachHaus = window.myHeritageNachHaus || {};
+        window.myHeritageNachHaus[haus.haus_id] = myheritage;
+
+        // MyHeritage-Button nur anzeigen, wenn Personen vorhanden sind
+        const myHeritageButton = myheritage.length > 0
+            ? `
+                <button
+                    onclick="myHeritageOeffnen(this)"
+                    data-haus-id="${htmlSicher(haus.haus_id)}"
+                    style="margin-top:8px; padding:7px 14px; cursor:pointer;">
+                    Personen im MyHeritage-Stammbaum
+                </button>
+              `
+            : "";
+		
     <div class="pdf-inhalt" data-haus-id="${htmlSicher(haus.haus_id)}">
         <h3 style="margin:5px 0 10px 0;">${htmlSicher(haus.historische_bezeichnungen || haus.hausname)}</h3>
 
@@ -128,8 +151,116 @@ function erstelleHausPopup(haus) {
     <button onclick="pdfAnfordern(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
         PDF erstellen
-    </button>`;
+    </button>
+	
+    ${myHeritageButton}`;
 }
+
+// --------------------------------
+// MyHeritage-Fenster öffnen
+// --------------------------------
+
+function myHeritageOeffnen(button) {
+
+    const hausId = button.dataset.hausId;
+
+    const personen = window.myHeritageNachHaus[hausId] || [];
+
+    // Vorhandenes Fenster entfernen
+    myHeritageSchliessen();
+
+    // Personenliste erstellen
+    const personenListe = personen.map(function(p) {
+
+        const name = htmlSicher(p.person || "");
+        const zeitraum = htmlSicher(p.zeitraum || "");
+        const link = String(p.link || "").trim();
+
+        const personenName = link && /^https?:\/\//i.test(link)
+            ? `<a href="${htmlSicher(link)}"
+                 target="_blank"
+                 rel="noopener noreferrer">${name}</a>`
+            : name;
+
+        return `
+            <div style="padding:7px 4px; border-bottom:1px solid #ddd;">
+                ${personenName}
+                ${zeitraum
+                    ? `<span style="color:#666;"> (${zeitraum})</span>`
+                    : ""}
+            </div>
+        `;
+
+    }).join("");
+
+    // Fenster erzeugen
+    const fenster = document.createElement("div");
+
+    fenster.id = "myHeritageFenster";
+
+    fenster.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.5);
+        z-index:10000;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:15px;
+    `;
+
+    fenster.innerHTML = `
+        <div style="
+            background:white;
+            width:450px;
+            max-width:100%;
+            max-height:80vh;
+            overflow:auto;
+            padding:18px;
+            border-radius:8px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+        ">
+
+            <h3 style="margin:0 0 12px 0; color:#1f5a94;">
+                Personen im MyHeritage-Stammbaum
+            </h3>
+
+            ${personenListe}
+
+            <div style="text-align:right; margin-top:15px;">
+                <button onclick="myHeritageSchliessen()"
+                    style="padding:7px 16px; cursor:pointer;">
+                    Schließen
+                </button>
+            </div>
+
+        </div>
+    `;
+
+    // Klick auf den Hintergrund schließt das Fenster
+    fenster.addEventListener("click", function(e) {
+        if (e.target === fenster) {
+            myHeritageSchliessen();
+        }
+    });
+
+    document.body.appendChild(fenster);
+}
+
+
+// --------------------------------
+// MyHeritage-Fenster schließen
+// --------------------------------
+
+function myHeritageSchliessen() {
+
+    const fenster = document.getElementById("myHeritageFenster");
+
+    if (fenster) {
+        fenster.remove();
+    }
+}
+
 
 // --------------------------------
 // Funktionen Bild groß zeigen
