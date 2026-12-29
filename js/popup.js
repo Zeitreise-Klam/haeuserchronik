@@ -1,143 +1,153 @@
+
 function erstelleHausPopup(haus) {
+
+    // Bilder
     const bilder = (haus.bilder || []).map(function(bild) {
         const pfad = "Fotos/" + bild.dateiname;
+
         return `<img src="${htmlSicher(pfad)}"
             onclick="zeigeGross(this.src)"
             style="width:130px; max-width:100%; cursor:zoom-in;"
             title="Zum Vergrößern anklicken"
             alt="${htmlSicher(bild.beschreibung || bild.dateiname)}">`;
     }).join("");
-		// Pfarre mit Link
-		const pfarre = htmlSicher(haus.pfarre || "");
-		const pfarreAnzeige = haus.pfarre_link
-			? `<a href="${htmlSicher(haus.pfarre_link)}" target="_blank" rel="noopener noreferrer">${pfarre}</a>`
-			: pfarre;
-		// Adresse mit Link			
-		const adresse = htmlSicher(haus.adresse || "");
-		const adresseAnzeige = haus.adresse_link
-			? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
-			: adresse;
-		// Hausdaten
-		const hausdaten = [
-			["Haus_ID:", htmlSicher(haus.haus_id || "") +
-				(String(haus.existiert || "").trim().toLowerCase() === "nein"
-					? ' &nbsp; – &nbsp; <span style="color:#b00000;">(Haus existiert nicht mehr)</span>'
-					: "")
-			],
-			["Adresse:", adresseAnzeige],
-			["Gemeinde:", haus.gemeinde],
-			["Bezirk/Land/Staat:", [
-				haus.bezirk,
-				haus.bezirk_land,
-				haus.bezirk_staat
-			].filter(wert => wert && String(wert).trim() !== "").join(" – ")],
-			[abk("HS") + " / Amt:", haus.herrschaft_amt],
-			["Pfarre:", pfarreAnzeige],
-			["Adresse alt:", haus.adresse_alt],
-			["Bemerkung:", haus.bemerkung]
-		].map(function(e) {
-			return `<tr>
-				<td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
-				<td style="padding:2px 4px;">${e[1] || ""}</td>
-			</tr>`;
-		}).join("");
 
-		// Besitzer
-		const besitzer = (haus.besitzer || []).map(function(e) {
+    // Pfarre mit Link
+    const pfarre = htmlSicher(haus.pfarre || "");
+    const pfarreAnzeige = haus.pfarre_link
+        ? `<a href="${htmlSicher(haus.pfarre_link)}" target="_blank" rel="noopener noreferrer">${pfarre}</a>`
+        : pfarre;
 
-		const besitzerAnzeige = [
-			e.name,
-			e.beruf,
-			e.bemerkung
-		]
-		.filter(wert => wert && String(wert).trim() !== "")
-		.map(wert => htmlSicher(wert))
-		.join(" – ");
+    // Adresse mit Link
+    const adresse = htmlSicher(haus.adresse || "");
+    const adresseAnzeige = haus.adresse_link
+        ? `<a href="${htmlSicher(haus.adresse_link)}" target="_blank" rel="noopener noreferrer">${adresse}</a>`
+        : adresse;
 
-			return `<tr>
-				<td style="padding:2px 6px;">
-					${e.quelle_link
-						? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
-						: (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
-				</td>
-				<td style="padding:2px 6px;">${besitzerAnzeige}</td>
-				<td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
-			</tr>`;
+    // Hausdaten
+    const hausdaten = [
+        ["Haus_ID:", htmlSicher(haus.haus_id || "") +
+            (String(haus.existiert || "").trim().toLowerCase() === "nein"
+                ? ' &nbsp; – &nbsp; <span style="color:#b00000;">(Haus existiert nicht mehr)</span>'
+                : "")
+        ],
+        ["Adresse:", adresseAnzeige],
+        ["Gemeinde:", haus.gemeinde],
+        ["Bezirk/Land/Staat:", [
+            haus.bezirk,
+            haus.bezirk_land,
+            haus.bezirk_staat
+        ].filter(wert => wert && String(wert).trim() !== "").join(" – ")],
+        [abk("HS") + " / Amt:", haus.herrschaft_amt],
+        ["Pfarre:", pfarreAnzeige],
+        ["Adresse alt:", haus.adresse_alt],
+        ["Bemerkung:", haus.bemerkung]
+    ].map(function(e) {
+        return `<tr>
+            <td style="padding:2px 4px; font-weight:bold;">${e[0]}</td>
+            <td style="padding:2px 4px;">${e[1] || ""}</td>
+        </tr>`;
+    }).join("");
 
-		}).join("");
-		
-        // Sonstige Quellen
-        const sonstigeQuellen = (haus.quellen || []).map(function(q) {
-            return `<tr>
-                <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
-                <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
-                <td style="padding:2px 6px;">
-                    ${q.link
-                        ? `<a href="${htmlSicher(q.link)}"
-                             target="_blank"
-                             rel="noopener noreferrer">Link</a>`
-                        : ""}
-                </td>
-            </tr>`;
-        }).join("");
+    // Besitzer
+    const besitzer = (haus.besitzer || []).map(function(e) {
 
-        const sonstigeQuellenTabelle = sonstigeQuellen
-            ? `
-				<hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
-                <h4 style="margin:10px 0 3px 0; color:#1f5a94;">Sonstige Quellen</h4>
-                <table id="quellenTabelle"
-                       style="width:100%; border-collapse:collapse; line-height:1.2;">
-                    <tr style="background:#eeeeee;">
-                        <th style="padding:3px 6px; text-align:left;">Kürzel</th>
-                        <th style="padding:3px 6px; text-align:left;">Quellenart</th>
-                        <th style="padding:3px 6px; text-align:left;">Link</th>
-                    </tr>
-                    ${sonstigeQuellen}
-                </table>
-            `
-            : "";
+        const besitzerAnzeige = [
+            e.name,
+            e.beruf,
+            e.bemerkung
+        ]
+        .filter(wert => wert && String(wert).trim() !== "")
+        .map(wert => htmlSicher(wert))
+        .join(" – ");
 
-		return `
-		
-        // --------------------------------
-        // MyHeritage-Personen vorbereiten
-        // --------------------------------
+        return `<tr>
+            <td style="padding:2px 6px;">
+                ${e.quelle_link
+                    ? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
+                    : (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
+            </td>
+            <td style="padding:2px 6px;">${besitzerAnzeige}</td>
+            <td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
+        </tr>`;
+    }).join("");
 
-        const myheritage = haus.myheritage || [];
+    // Sonstige Quellen
+    const sonstigeQuellen = (haus.quellen || []).map(function(q) {
+        return `<tr>
+            <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
+            <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
+            <td style="padding:2px 6px;">
+                ${q.link
+                    ? `<a href="${htmlSicher(q.link)}"
+                         target="_blank"
+                         rel="noopener noreferrer">Link</a>`
+                    : ""}
+            </td>
+        </tr>`;
+    }).join("");
 
-        // Daten für das zusätzliche Fenster bereitstellen
-        window.myHeritageNachHaus = window.myHeritageNachHaus || {};
-        window.myHeritageNachHaus[haus.haus_id] = myheritage;
+    const sonstigeQuellenTabelle = sonstigeQuellen
+        ? `
+            <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+            <h4 style="margin:10px 0 3px 0; color:#1f5a94;">Sonstige Quellen</h4>
+            <table id="quellenTabelle"
+                   style="width:100%; border-collapse:collapse; line-height:1.2;">
+                <tr style="background:#eeeeee;">
+                    <th style="padding:3px 6px; text-align:left;">Kürzel</th>
+                    <th style="padding:3px 6px; text-align:left;">Quellenart</th>
+                    <th style="padding:3px 6px; text-align:left;">Link</th>
+                </tr>
+                ${sonstigeQuellen}
+            </table>
+        `
+        : "";
 
-        // MyHeritage-Button nur anzeigen, wenn Personen vorhanden sind
-        const myHeritageButton = myheritage.length > 0
-            ? `
-                <button
-                    onclick="myHeritageOeffnen(this)"
-                    data-haus-id="${htmlSicher(haus.haus_id)}"
-                    style="margin-top:8px; padding:7px 14px; cursor:pointer;">
-                    Personen im MyHeritage-Stammbaum
-                </button>
-              `
-            : "";
-        return `		
+    // --------------------------------
+    // MyHeritage-Personen vorbereiten
+    // --------------------------------
+
+    const myheritage = haus.myheritage || [];
+
+    window.myHeritageNachHaus = window.myHeritageNachHaus || {};
+    window.myHeritageNachHaus[haus.haus_id] = myheritage;
+
+    const myHeritageButton = myheritage.length > 0
+        ? `
+            <button
+                onclick="myHeritageOeffnen(this)"
+                data-haus-id="${htmlSicher(haus.haus_id)}"
+                style="margin-top:8px; padding:7px 14px; cursor:pointer;">
+                Personen im MyHeritage-Stammbaum
+            </button>
+          `
+        : "";
+
+    // --------------------------------
+    // Popup zusammenstellen
+    // --------------------------------
+
+    return `
     <div class="pdf-inhalt" data-haus-id="${htmlSicher(haus.haus_id)}">
+
         <h3 style="margin:5px 0 10px 0;">${htmlSicher(haus.historische_bezeichnungen || haus.hausname)}</h3>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
             ${bilder}
         </div>
 
-		<h4 style="margin:10px 0 3px 0; color:#1f5a94;">
-			Hausdaten
-		</h4>
-		
+        <h4 style="margin:10px 0 3px 0; color:#1f5a94;">
+            Hausdaten
+        </h4>
+
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             ${hausdaten}
         </table>
 
         <hr style="border:0; border-top:2px solid #ccc; margin:8px 0;">
+
         <h4 style="margin:5px 0 3px 0; color:#1f5a94;">Besitzer</h4>
+
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
@@ -146,14 +156,19 @@ function erstelleHausPopup(haus) {
             </tr>
             ${besitzer}
         </table>
+
         ${sonstigeQuellenTabelle}
+
     </div>
-<button onclick="pdfAnfordern(this)"
+
+    <button onclick="pdfAnfordern(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
         PDF erstellen
     </button>
 
     ${myHeritageButton}`;
+}
+
 
 // --------------------------------
 // MyHeritage-Fenster öffnen
@@ -162,13 +177,10 @@ function erstelleHausPopup(haus) {
 function myHeritageOeffnen(button) {
 
     const hausId = button.dataset.hausId;
-
     const personen = window.myHeritageNachHaus[hausId] || [];
 
-    // Vorhandenes Fenster entfernen
     myHeritageSchliessen();
 
-    // Personenliste erstellen
     const personenListe = personen.map(function(p) {
 
         const name = htmlSicher(p.person || "");
@@ -189,12 +201,9 @@ function myHeritageOeffnen(button) {
                     : ""}
             </div>
         `;
-
     }).join("");
 
-    // Fenster erzeugen
     const fenster = document.createElement("div");
-
     fenster.id = "myHeritageFenster";
 
     fenster.style.cssText = `
@@ -219,7 +228,6 @@ function myHeritageOeffnen(button) {
             border-radius:8px;
             box-shadow:0 4px 15px rgba(0,0,0,0.3);
         ">
-
             <h3 style="margin:0 0 12px 0; color:#1f5a94;">
                 Personen im MyHeritage-Stammbaum
             </h3>
@@ -232,11 +240,9 @@ function myHeritageOeffnen(button) {
                     Schließen
                 </button>
             </div>
-
         </div>
     `;
 
-    // Klick auf den Hintergrund schließt das Fenster
     fenster.addEventListener("click", function(e) {
         if (e.target === fenster) {
             myHeritageSchliessen();
@@ -252,7 +258,6 @@ function myHeritageOeffnen(button) {
 // --------------------------------
 
 function myHeritageSchliessen() {
-
     const fenster = document.getElementById("myHeritageFenster");
 
     if (fenster) {
