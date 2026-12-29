@@ -118,7 +118,7 @@ function erstelleHausPopup(haus) {
                 onclick="myHeritageOeffnen(this)"
                 data-haus-id="${htmlSicher(haus.haus_id)}"
                 style="margin-top:8px; padding:7px 14px; cursor:pointer;">
-                Personen im MyHeritage-Stammbaum
+                Öffne Person in MyHeritage
             </button>
           `
         : "";
