@@ -368,7 +368,7 @@ for (const element of Array.from(inhalt.children)) {
 			neueSeite();
 		}
 
-		y = hoehe - 22 - abkHoehe;
+		y = hoehe - 37 - abkHoehe;
 
 		pdf.setFont("helvetica", "bold");
 		pdf.setFontSize(9);
