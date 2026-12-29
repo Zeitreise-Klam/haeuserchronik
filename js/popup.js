@@ -242,7 +242,7 @@ function myHeritageOeffnen(button) {
             box-shadow:0 4px 15px rgba(0,0,0,0.3);
         ">
             <h3 style="margin:0 0 12px 0; color:#1f5a94;">
-                Personen im MyHeritage-Stammbaum
+                Öffne Person in MyHeritage
             </h3>
 
             ${personenListe}
