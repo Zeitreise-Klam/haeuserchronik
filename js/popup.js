@@ -189,7 +189,7 @@ function myHeritageOeffnen(button) {
 
         const personenName = link && /^https?:\/\//i.test(link)
             ? `<a href="${htmlSicher(link)}"
-                 target="_blank"
+                 target="MyHeritage"
                  rel="noopener noreferrer">${name}</a>`
             : name;
 
