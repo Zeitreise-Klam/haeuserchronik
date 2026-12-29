@@ -1,6 +1,17 @@
 // --------------------------------
 // PDF erstellen
 // --------------------------------
+
+// --------------------------------
+// Einstellungen PDF-Ausgabe
+// --------------------------------
+
+// 1 = MyHeritage-Personen ausgeben
+// 0 = MyHeritage-Personen nicht ausgeben
+
+const AUSGABE_MYHERITAGE = 1;
+
+
 async function erstellePDF(button) {
 
     var inhalt = button.parentElement.querySelector(".pdf-inhalt");
@@ -351,6 +362,119 @@ for (const element of Array.from(inhalt.children)) {
         y += 2;
         pdf.setDrawColor(180);
         pdf.line(rand, y, breite - rand, y);
+        y += 5;
+    }
+}
+
+// --------------------------------
+// Personen in MyHeritage ausgeben
+// --------------------------------
+
+if (AUSGABE_MYHERITAGE === 1) {
+
+    var myHeritageHausId = inhalt.dataset.hausId || "";
+
+    var myHeritagePersonen =
+        window.myHeritageNachHaus?.[myHeritageHausId] || [];
+
+    if (myHeritagePersonen.length > 0) {
+
+        // Überschrift
+        platzPruefen(15);
+
+        y += 2;
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        pdf.setTextColor(31, 90, 148);
+
+        pdf.text(
+            "Person(en) in MyHeritage",
+            rand,
+            y
+        );
+
+        pdf.setTextColor(0, 0, 0);
+        y += 7;
+
+        // Personen ausgeben
+        myHeritagePersonen.forEach(function(person) {
+
+            var name = String(person.person || "").trim();
+            var zeitraum = String(person.zeitraum || "").trim();
+            var link = String(person.link || "").trim();
+
+            if (!name) return;
+
+            var nameBreite = 125;
+            var zeitraumBreite = 45;
+
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(8);
+
+            var nameZeilen = pdf.splitTextToSize(
+                name,
+                nameBreite
+            );
+
+            var zeitraumZeilen = pdf.splitTextToSize(
+                zeitraum,
+                zeitraumBreite
+            );
+
+            var maxZeilen = Math.max(
+                nameZeilen.length,
+                zeitraumZeilen.length
+            );
+
+            var zeilenAbstand = 4;
+            var zeilenHoehe = maxZeilen * zeilenAbstand + 2;
+
+            platzPruefen(zeilenHoehe);
+
+            // Personenname
+            pdf.setFont("helvetica", "normal");
+
+            if (/^https?:\/\//i.test(link)) {
+
+                pdf.setTextColor(0, 0, 200);
+
+                pdf.text(nameZeilen, rand, y);
+
+                // Anklickbarer Link
+                var linkBreite = Math.min(
+                    pdf.getTextWidth(name),
+                    nameBreite
+                );
+
+                pdf.link(
+                    rand,
+                    y - 3,
+                    linkBreite,
+                    Math.max(5, nameZeilen.length * zeilenAbstand),
+                    { url: link }
+                );
+
+            } else {
+
+                pdf.setTextColor(0, 0, 0);
+                pdf.text(nameZeilen, rand, y);
+            }
+
+            // Zeitraum rechts daneben
+            pdf.setTextColor(80, 80, 80);
+
+            pdf.text(
+                zeitraumZeilen,
+                rand + 130,
+                y
+            );
+
+            pdf.setTextColor(0, 0, 0);
+
+            y += zeilenHoehe;
+        });
+
         y += 5;
     }
 }
