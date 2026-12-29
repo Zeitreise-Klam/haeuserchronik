@@ -367,8 +367,8 @@ for (const element of Array.from(inhalt.children)) {
 		if (y + abkHoehe > hoehe - 22) {
 			neueSeite();
 		}
-		// hier de Fixwert 7 aendern falls zu weit oben oder unten startet
-		y = hoehe - 7 - abkHoehe;
+		// hier de Fixwert 10 aendern falls zu weit oben oder unten startet
+		y = hoehe - 10 - abkHoehe;
 
 		pdf.setFont("helvetica", "bold");
 		pdf.setFontSize(9);
