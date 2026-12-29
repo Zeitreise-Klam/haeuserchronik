@@ -379,10 +379,14 @@ if (AUSGABE_MYHERITAGE === 1) {
 
     if (myHeritagePersonen.length > 0) {
 
-        // Überschrift
-        platzPruefen(15);
-
+        // Trennlinie oberhalb des Abschnitts
         y += 2;
+        pdf.setDrawColor(180);
+        pdf.line(rand, y, breite - rand, y);
+        y += 7;
+
+        // Abschnittsüberschrift
+        platzPruefen(15);
 
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(11);
@@ -397,7 +401,33 @@ if (AUSGABE_MYHERITAGE === 1) {
         pdf.setTextColor(0, 0, 0);
         y += 7;
 
-        // Personen ausgeben
+        // Tabellenbreiten
+        var spaltenBreiten = [130, 44];
+
+        // Tabellenkopf
+        var kopfHoehe = 8;
+
+        platzPruefen(kopfHoehe);
+
+        var x = rand;
+
+        ["Person", "Zeitraum"].forEach(function(titel, i) {
+
+            pdf.setFillColor(235, 235, 235);
+            pdf.rect(x, y - 3.5, spaltenBreiten[i], kopfHoehe, "FD");
+
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(8);
+            pdf.setTextColor(0, 0, 0);
+
+            pdf.text(titel, x + 2, y + 1.5);
+
+            x += spaltenBreiten[i];
+        });
+
+        y += kopfHoehe;
+
+        // Personenzeilen
         myHeritagePersonen.forEach(function(person) {
 
             var name = String(person.person || "").trim();
@@ -406,20 +436,17 @@ if (AUSGABE_MYHERITAGE === 1) {
 
             if (!name) return;
 
-            var nameBreite = 125;
-            var zeitraumBreite = 45;
-
             pdf.setFont("helvetica", "normal");
             pdf.setFontSize(8);
 
             var nameZeilen = pdf.splitTextToSize(
                 name,
-                nameBreite
+                spaltenBreiten[0] - 4
             );
 
             var zeitraumZeilen = pdf.splitTextToSize(
                 zeitraum,
-                zeitraumBreite
+                spaltenBreiten[1] - 4
             );
 
             var maxZeilen = Math.max(
@@ -427,52 +454,64 @@ if (AUSGABE_MYHERITAGE === 1) {
                 zeitraumZeilen.length
             );
 
-            var zeilenAbstand = 4;
-            var zeilenHoehe = maxZeilen * zeilenAbstand + 2;
+            var zeilenAbstand = 3.4;
+            var zellenHoehe = maxZeilen * zeilenAbstand + 2;
 
-            platzPruefen(zeilenHoehe);
+            platzPruefen(zellenHoehe);
 
-            // Personenname
-            pdf.setFont("helvetica", "normal");
+            // Personenzelle
+            pdf.setDrawColor(190);
+            pdf.rect(
+                rand,
+                y - 3.5,
+                spaltenBreiten[0],
+                zellenHoehe
+            );
 
+            // Zeitraumzelle
+            pdf.rect(
+                rand + spaltenBreiten[0],
+                y - 3.5,
+                spaltenBreiten[1],
+                zellenHoehe
+            );
+
+            // Personenname mit Link
             if (/^https?:\/\//i.test(link)) {
 
                 pdf.setTextColor(0, 0, 200);
 
-                pdf.text(nameZeilen, rand, y);
+                pdf.text(nameZeilen, rand + 2, y);
 
-                // Anklickbarer Link
                 var linkBreite = Math.min(
-                    pdf.getTextWidth(name),
-                    nameBreite
+                    pdf.getTextWidth(nameZeilen[0]),
+                    spaltenBreiten[0] - 4
                 );
 
                 pdf.link(
-                    rand,
+                    rand + 2,
                     y - 3,
                     linkBreite,
-                    Math.max(5, nameZeilen.length * zeilenAbstand),
+                    5,
                     { url: link }
                 );
 
             } else {
 
                 pdf.setTextColor(0, 0, 0);
-                pdf.text(nameZeilen, rand, y);
+                pdf.text(nameZeilen, rand + 2, y);
             }
 
-            // Zeitraum rechts daneben
-            pdf.setTextColor(80, 80, 80);
+            // Zeitraum
+            pdf.setTextColor(0, 0, 0);
 
             pdf.text(
                 zeitraumZeilen,
-                rand + 130,
+                rand + spaltenBreiten[0] + 2,
                 y
             );
 
-            pdf.setTextColor(0, 0, 0);
-
-            y += zeilenHoehe;
+            y += zellenHoehe;
         });
 
         y += 5;
