@@ -148,13 +148,12 @@ function erstelleHausPopup(haus) {
         </table>
         ${sonstigeQuellenTabelle}
     </div>
-    <button onclick="pdfAnfordern(this)"
+<button onclick="pdfAnfordern(this)"
         style="margin-top:12px; padding:7px 14px; cursor:pointer;">
         PDF erstellen
     </button>
-	
+
     ${myHeritageButton}`;
-}
 
 // --------------------------------
 // MyHeritage-Fenster öffnen
