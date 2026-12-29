@@ -242,17 +242,22 @@ function myHeritageOeffnen(button) {
             box-shadow:0 4px 15px rgba(0,0,0,0.3);
         ">
             <h3 style="margin:0 0 12px 0; color:#1f5a94;">
-                Öffne Person in MyHeritage
+                Öffne Person(en) in MyHeritage
             </h3>
 
             ${personenListe}
 
-            <div style="text-align:right; margin-top:15px;">
-                <button onclick="myHeritageSchliessen()"
-                    style="padding:7px 16px; cursor:pointer;">
-                    Schließen
-                </button>
-            </div>
+			<div style="
+				display:block;
+				width:100%;
+				text-align:left !important;
+				margin-top:10px;
+			">
+				<button onclick="myHeritageSchliessen()"
+					style="padding:7px 16px; cursor:pointer;">
+					Schließen
+				</button>
+			</div>
         </div>
     `;
 
