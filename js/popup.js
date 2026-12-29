@@ -194,14 +194,26 @@ function myHeritageOeffnen(button) {
 			   </a>`
 			: name;
 
-        return `
-            <div style="padding:7px 4px; border-bottom:1px solid #ddd;">
-                ${personenName}
-                ${zeitraum
-                    ? `<span style="color:#666;"> (${zeitraum})</span>`
-                    : ""}
-            </div>
-        `;
+		return `
+			<div style="
+				display:flex;
+				align-items:baseline;
+				padding:5px 4px;
+				gap:12px;
+			">
+				<span style="flex:1;">
+					${personenName}
+				</span>
+				<span style="
+					width:110px;
+					color:#666;
+					text-align:left;
+				">
+					${zeitraum}
+				</span>
+			</div>
+		`;
+
     }).join("");
 
     const fenster = document.createElement("div");
