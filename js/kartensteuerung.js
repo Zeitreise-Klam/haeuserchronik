@@ -1,4 +1,3 @@
-
 // --------------------------------
 // Kartensteuerung
 // --------------------------------
@@ -42,13 +41,21 @@ var gelaendekarte = L.tileLayer(
     }
 );
 
+// DORIS – historische Urmappe (Franziszeischer Kataster)
+var urmappe = L.esri.dynamicMapLayer({
+    url: 'https://ags.doris.at/arcgis/rest/services/Rasterdaten/Urmappe/MapServer',
+    opacity: 1,
+    attribution: 'Urmappe: Land Oberösterreich – DORIS'
+});
+
 // Standardkarte
 voyager.addTo(karte);
 
 // Kartenauswahl
 var karten = {
     "CARTO – Straßenkarte": voyager,
-    "OpenTopoMap – Gelände": gelaendekarte
+    "OpenTopoMap – Gelände": gelaendekarte,
+	"Urmappe – historisch (ca. 1830)": urmappe
 };
 
 L.control.layers(karten, null, {
