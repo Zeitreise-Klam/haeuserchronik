@@ -15026,7 +15026,56 @@
         }
       ],
       "bilder": [],
-      "myheritage": []
+      "myheritage": [
+        {
+          "sort": 1,
+          "person": "Aichinger Jakob",
+          "zeitraum": "(1634-1709)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5050315/jakob-aichinger"
+        },
+        {
+          "sort": 2,
+          "person": "Aichinger Jakob",
+          "zeitraum": "(1675-1743)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5050311/jakob-aichinger"
+        },
+        {
+          "sort": 3,
+          "person": "Aichinger Jakob",
+          "zeitraum": "(1715-1771)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5050303/jakob-aichinger"
+        },
+        {
+          "sort": 4,
+          "person": "Achleitner Johann",
+          "zeitraum": "(1750-1832)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5007863/johann-achleitner"
+        },
+        {
+          "sort": 5,
+          "person": "Achleitner Ignaz",
+          "zeitraum": "(1806-1884)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5007867/ignaz-achleitner"
+        },
+        {
+          "sort": 6,
+          "person": "Brandstetter Leopold",
+          "zeitraum": "(1828-1915)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5008146/leopold-brandstetter"
+        },
+        {
+          "sort": 7,
+          "person": "Brandstetter Ignaz",
+          "zeitraum": "(1879-1961)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5008145/ignaz-brandstetter"
+        },
+        {
+          "sort": 8,
+          "person": "Brandstetter Ferdinand",
+          "zeitraum": "(1920-1972)",
+          "link": "https://www.myheritage.at/profile-OYYV7PSDLWG6EDIW77IFP66OMDHTX3Q-5002230/ferdinand-brandstetter"
+        }
+      ]
     },
     {
       "haus_id": "A-PE-NK-0001",
