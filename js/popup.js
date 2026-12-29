@@ -187,11 +187,12 @@ function myHeritageOeffnen(button) {
         const zeitraum = htmlSicher(p.zeitraum || "");
         const link = String(p.link || "").trim();
 
-        const personenName = link && /^https?:\/\//i.test(link)
-            ? `<a href="${htmlSicher(link)}"
-                 target="MyHeritage"
-                 rel="noopener noreferrer">${name}</a>`
-            : name;
+		const personenName = link && /^https?:\/\//i.test(link)
+			? `<a href="#"
+				 onclick="myHeritageLinkOeffnen('${htmlSicher(link)}'); return false;">
+				 ${name}
+			   </a>`
+			: name;
 
         return `
             <div style="padding:7px 4px; border-bottom:1px solid #ddd;">
@@ -252,6 +253,19 @@ function myHeritageOeffnen(button) {
     document.body.appendChild(fenster);
 }
 
+var myHeritageFenster = null;
+
+function myHeritageLinkOeffnen(link) {
+
+    if (!/^https?:\/\//i.test(link)) return;
+
+    if (!myHeritageFenster || myHeritageFenster.closed) {
+        myHeritageFenster = window.open(link, "MyHeritage");
+    } else {
+        myHeritageFenster.location.href = link;
+        myHeritageFenster.focus();
+    }
+}
 
 // --------------------------------
 // MyHeritage-Fenster schließen
