@@ -302,7 +302,7 @@ var GoogleMapsControl = L.Control.extend({
                 position.lng + "," +
                 zoom + "z";
 
-            window.open(url, "_blank");
+            window.open(url, "GoogleMaps");
 
         });
 
