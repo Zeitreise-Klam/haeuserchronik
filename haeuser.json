@@ -2,7 +2,7 @@
   "version": 1,
   "haeuser": [
     {
-      "haus_id": "1",
+      "haus_id": "HC0025",
       "hausname": "Burghof",
       "existiert": "",
       "tooltip": "Burghof",
@@ -62,7 +62,7 @@
       "bilder": []
     },
     {
-      "haus_id": "2",
+      "haus_id": "HC0051",
       "hausname": "Gütl zu Reith",
       "existiert": "",
       "tooltip": "Gütl zu Reith",
@@ -122,7 +122,7 @@
       "bilder": []
     },
     {
-      "haus_id": "3",
+      "haus_id": "HC0011",
       "hausname": "Mensegger",
       "existiert": "",
       "tooltip": "Mensegger",
@@ -182,7 +182,7 @@
       "bilder": []
     },
     {
-      "haus_id": "4",
+      "haus_id": "HC0012",
       "hausname": "Aichinger",
       "existiert": "",
       "tooltip": "Aichinger",
@@ -242,7 +242,7 @@
       "bilder": []
     },
     {
-      "haus_id": "7",
+      "haus_id": "HC0013",
       "hausname": "Aschahof",
       "existiert": "",
       "tooltip": "Aschahof",
@@ -302,7 +302,7 @@
       "bilder": []
     },
     {
-      "haus_id": "9",
+      "haus_id": "HC0026",
       "hausname": "Fröschelgut",
       "existiert": "",
       "tooltip": "Fröschelgut",
@@ -325,7 +325,7 @@
       "bilder": []
     },
     {
-      "haus_id": "10",
+      "haus_id": "HC0052",
       "hausname": "Kronfederhofstatt",
       "existiert": "",
       "tooltip": "Kronfederhofstatt",
@@ -385,7 +385,7 @@
       "bilder": []
     },
     {
-      "haus_id": "11",
+      "haus_id": "HC0031",
       "hausname": "Edelbaurnhof",
       "existiert": "",
       "tooltip": "Edelbaurnhof",
@@ -445,7 +445,7 @@
       "bilder": []
     },
     {
-      "haus_id": "12",
+      "haus_id": "HC0053",
       "hausname": "Kottbaurnlehen",
       "existiert": "",
       "tooltip": "Kottbaurnlehen",
@@ -505,7 +505,7 @@
       "bilder": []
     },
     {
-      "haus_id": "15",
+      "haus_id": "HC0014",
       "hausname": "Lindnerlechen",
       "existiert": "nein",
       "tooltip": "Lindnerlechen",
@@ -565,7 +565,7 @@
       "bilder": []
     },
     {
-      "haus_id": "16",
+      "haus_id": "HC0015",
       "hausname": "Schoder",
       "existiert": "",
       "tooltip": "Schoder",
@@ -625,7 +625,7 @@
       "bilder": []
     },
     {
-      "haus_id": "17",
+      "haus_id": "HC0039",
       "hausname": "Lettnergut",
       "existiert": "",
       "tooltip": "Lettnergut",
@@ -648,7 +648,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hueber Thomas",
+          "name": "Hueber Thomas",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -685,7 +685,7 @@
       "bilder": []
     },
     {
-      "haus_id": "18",
+      "haus_id": "HC0022",
       "hausname": "Bauer zu Hörnbach",
       "existiert": "",
       "tooltip": "Bauer zu Hörnbach",
@@ -745,7 +745,7 @@
       "bilder": []
     },
     {
-      "haus_id": "19",
+      "haus_id": "HC0023",
       "hausname": "Zickerhofer",
       "existiert": "",
       "tooltip": "Zickerhofer",
@@ -805,7 +805,7 @@
       "bilder": []
     },
     {
-      "haus_id": "22",
+      "haus_id": "HC0016",
       "hausname": "Pichler",
       "existiert": "",
       "tooltip": "Pichler",
@@ -865,7 +865,7 @@
       "bilder": []
     },
     {
-      "haus_id": "24",
+      "haus_id": "HC0003",
       "hausname": "Leimerstorfer",
       "existiert": "",
       "tooltip": "Leimerstorfer",
@@ -925,7 +925,7 @@
       "bilder": []
     },
     {
-      "haus_id": "25",
+      "haus_id": "HC0032",
       "hausname": "Stainergütel",
       "existiert": "",
       "tooltip": "Stainergütel",
@@ -985,7 +985,7 @@
       "bilder": []
     },
     {
-      "haus_id": "26",
+      "haus_id": "HC0033",
       "hausname": "Gstöttenbaurnhof",
       "existiert": "",
       "tooltip": "Gstöttenbaurnhof",
@@ -1045,7 +1045,7 @@
       "bilder": []
     },
     {
-      "haus_id": "28",
+      "haus_id": "HC0017",
       "hausname": "Aschermühle",
       "existiert": "",
       "tooltip": "Aschermühle",
@@ -1105,7 +1105,7 @@
       "bilder": []
     },
     {
-      "haus_id": "29",
+      "haus_id": "HC0018",
       "hausname": "Flachenegger",
       "existiert": "",
       "tooltip": "Flachenegger",
@@ -1152,7 +1152,7 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Fröschl Andre",
+          "name": "Fröschl Andre",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -1165,7 +1165,7 @@
       "bilder": []
     },
     {
-      "haus_id": "30",
+      "haus_id": "HC0054",
       "hausname": "Hofstatt zu Reith",
       "existiert": "",
       "tooltip": "Hofstatt zu Reith",
@@ -1225,7 +1225,7 @@
       "bilder": []
     },
     {
-      "haus_id": "31",
+      "haus_id": "HC0055",
       "hausname": "Hammerhofstatt",
       "existiert": "",
       "tooltip": "Hammerhofstatt",
@@ -1273,7 +1273,7 @@
       "bilder": []
     },
     {
-      "haus_id": "32",
+      "haus_id": "HC0056",
       "hausname": "Danbäckhofstatt",
       "existiert": "",
       "tooltip": "Danbäckhofstatt",
@@ -1333,7 +1333,7 @@
       "bilder": []
     },
     {
-      "haus_id": "33",
+      "haus_id": "HC0057",
       "hausname": "Gut auf der Edt",
       "existiert": "",
       "tooltip": "Gut auf der Edt",
@@ -1393,7 +1393,7 @@
       "bilder": []
     },
     {
-      "haus_id": "34",
+      "haus_id": "HC0058",
       "hausname": "Weingartlehen",
       "existiert": "",
       "tooltip": "Weingartlehen",
@@ -1416,7 +1416,7 @@
       "bilder": []
     },
     {
-      "haus_id": "35",
+      "haus_id": "HC0059",
       "hausname": "Reichgrubergut",
       "existiert": "",
       "tooltip": "Reichgrubergut",
@@ -1476,7 +1476,7 @@
       "bilder": []
     },
     {
-      "haus_id": "37",
+      "haus_id": "HC0019",
       "hausname": "Thannergut",
       "existiert": "",
       "tooltip": "Thannergut",
@@ -1523,7 +1523,7 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": "randner Johann Georg",
+          "name": "Randner Johann Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -1536,7 +1536,7 @@
       "bilder": []
     },
     {
-      "haus_id": "38",
+      "haus_id": "HC0060",
       "hausname": "Asberghofstatt",
       "existiert": "",
       "tooltip": "Asberghofstatt",
@@ -1596,7 +1596,7 @@
       "bilder": []
     },
     {
-      "haus_id": "39",
+      "haus_id": "HC0061",
       "hausname": "Krottenthallhof",
       "existiert": "",
       "tooltip": "Krottenthallhof",
@@ -1656,7 +1656,7 @@
       "bilder": []
     },
     {
-      "haus_id": "40",
+      "haus_id": "HC0062",
       "hausname": "Hubergut in der Hub",
       "existiert": "",
       "tooltip": "Hubergut in der Hub",
@@ -1716,7 +1716,7 @@
       "bilder": []
     },
     {
-      "haus_id": "41",
+      "haus_id": "HC0063",
       "hausname": "Scherrnhof",
       "existiert": "",
       "tooltip": "Scherrnhof",
@@ -1776,7 +1776,7 @@
       "bilder": []
     },
     {
-      "haus_id": "42",
+      "haus_id": "HC0024",
       "hausname": "Gansreith",
       "existiert": "",
       "tooltip": "Gansreith",
@@ -1836,7 +1836,7 @@
       "bilder": []
     },
     {
-      "haus_id": "43",
+      "haus_id": "HC0040",
       "hausname": "Gaßlergut",
       "existiert": "",
       "tooltip": "Gaßlergut",
@@ -1896,7 +1896,7 @@
       "bilder": []
     },
     {
-      "haus_id": "44",
+      "haus_id": "HC0034",
       "hausname": "Kolbernhof",
       "existiert": "",
       "tooltip": "Kolbernhof",
@@ -1956,7 +1956,7 @@
       "bilder": []
     },
     {
-      "haus_id": "45",
+      "haus_id": "HC0064",
       "hausname": "Kleinberger",
       "existiert": "",
       "tooltip": "Kleinberger",
@@ -2016,7 +2016,7 @@
       "bilder": []
     },
     {
-      "haus_id": "46",
+      "haus_id": "HC0035",
       "hausname": "Hofstatt im Dörfel",
       "existiert": "",
       "tooltip": "Hofstatt im Dörfel",
@@ -2076,7 +2076,7 @@
       "bilder": []
     },
     {
-      "haus_id": "48",
+      "haus_id": "HC0036",
       "hausname": "Auer im Sommerhaus",
       "existiert": "",
       "tooltip": "Auer im Sommerhaus",
@@ -2136,7 +2136,7 @@
       "bilder": []
     },
     {
-      "haus_id": "49",
+      "haus_id": "HC0027",
       "hausname": "Unterkreuzbachlehen",
       "existiert": "",
       "tooltip": "Unterkreuzbachlehen",
@@ -2196,7 +2196,7 @@
       "bilder": []
     },
     {
-      "haus_id": "51",
+      "haus_id": "HC0041",
       "hausname": "Gutmandl",
       "existiert": "",
       "tooltip": "Gutmandl",
@@ -2256,7 +2256,7 @@
       "bilder": []
     },
     {
-      "haus_id": "52",
+      "haus_id": "HC0020",
       "hausname": "Springergut",
       "existiert": "",
       "tooltip": "Springergut",
@@ -2316,7 +2316,7 @@
       "bilder": []
     },
     {
-      "haus_id": "53",
+      "haus_id": "HC0021",
       "hausname": "Mietlingergut",
       "existiert": "",
       "tooltip": "Mietlingergut",
@@ -2376,7 +2376,7 @@
       "bilder": []
     },
     {
-      "haus_id": "54",
+      "haus_id": "HC0065",
       "hausname": "Geierhof",
       "existiert": "",
       "tooltip": "Geierhof",
@@ -2436,7 +2436,7 @@
       "bilder": []
     },
     {
-      "haus_id": "55",
+      "haus_id": "HC0066",
       "hausname": "Reitbaurnhof",
       "existiert": "",
       "tooltip": "Reitbaurnhof",
@@ -2496,7 +2496,7 @@
       "bilder": []
     },
     {
-      "haus_id": "56",
+      "haus_id": "HC0067",
       "hausname": "Mayrhof in Saurissl",
       "existiert": "",
       "tooltip": "Mayrhof in Saurissl",
@@ -2556,7 +2556,7 @@
       "bilder": []
     },
     {
-      "haus_id": "57",
+      "haus_id": "HC0068",
       "hausname": "Haselhof",
       "existiert": "nein",
       "tooltip": "Haselhof",
@@ -2616,7 +2616,7 @@
       "bilder": []
     },
     {
-      "haus_id": "59",
+      "haus_id": "HC0069",
       "hausname": "Schallahof",
       "existiert": "",
       "tooltip": "Schallahof",
@@ -2676,7 +2676,7 @@
       "bilder": []
     },
     {
-      "haus_id": "60",
+      "haus_id": "HC0070",
       "hausname": "Lainhof",
       "existiert": "",
       "tooltip": "Lainhof",
@@ -2736,7 +2736,7 @@
       "bilder": []
     },
     {
-      "haus_id": "61",
+      "haus_id": "HC0071",
       "hausname": "Schachenhof",
       "existiert": "",
       "tooltip": "Schachenhof",
@@ -2796,7 +2796,7 @@
       "bilder": []
     },
     {
-      "haus_id": "62",
+      "haus_id": "HC0072",
       "hausname": "Schachernbaurngütl",
       "existiert": "",
       "tooltip": "Schachernbaurngütl",
@@ -2856,7 +2856,7 @@
       "bilder": []
     },
     {
-      "haus_id": "63",
+      "haus_id": "HC0073",
       "hausname": "Pühringer",
       "existiert": "",
       "tooltip": "Pühringer",
@@ -2916,7 +2916,7 @@
       "bilder": []
     },
     {
-      "haus_id": "64",
+      "haus_id": "HC0005",
       "hausname": "Hammerschmiede",
       "existiert": "",
       "tooltip": "Hammerschmiede",
@@ -2976,7 +2976,7 @@
       "bilder": []
     },
     {
-      "haus_id": "65",
+      "haus_id": "HC0042",
       "hausname": "Oberlehen",
       "existiert": "",
       "tooltip": "Oberlehen",
@@ -3036,7 +3036,7 @@
       "bilder": []
     },
     {
-      "haus_id": "66",
+      "haus_id": "HC0043",
       "hausname": "Prunhof",
       "existiert": "",
       "tooltip": "Prunhof",
@@ -3096,7 +3096,7 @@
       "bilder": []
     },
     {
-      "haus_id": "67",
+      "haus_id": "HC0037",
       "hausname": "Hanslgütl im Sommerhaus",
       "existiert": "",
       "tooltip": "Hanslgütl im Sommerhaus",
@@ -3144,7 +3144,7 @@
       "bilder": []
     },
     {
-      "haus_id": "68",
+      "haus_id": "HC0074",
       "hausname": "Fehlnerhofstatt",
       "existiert": "",
       "tooltip": "Fehlnerhofstatt",
@@ -3192,7 +3192,7 @@
       "bilder": []
     },
     {
-      "haus_id": "69",
+      "haus_id": "HC0038",
       "hausname": "Paulgütl im Sommerhaus",
       "existiert": "",
       "tooltip": "Paulgütl im Sommerhaus",
@@ -3252,7 +3252,7 @@
       "bilder": []
     },
     {
-      "haus_id": "70",
+      "haus_id": "HC0075",
       "hausname": "Hofstatt",
       "existiert": "",
       "tooltip": "Hofstatt",
@@ -3300,7 +3300,7 @@
       "bilder": []
     },
     {
-      "haus_id": "71",
+      "haus_id": "HC0029",
       "hausname": "Melchartgut",
       "existiert": "",
       "tooltip": "Melchartgut",
@@ -3360,7 +3360,7 @@
       "bilder": []
     },
     {
-      "haus_id": "72",
+      "haus_id": "HC0030",
       "hausname": "Klammühle",
       "existiert": "",
       "tooltip": "Klammühle",
@@ -3420,7 +3420,7 @@
       "bilder": []
     },
     {
-      "haus_id": "73",
+      "haus_id": "HC0076",
       "hausname": "Fischeggerhofstatt",
       "existiert": "",
       "tooltip": "Fischeggerhofstatt",
@@ -3480,7 +3480,7 @@
       "bilder": []
     },
     {
-      "haus_id": "A-UU-SF-0001",
+      "haus_id": "HC0050",
       "hausname": "Kamplmühle",
       "existiert": "",
       "tooltip": "Kamplmühle",
@@ -3570,7 +3570,7 @@
       ]
     },
     {
-      "haus_id": "A-UU-RT-0002",
+      "haus_id": "HC0049",
       "hausname": "Grasslmühle",
       "existiert": "",
       "tooltip": "Grasslmühle",
@@ -3660,7 +3660,7 @@
       ]
     },
     {
-      "haus_id": "A-UU-RT-0001",
+      "haus_id": "HC0048",
       "hausname": "Hofbauernhaus",
       "existiert": "",
       "tooltip": "Hofbauernhaus",
@@ -3750,7 +3750,7 @@
       ]
     },
     {
-      "haus_id": "77",
+      "haus_id": "HC0077",
       "hausname": "Süßenhofstatt",
       "existiert": "",
       "tooltip": "Süßenhofstatt",
@@ -3810,7 +3810,7 @@
       "bilder": []
     },
     {
-      "haus_id": "78",
+      "haus_id": "HC0078",
       "hausname": "Gassnergütl",
       "existiert": "",
       "tooltip": "Gassnergütl",
@@ -3870,7 +3870,7 @@
       "bilder": []
     },
     {
-      "haus_id": "79",
+      "haus_id": "HC0079",
       "hausname": "Lahhof",
       "existiert": "",
       "tooltip": "Lahhof",
@@ -3930,7 +3930,7 @@
       "bilder": []
     },
     {
-      "haus_id": "80",
+      "haus_id": "HC0080",
       "hausname": "Scharnhof",
       "existiert": "",
       "tooltip": "Scharnhof",
@@ -3990,7 +3990,7 @@
       "bilder": []
     },
     {
-      "haus_id": "81",
+      "haus_id": "HC0081",
       "hausname": "Rumayhofstatt",
       "existiert": "",
       "tooltip": "Rumayhofstatt",
@@ -4050,7 +4050,7 @@
       "bilder": []
     },
     {
-      "haus_id": "82",
+      "haus_id": "HC0082",
       "hausname": "Rimeyerhofstatt",
       "existiert": "",
       "tooltip": "Rimeyerhofstatt",
@@ -4110,7 +4110,7 @@
       "bilder": []
     },
     {
-      "haus_id": "83",
+      "haus_id": "HC0083",
       "hausname": "Lehen am Achatzberg",
       "existiert": "",
       "tooltip": "Lehen am Achatzberg",
@@ -4170,7 +4170,7 @@
       "bilder": []
     },
     {
-      "haus_id": "84",
+      "haus_id": "HC0084",
       "hausname": "Unterherdmann",
       "existiert": "",
       "tooltip": "Unterherdmann",
@@ -4230,7 +4230,7 @@
       "bilder": []
     },
     {
-      "haus_id": "85",
+      "haus_id": "HC0085",
       "hausname": "Gobl",
       "existiert": "",
       "tooltip": "Gobl",
@@ -4290,7 +4290,7 @@
       "bilder": []
     },
     {
-      "haus_id": "86",
+      "haus_id": "HC0086",
       "hausname": "Wurzergut",
       "existiert": "",
       "tooltip": "Wurzergut",
@@ -4350,7 +4350,7 @@
       "bilder": []
     },
     {
-      "haus_id": "87",
+      "haus_id": "HC0087",
       "hausname": "Ringartlehen",
       "existiert": "",
       "tooltip": "Ringartlehen",
@@ -4410,7 +4410,7 @@
       "bilder": []
     },
     {
-      "haus_id": "88",
+      "haus_id": "HC0088",
       "hausname": "Schönlechen",
       "existiert": "",
       "tooltip": "Schönlechen",
@@ -4470,7 +4470,7 @@
       "bilder": []
     },
     {
-      "haus_id": "89",
+      "haus_id": "HC0089",
       "hausname": "Sainzhofstatt",
       "existiert": "",
       "tooltip": "Sainzhofstatt",
@@ -4530,7 +4530,7 @@
       "bilder": []
     },
     {
-      "haus_id": "90",
+      "haus_id": "HC0090",
       "hausname": "Rohrfelhof",
       "existiert": "",
       "tooltip": "Rohrfelhof",
@@ -4590,7 +4590,7 @@
       "bilder": []
     },
     {
-      "haus_id": "91",
+      "haus_id": "HC0091",
       "hausname": "Lenzenlehen",
       "existiert": "nein",
       "tooltip": "Lenzenlehen",
@@ -4650,7 +4650,7 @@
       "bilder": []
     },
     {
-      "haus_id": "92",
+      "haus_id": "HC0092",
       "hausname": "Pührahof",
       "existiert": "",
       "tooltip": "Pührahof",
@@ -4698,7 +4698,7 @@
       "bilder": []
     },
     {
-      "haus_id": "93",
+      "haus_id": "HC0093",
       "hausname": "Stoirlhof",
       "existiert": "",
       "tooltip": "Stoirlhof",
@@ -4758,7 +4758,7 @@
       "bilder": []
     },
     {
-      "haus_id": "94",
+      "haus_id": "HC0094",
       "hausname": "Rafergut",
       "existiert": "",
       "tooltip": "Rafergut",
@@ -4806,7 +4806,7 @@
       "bilder": []
     },
     {
-      "haus_id": "95",
+      "haus_id": "HC0095",
       "hausname": "Hochschaur",
       "existiert": "",
       "tooltip": "Hochschaur",
@@ -4866,7 +4866,7 @@
       "bilder": []
     },
     {
-      "haus_id": "96",
+      "haus_id": "HC0096",
       "hausname": "Hoflehen",
       "existiert": "nein",
       "tooltip": "Hoflehen",
@@ -4926,7 +4926,7 @@
       "bilder": []
     },
     {
-      "haus_id": "97",
+      "haus_id": "HC0044",
       "hausname": "Hofstatt zu Achatzberg",
       "existiert": "",
       "tooltip": "Hofstatt zu Achatzberg",
@@ -4986,7 +4986,7 @@
       "bilder": []
     },
     {
-      "haus_id": "98",
+      "haus_id": "HC0097",
       "hausname": "Fechterhofstatt",
       "existiert": "",
       "tooltip": "Fechterhofstatt",
@@ -5046,7 +5046,7 @@
       "bilder": []
     },
     {
-      "haus_id": "99",
+      "haus_id": "HC0098",
       "hausname": "Poldlhaus",
       "existiert": "",
       "tooltip": "Poldlhaus",
@@ -5106,7 +5106,7 @@
       "bilder": []
     },
     {
-      "haus_id": "100",
+      "haus_id": "HC0099",
       "hausname": "Gut an der Schmalzgrub",
       "existiert": "",
       "tooltip": "Gut an der Schmalzgrub",
@@ -5166,7 +5166,7 @@
       "bilder": []
     },
     {
-      "haus_id": "101",
+      "haus_id": "HC0100",
       "hausname": "Wiesergut",
       "existiert": "",
       "tooltip": "Wiesergut",
@@ -5189,7 +5189,7 @@
       "bilder": []
     },
     {
-      "haus_id": "102",
+      "haus_id": "HC0101",
       "hausname": "Krenngut",
       "existiert": "",
       "tooltip": "Krenngut",
@@ -5212,7 +5212,7 @@
       "bilder": []
     },
     {
-      "haus_id": "103",
+      "haus_id": "HC0102",
       "hausname": "Aspöckengut",
       "existiert": "nein",
       "tooltip": "Aspöckengut",
@@ -5235,7 +5235,7 @@
       "bilder": []
     },
     {
-      "haus_id": "104",
+      "haus_id": "HC0103",
       "hausname": "Rauchengut",
       "existiert": "",
       "tooltip": "Rauchengut",
@@ -5295,7 +5295,7 @@
       "bilder": []
     },
     {
-      "haus_id": "105",
+      "haus_id": "HC0104",
       "hausname": "Ruebrechtengütl",
       "existiert": "",
       "tooltip": "Ruebrechtengütl",
@@ -5355,7 +5355,7 @@
       "bilder": []
     },
     {
-      "haus_id": "106",
+      "haus_id": "HC0105",
       "hausname": "Fassoldlehen",
       "existiert": "nein",
       "tooltip": "Fassoldlehen",
@@ -5378,7 +5378,7 @@
       "bilder": []
     },
     {
-      "haus_id": "109",
+      "haus_id": "HC0045",
       "hausname": "Hölzlgut",
       "existiert": "",
       "tooltip": "Hölzlgut",
@@ -5438,7 +5438,7 @@
       "bilder": []
     },
     {
-      "haus_id": "110",
+      "haus_id": "HC0106",
       "hausname": "Schopperlehen",
       "existiert": "",
       "tooltip": "Schopperlehen",
@@ -5498,7 +5498,7 @@
       "bilder": []
     },
     {
-      "haus_id": "111",
+      "haus_id": "HC0107",
       "hausname": "Fröschllehen",
       "existiert": "nein",
       "tooltip": "Fröschllehen",
@@ -5558,7 +5558,7 @@
       "bilder": []
     },
     {
-      "haus_id": "112",
+      "haus_id": "HC0108",
       "hausname": "Fürholzerhof",
       "existiert": "",
       "tooltip": "Fürholzerhof",
@@ -5618,7 +5618,7 @@
       "bilder": []
     },
     {
-      "haus_id": "113",
+      "haus_id": "HC0109",
       "hausname": "Huefschmidhaus",
       "existiert": "",
       "tooltip": "Huefschmidhaus",
@@ -5678,7 +5678,7 @@
       "bilder": []
     },
     {
-      "haus_id": "114",
+      "haus_id": "HC0110",
       "hausname": "Tafern",
       "existiert": "",
       "tooltip": "Tafern",
@@ -5738,7 +5738,7 @@
       "bilder": []
     },
     {
-      "haus_id": "115",
+      "haus_id": "HC0111",
       "hausname": "Beirhof",
       "existiert": "",
       "tooltip": "Beirhof",
@@ -5798,7 +5798,7 @@
       "bilder": []
     },
     {
-      "haus_id": "116",
+      "haus_id": "HC0112",
       "hausname": "Zehentlehnergut",
       "existiert": "",
       "tooltip": "Zehentlehnergut",
@@ -5858,7 +5858,7 @@
       "bilder": []
     },
     {
-      "haus_id": "117",
+      "haus_id": "HC0113",
       "hausname": "Plankengut",
       "existiert": "",
       "tooltip": "Plankengut",
@@ -5893,7 +5893,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Langeder Johann",
+          "name": "Langeder Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -5918,7 +5918,7 @@
       "bilder": []
     },
     {
-      "haus_id": "118",
+      "haus_id": "HC0114",
       "hausname": "Amonhof",
       "existiert": "nein",
       "tooltip": "Amonhof",
@@ -5978,7 +5978,7 @@
       "bilder": []
     },
     {
-      "haus_id": "119",
+      "haus_id": "HC0115",
       "hausname": "Hufschmiede im Himmel",
       "existiert": "",
       "tooltip": "Hufschmiede im Himmel",
@@ -6038,7 +6038,7 @@
       "bilder": []
     },
     {
-      "haus_id": "120",
+      "haus_id": "HC0116",
       "hausname": "Ortnerhofstatt",
       "existiert": "",
       "tooltip": "Ortnerhofstatt",
@@ -6098,7 +6098,7 @@
       "bilder": []
     },
     {
-      "haus_id": "121",
+      "haus_id": "HC0117",
       "hausname": "Hofstatt in der Hub",
       "existiert": "",
       "tooltip": "Hofstatt in der Hub",
@@ -6158,7 +6158,7 @@
       "bilder": []
     },
     {
-      "haus_id": "122",
+      "haus_id": "HC0006",
       "hausname": "Kramerhäusl am Anger",
       "existiert": "",
       "tooltip": "Kramerhäusl am Anger",
@@ -6218,7 +6218,7 @@
       "bilder": []
     },
     {
-      "haus_id": "123",
+      "haus_id": "HC0118",
       "hausname": "Obsmarxerlehen",
       "existiert": "",
       "tooltip": "Obsmarxerlehen",
@@ -6266,7 +6266,7 @@
       "bilder": []
     },
     {
-      "haus_id": "124",
+      "haus_id": "HC0119",
       "hausname": "Edthof",
       "existiert": "",
       "tooltip": "Edthof",
@@ -6326,7 +6326,7 @@
       "bilder": []
     },
     {
-      "haus_id": "125",
+      "haus_id": "HC0120",
       "hausname": "Lehnerhofstatt",
       "existiert": "",
       "tooltip": "Lehnerhofstatt",
@@ -6374,7 +6374,7 @@
       "bilder": []
     },
     {
-      "haus_id": "126",
+      "haus_id": "HC0121",
       "hausname": "Handlbauernhaus",
       "existiert": "",
       "tooltip": "Handlbauernhaus",
@@ -6422,7 +6422,7 @@
       "bilder": []
     },
     {
-      "haus_id": "127",
+      "haus_id": "HC0122",
       "hausname": "Rieplgut",
       "existiert": "",
       "tooltip": "Rieplgut",
@@ -6470,7 +6470,7 @@
       "bilder": []
     },
     {
-      "haus_id": "128",
+      "haus_id": "HC0123",
       "hausname": "Allhuthof",
       "existiert": "",
       "tooltip": "Allhuthof",
@@ -6518,7 +6518,7 @@
       "bilder": []
     },
     {
-      "haus_id": "129",
+      "haus_id": "HC0124",
       "hausname": "Mittermühle",
       "existiert": "",
       "tooltip": "Mittermühle",
@@ -6541,7 +6541,7 @@
       "bilder": []
     },
     {
-      "haus_id": "130",
+      "haus_id": "HC0125",
       "hausname": "Oberperwart",
       "existiert": "",
       "tooltip": "Oberperwart",
@@ -6601,7 +6601,7 @@
       "bilder": []
     },
     {
-      "haus_id": "131",
+      "haus_id": "HC0126",
       "hausname": "Riglerlehen",
       "existiert": "nein",
       "tooltip": "Riglerlehen",
@@ -6661,7 +6661,7 @@
       "bilder": []
     },
     {
-      "haus_id": "132",
+      "haus_id": "HC0127",
       "hausname": "Gattermayer",
       "existiert": "",
       "tooltip": "Gattermayer",
@@ -6697,7 +6697,7 @@
       "bilder": []
     },
     {
-      "haus_id": "133",
+      "haus_id": "HC0128",
       "hausname": "Neustifthäusl",
       "existiert": "",
       "tooltip": "Neustifthäusl",
@@ -6733,7 +6733,7 @@
       "bilder": []
     },
     {
-      "haus_id": "134",
+      "haus_id": "HC0129",
       "hausname": "Achleitnerlehen",
       "existiert": "nein",
       "tooltip": "Achleitnerlehen",
@@ -6781,7 +6781,7 @@
       "bilder": []
     },
     {
-      "haus_id": "135",
+      "haus_id": "HC0130",
       "hausname": "Lehen am Hinterberg",
       "existiert": "",
       "tooltip": "Lehen am Hinterberg",
@@ -6841,7 +6841,7 @@
       "bilder": []
     },
     {
-      "haus_id": "136",
+      "haus_id": "HC0131",
       "hausname": "Renoldengut",
       "existiert": "",
       "tooltip": "Renoldengut",
@@ -6901,7 +6901,7 @@
       "bilder": []
     },
     {
-      "haus_id": "137",
+      "haus_id": "HC0132",
       "hausname": "Höllerlehen",
       "existiert": "",
       "tooltip": "Höllerlehen",
@@ -6936,7 +6936,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Luftensteiner Georg",
+          "name": "Luftensteiner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -6961,7 +6961,7 @@
       "bilder": []
     },
     {
-      "haus_id": "138",
+      "haus_id": "HC0133",
       "hausname": "Hofstatt im Schlag",
       "existiert": "",
       "tooltip": "Hofstatt im Schlag",
@@ -6996,7 +6996,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Öllinger Johann",
+          "name": "Öllinger Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7021,7 +7021,7 @@
       "bilder": []
     },
     {
-      "haus_id": "139",
+      "haus_id": "HC0134",
       "hausname": "Permühle",
       "existiert": "",
       "tooltip": "Permühle",
@@ -7056,7 +7056,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Freydenschlag Anton",
+          "name": "Freydenschlag Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7081,7 +7081,7 @@
       "bilder": []
     },
     {
-      "haus_id": "140",
+      "haus_id": "HC0135",
       "hausname": "Hilzhammer",
       "existiert": "",
       "tooltip": "Hilzhammer",
@@ -7116,7 +7116,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Prukner Franz",
+          "name": "Prukner Franz",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7141,7 +7141,7 @@
       "bilder": []
     },
     {
-      "haus_id": "141",
+      "haus_id": "HC0136",
       "hausname": "Haimllehen",
       "existiert": "",
       "tooltip": "Haimllehen",
@@ -7176,7 +7176,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lettner Michael",
+          "name": "Lettner Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7201,7 +7201,7 @@
       "bilder": []
     },
     {
-      "haus_id": "142",
+      "haus_id": "HC0137",
       "hausname": "Erb in der mittlern Froschau",
       "existiert": "",
       "tooltip": "Erb in der mittlern Froschau",
@@ -7261,7 +7261,7 @@
       "bilder": []
     },
     {
-      "haus_id": "143",
+      "haus_id": "HC0138",
       "hausname": "Kotbaurlehen",
       "existiert": "",
       "tooltip": "Kotbaurlehen",
@@ -7296,7 +7296,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Huber Michael",
+          "name": "Huber Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7321,7 +7321,7 @@
       "bilder": []
     },
     {
-      "haus_id": "144",
+      "haus_id": "HC0139",
       "hausname": "Schmiedwerkstatt",
       "existiert": "nein",
       "tooltip": "Schmiedwerkstatt",
@@ -7356,7 +7356,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Schönbeck Josef",
+          "name": "Schönbeck Josef",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7381,7 +7381,7 @@
       "bilder": []
     },
     {
-      "haus_id": "145",
+      "haus_id": "HC0140",
       "hausname": "Widbaurnlehen",
       "existiert": "",
       "tooltip": "Widbaurnlehen",
@@ -7416,7 +7416,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Tagwerker Joseph",
+          "name": "Tagwerker Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7441,7 +7441,7 @@
       "bilder": []
     },
     {
-      "haus_id": "146",
+      "haus_id": "HC0141",
       "hausname": "Brunbaurnlehen",
       "existiert": "",
       "tooltip": "Brunbaurnlehen",
@@ -7477,7 +7477,7 @@
       "bilder": []
     },
     {
-      "haus_id": "147",
+      "haus_id": "HC0142",
       "hausname": "Aubaurngut",
       "existiert": "",
       "tooltip": "Aubaurngut",
@@ -7512,7 +7512,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Froschauer Georg",
+          "name": "Froschauer Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7537,7 +7537,7 @@
       "bilder": []
     },
     {
-      "haus_id": "148",
+      "haus_id": "HC0143",
       "hausname": "Rafferlehen",
       "existiert": "",
       "tooltip": "Rafferlehen",
@@ -7572,7 +7572,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kastner Michael",
+          "name": "Kastner Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7597,7 +7597,7 @@
       "bilder": []
     },
     {
-      "haus_id": "149",
+      "haus_id": "HC0144",
       "hausname": "Fiechtenhofstatt",
       "existiert": "",
       "tooltip": "Fiechtenhofstatt",
@@ -7632,7 +7632,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Huber Michael",
+          "name": "Huber Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7657,7 +7657,7 @@
       "bilder": []
     },
     {
-      "haus_id": "150",
+      "haus_id": "HC0145",
       "hausname": "Schöfberglehen",
       "existiert": "",
       "tooltip": "Schöfberglehen",
@@ -7680,7 +7680,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kastenhofer Michael",
+          "name": "Kastenhofer Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7717,7 +7717,7 @@
       "bilder": []
     },
     {
-      "haus_id": "151",
+      "haus_id": "HC0146",
       "hausname": "Pötzlehen",
       "existiert": "",
       "tooltip": "Pötzlehen",
@@ -7752,7 +7752,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Enengel Georg",
+          "name": "Enengel Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7777,7 +7777,7 @@
       "bilder": []
     },
     {
-      "haus_id": "152",
+      "haus_id": "HC0147",
       "hausname": "Oberwarschenberg",
       "existiert": "",
       "tooltip": "Oberwarschenberg",
@@ -7812,7 +7812,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Fasching Michael",
+          "name": "Fasching Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7837,7 +7837,7 @@
       "bilder": []
     },
     {
-      "haus_id": "153",
+      "haus_id": "HC0148",
       "hausname": "Lehen an der Mitteröd",
       "existiert": "",
       "tooltip": "Lehen an der Mitteröd",
@@ -7897,7 +7897,7 @@
       "bilder": []
     },
     {
-      "haus_id": "154",
+      "haus_id": "HC0149",
       "hausname": "Hofstatt die neunte",
       "existiert": "",
       "tooltip": "Hofstatt die neunte",
@@ -7920,7 +7920,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Rigler Michael",
+          "name": "Rigler Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -7945,7 +7945,7 @@
       "bilder": []
     },
     {
-      "haus_id": "155",
+      "haus_id": "HC0150",
       "hausname": "Grubergut",
       "existiert": "",
       "tooltip": "Grubergut",
@@ -7980,7 +7980,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hofstätter Pau",
+          "name": "Hofstätter Pau",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8005,7 +8005,7 @@
       "bilder": []
     },
     {
-      "haus_id": "156",
+      "haus_id": "HC0151",
       "hausname": "Peugstein",
       "existiert": "",
       "tooltip": "Peugstein",
@@ -8040,7 +8040,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Naderer Jakob",
+          "name": "Naderer Jakob",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8065,7 +8065,7 @@
       "bilder": []
     },
     {
-      "haus_id": "157",
+      "haus_id": "HC0152",
       "hausname": "Hannslerb",
       "existiert": "",
       "tooltip": "Hannslerb",
@@ -8100,7 +8100,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lettner Franz",
+          "name": "Lettner Franz",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8125,7 +8125,7 @@
       "bilder": []
     },
     {
-      "haus_id": "158",
+      "haus_id": "HC0153",
       "hausname": "Moslehen beim Rathgeb",
       "existiert": "",
       "tooltip": "Moslehen beim Rathgeb",
@@ -8185,7 +8185,7 @@
       "bilder": []
     },
     {
-      "haus_id": "159",
+      "haus_id": "HC0154",
       "hausname": "Steinwimmerhäusl",
       "existiert": "",
       "tooltip": "Steinwimmerhäusl",
@@ -8221,7 +8221,7 @@
       "bilder": []
     },
     {
-      "haus_id": "160",
+      "haus_id": "HC0155",
       "hausname": "Höllgruber",
       "existiert": "",
       "tooltip": "Höllgruber",
@@ -8281,7 +8281,7 @@
       "bilder": []
     },
     {
-      "haus_id": "161",
+      "haus_id": "HC0156",
       "hausname": "Wimmergut",
       "existiert": "",
       "tooltip": "Wimmergut",
@@ -8329,7 +8329,7 @@
       "bilder": []
     },
     {
-      "haus_id": "162",
+      "haus_id": "HC0157",
       "hausname": "Fürholzergut",
       "existiert": "",
       "tooltip": "Fürholzergut",
@@ -8389,7 +8389,7 @@
       "bilder": []
     },
     {
-      "haus_id": "163",
+      "haus_id": "HC0158",
       "hausname": "Diessengschwendt",
       "existiert": "",
       "tooltip": "Diessengschwendt",
@@ -8449,7 +8449,7 @@
       "bilder": []
     },
     {
-      "haus_id": "164",
+      "haus_id": "HC0159",
       "hausname": "Fünfte Hofstatt",
       "existiert": "",
       "tooltip": "Fünfte Hofstatt",
@@ -8485,7 +8485,7 @@
       "bilder": []
     },
     {
-      "haus_id": "165",
+      "haus_id": "HC0160",
       "hausname": "Plindenhof",
       "existiert": "",
       "tooltip": "Plindenhof",
@@ -8520,7 +8520,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Naderer Anton",
+          "name": "Naderer Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8545,7 +8545,7 @@
       "bilder": []
     },
     {
-      "haus_id": "166",
+      "haus_id": "HC0161",
       "hausname": "Pointlhofstatt",
       "existiert": "",
       "tooltip": "Pointlhofstatt",
@@ -8580,7 +8580,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Stainer Johann",
+          "name": "Stainer Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8605,7 +8605,7 @@
       "bilder": []
     },
     {
-      "haus_id": "167",
+      "haus_id": "HC0162",
       "hausname": "Großsteinhof",
       "existiert": "",
       "tooltip": "Großsteinhof",
@@ -8640,7 +8640,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Staindl Joseph",
+          "name": "Staindl Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8665,7 +8665,7 @@
       "bilder": []
     },
     {
-      "haus_id": "168",
+      "haus_id": "HC0163",
       "hausname": "Gelm",
       "existiert": "",
       "tooltip": "Gelm",
@@ -8700,7 +8700,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lumertsberger Philipp",
+          "name": "Lumertsberger Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8725,7 +8725,7 @@
       "bilder": []
     },
     {
-      "haus_id": "169",
+      "haus_id": "HC0164",
       "hausname": "Wohlkaufmühle",
       "existiert": "",
       "tooltip": "Wohlkaufmühle",
@@ -8760,7 +8760,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Prandstetter Georg",
+          "name": "Prandstetter Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8785,7 +8785,7 @@
       "bilder": []
     },
     {
-      "haus_id": "170",
+      "haus_id": "HC0165",
       "hausname": "Reuterhofstatt",
       "existiert": "nein",
       "tooltip": "Reuterhofstatt",
@@ -8820,7 +8820,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Mühlbachler Mathias",
+          "name": "Mühlbachler Mathias",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8845,7 +8845,7 @@
       "bilder": []
     },
     {
-      "haus_id": "171",
+      "haus_id": "HC0166",
       "hausname": "Mitlerpointler",
       "existiert": "nein",
       "tooltip": "Mitlerpointler",
@@ -8880,7 +8880,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Puchberger Michael",
+          "name": "Puchberger Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8905,7 +8905,7 @@
       "bilder": []
     },
     {
-      "haus_id": "172",
+      "haus_id": "HC0167",
       "hausname": "Sechste Hofstatt",
       "existiert": "",
       "tooltip": "Sechste Hofstatt",
@@ -8940,7 +8940,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Dober Michael der alte",
+          "name": "Dober Michael der alte",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -8965,7 +8965,7 @@
       "bilder": []
     },
     {
-      "haus_id": "173",
+      "haus_id": "HC0168",
       "hausname": "Kastenhofergut",
       "existiert": "",
       "tooltip": "Kastenhofergut",
@@ -9000,7 +9000,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Raab Thomas",
+          "name": "Raab Thomas",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9025,7 +9025,7 @@
       "bilder": []
     },
     {
-      "haus_id": "174",
+      "haus_id": "HC0169",
       "hausname": "Kreuzhofergut",
       "existiert": "",
       "tooltip": "Kreuzhofergut",
@@ -9060,7 +9060,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Ebmer Georg",
+          "name": "Ebmer Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9085,7 +9085,7 @@
       "bilder": []
     },
     {
-      "haus_id": "175",
+      "haus_id": "HC0170",
       "hausname": "Schießlgut",
       "existiert": "",
       "tooltip": "Schießlgut",
@@ -9120,7 +9120,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hinterdorffer Johann",
+          "name": "Hinterdorffer Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9145,7 +9145,7 @@
       "bilder": []
     },
     {
-      "haus_id": "176",
+      "haus_id": "HC0171",
       "hausname": "Wachtlmühle",
       "existiert": "",
       "tooltip": "Wachtlmühle",
@@ -9181,7 +9181,7 @@
       "bilder": []
     },
     {
-      "haus_id": "177",
+      "haus_id": "HC0172",
       "hausname": "Haidmühle",
       "existiert": "",
       "tooltip": "Haidmühle",
@@ -9216,7 +9216,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kerschbaumer Joseph",
+          "name": "Kerschbaumer Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9241,7 +9241,7 @@
       "bilder": []
     },
     {
-      "haus_id": "178",
+      "haus_id": "HC0173",
       "hausname": "Spindelberger",
       "existiert": "nein",
       "tooltip": "Spindelberger",
@@ -9276,7 +9276,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lehner Joseph",
+          "name": "Lehner Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9301,7 +9301,7 @@
       "bilder": []
     },
     {
-      "haus_id": "179",
+      "haus_id": "HC0174",
       "hausname": "Brandstatthof",
       "existiert": "",
       "tooltip": "Brandstatthof",
@@ -9336,7 +9336,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kriechbaumer Anton",
+          "name": "Kriechbaumer Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9361,7 +9361,7 @@
       "bilder": []
     },
     {
-      "haus_id": "180",
+      "haus_id": "HC0175",
       "hausname": "Fuchsengut",
       "existiert": "nein",
       "tooltip": "Fuchsengut",
@@ -9396,7 +9396,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Ibleys Simon",
+          "name": "Ibleys Simon",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9421,7 +9421,7 @@
       "bilder": []
     },
     {
-      "haus_id": "181",
+      "haus_id": "HC0176",
       "hausname": "Katzböckengut",
       "existiert": "",
       "tooltip": "Katzböckengut",
@@ -9456,7 +9456,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Amer Mathias",
+          "name": "Amer Mathias",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9481,7 +9481,7 @@
       "bilder": []
     },
     {
-      "haus_id": "182",
+      "haus_id": "HC0177",
       "hausname": "Obernschwabened",
       "existiert": "",
       "tooltip": "Obernschwabened",
@@ -9516,7 +9516,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kienbauer Johann",
+          "name": "Kienbauer Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9541,7 +9541,7 @@
       "bilder": []
     },
     {
-      "haus_id": "183",
+      "haus_id": "HC0178",
       "hausname": "Zöhrerhueb",
       "existiert": "",
       "tooltip": "Zöhrerhueb",
@@ -9601,7 +9601,7 @@
       "bilder": []
     },
     {
-      "haus_id": "184",
+      "haus_id": "HC0179",
       "hausname": "Oberschützenbergergut",
       "existiert": "",
       "tooltip": "Oberschützenbergergut",
@@ -9636,7 +9636,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Grieblbaur Mathias",
+          "name": "Grieblbaur Mathias",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9661,7 +9661,7 @@
       "bilder": []
     },
     {
-      "haus_id": "185",
+      "haus_id": "HC0180",
       "hausname": "Spiegelmayr - Langeder",
       "existiert": "",
       "tooltip": "Spiegelmayr - Langeder",
@@ -9721,7 +9721,7 @@
       "bilder": []
     },
     {
-      "haus_id": "186",
+      "haus_id": "HC0181",
       "hausname": "Prengut - Kreengut",
       "existiert": "",
       "tooltip": "Prengut - Kreengut",
@@ -9781,7 +9781,7 @@
       "bilder": []
     },
     {
-      "haus_id": "187",
+      "haus_id": "HC0182",
       "hausname": "Leitnergut",
       "existiert": "",
       "tooltip": "Leitnergut",
@@ -9816,7 +9816,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Krößwagn Georg",
+          "name": "Krößwagn Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9841,7 +9841,7 @@
       "bilder": []
     },
     {
-      "haus_id": "188",
+      "haus_id": "HC0183",
       "hausname": "Willendengut",
       "existiert": "",
       "tooltip": "Willendengut",
@@ -9901,7 +9901,7 @@
       "bilder": []
     },
     {
-      "haus_id": "189",
+      "haus_id": "HC0184",
       "hausname": "Wallnerlehen",
       "existiert": "",
       "tooltip": "Wallnerlehen",
@@ -9936,7 +9936,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Payreder Michael",
+          "name": "Payreder Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -9961,7 +9961,7 @@
       "bilder": []
     },
     {
-      "haus_id": "190",
+      "haus_id": "HC0185",
       "hausname": "Ranftlreith",
       "existiert": "",
       "tooltip": "Ranftlreith",
@@ -9996,7 +9996,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Achleitner Philipp",
+          "name": "Achleitner Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10021,7 +10021,7 @@
       "bilder": []
     },
     {
-      "haus_id": "191",
+      "haus_id": "HC0186",
       "hausname": "Haiberg",
       "existiert": "",
       "tooltip": "Haiberg",
@@ -10056,7 +10056,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Rathgeb Joseph",
+          "name": "Rathgeb Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10081,7 +10081,7 @@
       "bilder": []
     },
     {
-      "haus_id": "192",
+      "haus_id": "HC0187",
       "hausname": "Leonhardsberghof",
       "existiert": "",
       "tooltip": "Leonhardsberghof",
@@ -10116,7 +10116,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lienhartsberger Jakob",
+          "name": "Lienhartsberger Jakob",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10141,7 +10141,7 @@
       "bilder": []
     },
     {
-      "haus_id": "193",
+      "haus_id": "HC0188",
       "hausname": "Lötschenbergergut",
       "existiert": "",
       "tooltip": "Lötschenbergergut",
@@ -10176,7 +10176,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Schartmüllner Georg",
+          "name": "Schartmüllner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10201,7 +10201,7 @@
       "bilder": []
     },
     {
-      "haus_id": "194",
+      "haus_id": "HC0189",
       "hausname": "Wiederhof",
       "existiert": "",
       "tooltip": "Wiederhof",
@@ -10236,7 +10236,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Prandstetter Anton",
+          "name": "Prandstetter Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10261,7 +10261,7 @@
       "bilder": []
     },
     {
-      "haus_id": "195",
+      "haus_id": "HC0190",
       "hausname": "Leimhof",
       "existiert": "",
       "tooltip": "Leimhof",
@@ -10321,7 +10321,7 @@
       "bilder": []
     },
     {
-      "haus_id": "196",
+      "haus_id": "HC0191",
       "hausname": "Königshof",
       "existiert": "",
       "tooltip": "Königshof",
@@ -10381,7 +10381,7 @@
       "bilder": []
     },
     {
-      "haus_id": "197",
+      "haus_id": "HC0192",
       "hausname": "Gurhof",
       "existiert": "",
       "tooltip": "Gurhof",
@@ -10416,7 +10416,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Perger Philipp",
+          "name": "Perger Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10441,7 +10441,7 @@
       "bilder": []
     },
     {
-      "haus_id": "198",
+      "haus_id": "HC0193",
       "hausname": "Preulehnergut",
       "existiert": "",
       "tooltip": "Preulehnergut",
@@ -10501,7 +10501,7 @@
       "bilder": []
     },
     {
-      "haus_id": "199",
+      "haus_id": "HC0194",
       "hausname": "Bauernhaus",
       "existiert": "",
       "tooltip": "Bauernhaus",
@@ -10524,7 +10524,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hickersperger Joseph",
+          "name": "Hickersperger Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10549,7 +10549,7 @@
       "bilder": []
     },
     {
-      "haus_id": "200",
+      "haus_id": "HC0195",
       "hausname": "untere Hofstatt",
       "existiert": "nein",
       "tooltip": "untere Hofstatt",
@@ -10585,7 +10585,7 @@
       "bilder": []
     },
     {
-      "haus_id": "201",
+      "haus_id": "HC0196",
       "hausname": "Lechen Knapesberg",
       "existiert": "",
       "tooltip": "Lechen Knapesberg",
@@ -10620,7 +10620,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Gmeiner Georg",
+          "name": "Gmeiner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10645,7 +10645,7 @@
       "bilder": []
     },
     {
-      "haus_id": "202",
+      "haus_id": "HC0197",
       "hausname": "Wieshofstatt",
       "existiert": "",
       "tooltip": "Wieshofstatt",
@@ -10680,7 +10680,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Mayrhofer Peter",
+          "name": "Mayrhofer Peter",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10705,7 +10705,7 @@
       "bilder": []
     },
     {
-      "haus_id": "203",
+      "haus_id": "HC0198",
       "hausname": "Pichlergut",
       "existiert": "",
       "tooltip": "Pichlergut",
@@ -10728,7 +10728,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Schalhas Johann",
+          "name": "Schalhas Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10753,7 +10753,7 @@
       "bilder": []
     },
     {
-      "haus_id": "204",
+      "haus_id": "HC0199",
       "hausname": "Gschwendhofstatt",
       "existiert": "",
       "tooltip": "Gschwendhofstatt",
@@ -10788,7 +10788,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Aichinger Thomas",
+          "name": "Aichinger Thomas",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10813,7 +10813,7 @@
       "bilder": []
     },
     {
-      "haus_id": "205",
+      "haus_id": "HC0200",
       "hausname": "Hof",
       "existiert": "",
       "tooltip": "Hof",
@@ -10873,7 +10873,7 @@
       "bilder": []
     },
     {
-      "haus_id": "206",
+      "haus_id": "HC0201",
       "hausname": "Hochschaur",
       "existiert": "",
       "tooltip": "Hochschaur",
@@ -10908,7 +10908,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lechner Thomas",
+          "name": "Lechner Thomas",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10933,7 +10933,7 @@
       "bilder": []
     },
     {
-      "haus_id": "207",
+      "haus_id": "HC0202",
       "hausname": "Unterwarschenberg",
       "existiert": "",
       "tooltip": "Unterwarschenberg",
@@ -10968,7 +10968,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Leitner Georg",
+          "name": "Leitner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -10993,7 +10993,7 @@
       "bilder": []
     },
     {
-      "haus_id": "208",
+      "haus_id": "HC0203",
       "hausname": "Gut am Brand",
       "existiert": "",
       "tooltip": "Gut am Brand",
@@ -11053,7 +11053,7 @@
       "bilder": []
     },
     {
-      "haus_id": "209",
+      "haus_id": "HC0204",
       "hausname": "Kollroslechen",
       "existiert": "",
       "tooltip": "Kollroslechen",
@@ -11088,7 +11088,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Palmetshofer Michael",
+          "name": "Palmetshofer Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11113,7 +11113,7 @@
       "bilder": []
     },
     {
-      "haus_id": "210",
+      "haus_id": "HC0205",
       "hausname": "Kappelhoferüberländhäusl",
       "existiert": "nein",
       "tooltip": "Kappelhoferüberländhäusl",
@@ -11173,7 +11173,7 @@
       "bilder": []
     },
     {
-      "haus_id": "211",
+      "haus_id": "HC0206",
       "hausname": "Wim",
       "existiert": "",
       "tooltip": "Wim",
@@ -11208,7 +11208,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Geyrhofer Georg",
+          "name": "Geyrhofer Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11233,7 +11233,7 @@
       "bilder": []
     },
     {
-      "haus_id": "212",
+      "haus_id": "HC0207",
       "hausname": "Singerlehen",
       "existiert": "",
       "tooltip": "Singerlehen",
@@ -11268,7 +11268,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Wollrab Joseph",
+          "name": "Wollrab Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11293,7 +11293,7 @@
       "bilder": []
     },
     {
-      "haus_id": "213",
+      "haus_id": "HC0208",
       "hausname": "Wimm",
       "existiert": "",
       "tooltip": "Wimm",
@@ -11328,7 +11328,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Königslehner Jakob",
+          "name": "Königslehner Jakob",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11353,7 +11353,7 @@
       "bilder": []
     },
     {
-      "haus_id": "214",
+      "haus_id": "HC0209",
       "hausname": "Pühringer",
       "existiert": "",
       "tooltip": "Pühringer",
@@ -11388,7 +11388,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Winkler Georg",
+          "name": "Winkler Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11413,7 +11413,7 @@
       "bilder": []
     },
     {
-      "haus_id": "215",
+      "haus_id": "HC0210",
       "hausname": "Haberbichlhofstatt",
       "existiert": "",
       "tooltip": "Haberbichlhofstatt",
@@ -11448,7 +11448,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Mayrhofer Michael",
+          "name": "Mayrhofer Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11473,7 +11473,7 @@
       "bilder": []
     },
     {
-      "haus_id": "216",
+      "haus_id": "HC0211",
       "hausname": "Teuflhofstatt",
       "existiert": "",
       "tooltip": "Teuflhofstatt",
@@ -11508,7 +11508,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Mayrhofer Joseph",
+          "name": "Mayrhofer Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11533,7 +11533,7 @@
       "bilder": []
     },
     {
-      "haus_id": "217",
+      "haus_id": "HC0212",
       "hausname": "Groskapellengut",
       "existiert": "",
       "tooltip": "Groskapellengut",
@@ -11568,7 +11568,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Klammer Jakob",
+          "name": "Klammer Jakob",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11593,7 +11593,7 @@
       "bilder": []
     },
     {
-      "haus_id": "218",
+      "haus_id": "HC0213",
       "hausname": "Geigen",
       "existiert": "",
       "tooltip": "Geigen",
@@ -11628,7 +11628,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Aigner Philipp",
+          "name": "Aigner Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11653,7 +11653,7 @@
       "bilder": []
     },
     {
-      "haus_id": "219",
+      "haus_id": "HC0214",
       "hausname": "Hofstatt die erste",
       "existiert": "",
       "tooltip": "Hofstatt die erste",
@@ -11688,7 +11688,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Tremesberger Martin",
+          "name": "Tremesberger Martin",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11713,7 +11713,7 @@
       "bilder": []
     },
     {
-      "haus_id": "220",
+      "haus_id": "HC0215",
       "hausname": "Hofstatt die elfte",
       "existiert": "",
       "tooltip": "Hofstatt die elfte",
@@ -11748,7 +11748,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Aigner Franz",
+          "name": "Aigner Franz",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11773,7 +11773,7 @@
       "bilder": []
     },
     {
-      "haus_id": "221",
+      "haus_id": "HC0216",
       "hausname": "Inhäusl zu Nr. 11",
       "existiert": "",
       "tooltip": "Inhäusl zu Nr. 11",
@@ -11809,7 +11809,7 @@
       "bilder": []
     },
     {
-      "haus_id": "222",
+      "haus_id": "HC0217",
       "hausname": "Rechenedergut",
       "existiert": "",
       "tooltip": "Rechenedergut",
@@ -11844,7 +11844,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Aigner Georg",
+          "name": "Aigner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11869,7 +11869,7 @@
       "bilder": []
     },
     {
-      "haus_id": "223",
+      "haus_id": "HC0218",
       "hausname": "Hofstatt die erste",
       "existiert": "",
       "tooltip": "Hofstatt die erste",
@@ -11892,7 +11892,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Prandstötter Philipp",
+          "name": "Prandstötter Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11917,7 +11917,7 @@
       "bilder": []
     },
     {
-      "haus_id": "224",
+      "haus_id": "HC0219",
       "hausname": "Oberschlag",
       "existiert": "",
       "tooltip": "Oberschlag",
@@ -11952,7 +11952,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Letschenberger Joseph",
+          "name": "Letschenberger Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -11977,7 +11977,7 @@
       "bilder": []
     },
     {
-      "haus_id": "225",
+      "haus_id": "HC0220",
       "hausname": "Schwaighofergut",
       "existiert": "",
       "tooltip": "Schwaighofergut",
@@ -12012,7 +12012,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Palmetshofer Leopold",
+          "name": "Palmetshofer Leopold",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12037,7 +12037,7 @@
       "bilder": []
     },
     {
-      "haus_id": "226",
+      "haus_id": "HC0221",
       "hausname": "Gobl",
       "existiert": "",
       "tooltip": "Gobl",
@@ -12072,7 +12072,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hametner Sebastian",
+          "name": "Hametner Sebastian",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12097,7 +12097,7 @@
       "bilder": []
     },
     {
-      "haus_id": "227",
+      "haus_id": "HC0222",
       "hausname": "Kagerergütl - Klagerergütl",
       "existiert": "",
       "tooltip": "Kagerergütl - Klagerergütl",
@@ -12157,7 +12157,7 @@
       "bilder": []
     },
     {
-      "haus_id": "228",
+      "haus_id": "HC0223",
       "hausname": "Hofstatt die zweite",
       "existiert": "",
       "tooltip": "Hofstatt die zweite",
@@ -12192,7 +12192,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Redlberger Joseph",
+          "name": "Redlberger Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12217,7 +12217,7 @@
       "bilder": []
     },
     {
-      "haus_id": "229",
+      "haus_id": "HC0224",
       "hausname": "Ober Matteschlag",
       "existiert": "",
       "tooltip": "Ober Matteschlag",
@@ -12253,7 +12253,7 @@
       "bilder": []
     },
     {
-      "haus_id": "230",
+      "haus_id": "HC0225",
       "hausname": "Haßlehen mit Überländhäusl",
       "existiert": "",
       "tooltip": "Haßlehen mit Überländhäusl",
@@ -12313,7 +12313,7 @@
       "bilder": []
     },
     {
-      "haus_id": "231",
+      "haus_id": "HC0226",
       "hausname": "Oberwetzel",
       "existiert": "",
       "tooltip": "Oberwetzel",
@@ -12373,7 +12373,7 @@
       "bilder": []
     },
     {
-      "haus_id": "232",
+      "haus_id": "HC0227",
       "hausname": "Weeg",
       "existiert": "",
       "tooltip": "Weeg",
@@ -12408,7 +12408,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Leonhartsberger Anton",
+          "name": "Leonhartsberger Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12433,7 +12433,7 @@
       "bilder": []
     },
     {
-      "haus_id": "233",
+      "haus_id": "HC0228",
       "hausname": "Schaurhof",
       "existiert": "",
       "tooltip": "Schaurhof",
@@ -12493,7 +12493,7 @@
       "bilder": []
     },
     {
-      "haus_id": "234",
+      "haus_id": "HC0229",
       "hausname": "Lempöckreith",
       "existiert": "",
       "tooltip": "Lempöckreith",
@@ -12553,7 +12553,7 @@
       "bilder": []
     },
     {
-      "haus_id": "235",
+      "haus_id": "HC0230",
       "hausname": "Wimm",
       "existiert": "",
       "tooltip": "Wimm",
@@ -12588,7 +12588,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kriener Georg",
+          "name": "Kriener Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12613,7 +12613,7 @@
       "bilder": []
     },
     {
-      "haus_id": "236",
+      "haus_id": "HC0231",
       "hausname": "Stelzergut mit Überländhäusl",
       "existiert": "",
       "tooltip": "Stelzergut mit Überländhäusl",
@@ -12673,7 +12673,7 @@
       "bilder": []
     },
     {
-      "haus_id": "237",
+      "haus_id": "HC0232",
       "hausname": "Schöngut",
       "existiert": "",
       "tooltip": "Schöngut",
@@ -12733,7 +12733,7 @@
       "bilder": []
     },
     {
-      "haus_id": "238",
+      "haus_id": "HC0233",
       "hausname": "Hirschenlehnergut",
       "existiert": "",
       "tooltip": "Hirschenlehnergut",
@@ -12781,7 +12781,7 @@
       "bilder": []
     },
     {
-      "haus_id": "239",
+      "haus_id": "HC0234",
       "hausname": "Danhof",
       "existiert": "",
       "tooltip": "Danhof",
@@ -12816,7 +12816,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Raffetseder Georg",
+          "name": "Raffetseder Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12841,7 +12841,7 @@
       "bilder": []
     },
     {
-      "haus_id": "240",
+      "haus_id": "HC0235",
       "hausname": "Weipolt",
       "existiert": "",
       "tooltip": "Weipolt",
@@ -12876,7 +12876,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Krenner Thomas",
+          "name": "Krenner Thomas",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12901,7 +12901,7 @@
       "bilder": []
     },
     {
-      "haus_id": "241",
+      "haus_id": "HC0236",
       "hausname": "Mitterlehner Überlandhäusl",
       "existiert": "",
       "tooltip": "Mitterlehner Überlandhäusl",
@@ -12936,7 +12936,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hametner Johann",
+          "name": "Hametner Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -12961,7 +12961,7 @@
       "bilder": []
     },
     {
-      "haus_id": "242",
+      "haus_id": "HC0237",
       "hausname": "Marnberg",
       "existiert": "",
       "tooltip": "Marnberg",
@@ -12996,7 +12996,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hametner Joseph",
+          "name": "Hametner Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13021,7 +13021,7 @@
       "bilder": []
     },
     {
-      "haus_id": "243",
+      "haus_id": "HC0238",
       "hausname": "Oberstein",
       "existiert": "",
       "tooltip": "Oberstein",
@@ -13056,7 +13056,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Laimhofer Simon",
+          "name": "Laimhofer Simon",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13081,7 +13081,7 @@
       "bilder": []
     },
     {
-      "haus_id": "244",
+      "haus_id": "HC0239",
       "hausname": "Neuberg",
       "existiert": "nein",
       "tooltip": "Neuberg",
@@ -13104,7 +13104,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Brunhofer Michael",
+          "name": "Brunhofer Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13129,7 +13129,7 @@
       "bilder": []
     },
     {
-      "haus_id": "245",
+      "haus_id": "HC0240",
       "hausname": "Obernedt",
       "existiert": "nein",
       "tooltip": "Obernedt",
@@ -13189,7 +13189,7 @@
       "bilder": []
     },
     {
-      "haus_id": "246",
+      "haus_id": "HC0241",
       "hausname": "Rigler",
       "existiert": "",
       "tooltip": "Rigler",
@@ -13224,7 +13224,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Königslehner Michael",
+          "name": "Königslehner Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13249,7 +13249,7 @@
       "bilder": []
     },
     {
-      "haus_id": "247",
+      "haus_id": "HC0242",
       "hausname": "Luegberg",
       "existiert": "nein",
       "tooltip": "Luegberg",
@@ -13284,7 +13284,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hayder Balthasar",
+          "name": "Hayder Balthasar",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13309,7 +13309,7 @@
       "bilder": []
     },
     {
-      "haus_id": "248",
+      "haus_id": "HC0243",
       "hausname": "Großaschauer",
       "existiert": "",
       "tooltip": "Großaschauer",
@@ -13356,7 +13356,7 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Gruber Georg",
+          "name": "Gruber Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13369,7 +13369,7 @@
       "bilder": []
     },
     {
-      "haus_id": "249",
+      "haus_id": "HC0244",
       "hausname": "Edlmühle",
       "existiert": "",
       "tooltip": "Edlmühle",
@@ -13404,7 +13404,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Haider Joseph",
+          "name": "Haider Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13429,7 +13429,7 @@
       "bilder": []
     },
     {
-      "haus_id": "250",
+      "haus_id": "HC0245",
       "hausname": "Schwarzer",
       "existiert": "",
       "tooltip": "Schwarzer",
@@ -13464,7 +13464,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kaiselgruber Martin",
+          "name": "Kaiselgruber Martin",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13489,7 +13489,7 @@
       "bilder": []
     },
     {
-      "haus_id": "251",
+      "haus_id": "HC0246",
       "hausname": "In der Au",
       "existiert": "",
       "tooltip": "In der Au",
@@ -13524,7 +13524,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kaisergruber Lorenz",
+          "name": "Kaisergruber Lorenz",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13549,7 +13549,7 @@
       "bilder": []
     },
     {
-      "haus_id": "252",
+      "haus_id": "HC0247",
       "hausname": "Saagmühle",
       "existiert": "",
       "tooltip": "Saagmühle",
@@ -13584,7 +13584,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Baurnfeind Georg",
+          "name": "Baurnfeind Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13609,7 +13609,7 @@
       "bilder": []
     },
     {
-      "haus_id": "253",
+      "haus_id": "HC0248",
       "hausname": "Bauern- oder Haidergut",
       "existiert": "",
       "tooltip": "Bauern- oder Haidergut",
@@ -13632,7 +13632,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Gmainer Jakob",
+          "name": "Gmainer Jakob",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13657,7 +13657,7 @@
       "bilder": []
     },
     {
-      "haus_id": "254",
+      "haus_id": "HC0249",
       "hausname": "Hofstatt",
       "existiert": "",
       "tooltip": "Hofstatt",
@@ -13680,7 +13680,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Gmainer Michael",
+          "name": "Gmainer Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13705,7 +13705,7 @@
       "bilder": []
     },
     {
-      "haus_id": "255",
+      "haus_id": "HC0250",
       "hausname": "Winklhof",
       "existiert": "",
       "tooltip": "Winklhof",
@@ -13740,7 +13740,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Höller Michael",
+          "name": "Höller Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13765,7 +13765,7 @@
       "bilder": []
     },
     {
-      "haus_id": "256",
+      "haus_id": "HC0251",
       "hausname": "Förg- und Wirtshaus",
       "existiert": "",
       "tooltip": "Förg- und Wirtshaus",
@@ -13788,7 +13788,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Schmidl Georg",
+          "name": "Schmidl Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13813,7 +13813,7 @@
       "bilder": []
     },
     {
-      "haus_id": "257",
+      "haus_id": "HC0252",
       "hausname": "Pfitschenbichl",
       "existiert": "",
       "tooltip": "Pfitschenbichl",
@@ -13848,7 +13848,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Luftensteiner Joseph",
+          "name": "Luftensteiner Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13873,7 +13873,7 @@
       "bilder": []
     },
     {
-      "haus_id": "258",
+      "haus_id": "HC0253",
       "hausname": "Saubichlhofstatt",
       "existiert": "",
       "tooltip": "Saubichlhofstatt",
@@ -13908,7 +13908,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Großsteiner Joseph",
+          "name": "Großsteiner Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13933,7 +13933,7 @@
       "bilder": []
     },
     {
-      "haus_id": "259",
+      "haus_id": "HC0254",
       "hausname": "Schwinghammergut - Stephanshofstatt",
       "existiert": "",
       "tooltip": "Schwinghammergut - Stephanshofstatt",
@@ -13968,7 +13968,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Edlinger Anton",
+          "name": "Edlinger Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -13993,7 +13993,7 @@
       "bilder": []
     },
     {
-      "haus_id": "260",
+      "haus_id": "HC0255",
       "hausname": "Greinerhäusl",
       "existiert": "",
       "tooltip": "Greinerhäusl",
@@ -14053,7 +14053,7 @@
       "bilder": []
     },
     {
-      "haus_id": "261",
+      "haus_id": "HC0256",
       "hausname": "Hofmayrgut",
       "existiert": "nein",
       "tooltip": "Hofmayrgut",
@@ -14088,7 +14088,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Reisinger Leopold",
+          "name": "Reisinger Leopold",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14113,7 +14113,7 @@
       "bilder": []
     },
     {
-      "haus_id": "262",
+      "haus_id": "HC0257",
       "hausname": "Hofstatt in Sauriesel",
       "existiert": "nein",
       "tooltip": "Hofstatt in Sauriesel",
@@ -14148,7 +14148,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Aigner Leopold",
+          "name": "Aigner Leopold",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14173,7 +14173,7 @@
       "bilder": []
     },
     {
-      "haus_id": "263",
+      "haus_id": "HC0046",
       "hausname": "obere Hofstatt zu Achatzberg",
       "existiert": "",
       "tooltip": "obere Hofstatt zu Achatzberg",
@@ -14208,7 +14208,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Schinagel Johann",
+          "name": "Schinagel Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14233,7 +14233,7 @@
       "bilder": []
     },
     {
-      "haus_id": "264",
+      "haus_id": "HC0258",
       "hausname": "Hofstatt in der Froschau",
       "existiert": "nein",
       "tooltip": "Hofstatt in der Froschau",
@@ -14293,7 +14293,7 @@
       "bilder": []
     },
     {
-      "haus_id": "265",
+      "haus_id": "HC0259",
       "hausname": "Windberg",
       "existiert": "",
       "tooltip": "Windberg",
@@ -14340,7 +14340,7 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Angerer Joseph",
+          "name": "Angerer Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14353,7 +14353,7 @@
       "bilder": []
     },
     {
-      "haus_id": "266",
+      "haus_id": "HC0260",
       "hausname": "Kleineben",
       "existiert": "",
       "tooltip": "Kleineben",
@@ -14388,7 +14388,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Flöck Simon",
+          "name": "Flöck Simon",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14413,7 +14413,7 @@
       "bilder": []
     },
     {
-      "haus_id": "267",
+      "haus_id": "HC0261",
       "hausname": "Großeben",
       "existiert": "",
       "tooltip": "Großeben",
@@ -14448,7 +14448,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Mitterlehner Franz",
+          "name": "Mitterlehner Franz",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14473,7 +14473,7 @@
       "bilder": []
     },
     {
-      "haus_id": "268",
+      "haus_id": "HC0009",
       "hausname": "Wiesenbaurnhäusl",
       "existiert": "",
       "tooltip": "Wiesenbaurnhäusl",
@@ -14496,7 +14496,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Sadler Johann",
+          "name": "Sadler Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14521,7 +14521,7 @@
       "bilder": []
     },
     {
-      "haus_id": "269",
+      "haus_id": "HC0262",
       "hausname": "Erb am obern Mühlberg",
       "existiert": "",
       "tooltip": "Erb am obern Mühlberg",
@@ -14556,7 +14556,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Eidenberger Michael",
+          "name": "Eidenberger Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14581,7 +14581,7 @@
       "bilder": []
     },
     {
-      "haus_id": "270",
+      "haus_id": "HC0263",
       "hausname": "Großreith",
       "existiert": "",
       "tooltip": "Großreith",
@@ -14616,7 +14616,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hueber Joseph",
+          "name": "Hueber Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14641,7 +14641,7 @@
       "bilder": []
     },
     {
-      "haus_id": "271",
+      "haus_id": "HC0264",
       "hausname": "Stadler auf der Au",
       "existiert": "",
       "tooltip": "Stadler auf der Au",
@@ -14664,7 +14664,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Krottenthaller Johann",
+          "name": "Krottenthaller Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14701,7 +14701,7 @@
       "bilder": []
     },
     {
-      "haus_id": "272",
+      "haus_id": "HC0265",
       "hausname": "Erb in der untern Froschau",
       "existiert": "nein",
       "tooltip": "Erb in der untern Froschau",
@@ -14748,7 +14748,7 @@
           "quelle": "AGB",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Palmetshofer Georg",
+          "name": "Palmetshofer Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14761,7 +14761,7 @@
       "bilder": []
     },
     {
-      "haus_id": "273",
+      "haus_id": "HC0266",
       "hausname": "Mühlbergerlehen",
       "existiert": "nein",
       "tooltip": "Mühlbergerlehen",
@@ -14784,7 +14784,7 @@
           "quelle": "TG",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Ramelmayr Phillipp",
+          "name": "Ramelmayr Phillipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14821,7 +14821,7 @@
       "bilder": []
     },
     {
-      "haus_id": "274",
+      "haus_id": "HC0267",
       "hausname": "Greißlgut",
       "existiert": "",
       "tooltip": "Greißlgut",
@@ -14856,7 +14856,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Rafetzeder Martin",
+          "name": "Rafetzeder Martin",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14881,7 +14881,7 @@
       "bilder": []
     },
     {
-      "haus_id": "275",
+      "haus_id": "HC0268",
       "hausname": "Steinbrunhofstatt",
       "existiert": "",
       "tooltip": "Steinbrunhofstatt",
@@ -14916,7 +14916,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kögler Philipp",
+          "name": "Kögler Philipp",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -14941,7 +14941,7 @@
       "bilder": []
     },
     {
-      "haus_id": "276",
+      "haus_id": "HC0269",
       "hausname": "Prandstättergütl bei Kreuzen",
       "existiert": "",
       "tooltip": "Prandstättergütl bei Kreuzen",
@@ -15001,7 +15001,7 @@
       "bilder": []
     },
     {
-      "haus_id": "277",
+      "haus_id": "HC0270",
       "hausname": "Wirt in Garten",
       "existiert": "",
       "tooltip": "Wirt in Garten",
@@ -15036,7 +15036,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Achleitner Mathias",
+          "name": "Achleitner Mathias",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15061,7 +15061,7 @@
       "bilder": []
     },
     {
-      "haus_id": "278",
+      "haus_id": "HC0271",
       "hausname": "Gut am Stain",
       "existiert": "",
       "tooltip": "Gut am Stain",
@@ -15121,7 +15121,7 @@
       "bilder": []
     },
     {
-      "haus_id": "279",
+      "haus_id": "HC0272",
       "hausname": "Steinerlechen beim Kainwalde",
       "existiert": "",
       "tooltip": "Steinerlechen beim Kainwalde",
@@ -15156,7 +15156,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Puchberger Joseph",
+          "name": "Puchberger Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15181,7 +15181,7 @@
       "bilder": []
     },
     {
-      "haus_id": "280",
+      "haus_id": "HC0273",
       "hausname": "Huberlehen",
       "existiert": "",
       "tooltip": "Huberlehen",
@@ -15216,7 +15216,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Perner Georg",
+          "name": "Perner Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15241,7 +15241,7 @@
       "bilder": []
     },
     {
-      "haus_id": "281",
+      "haus_id": "HC0274",
       "hausname": "Beingartllehen",
       "existiert": "",
       "tooltip": "Beingartllehen",
@@ -15276,7 +15276,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Fröschl Georg",
+          "name": "Fröschl Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15301,7 +15301,7 @@
       "bilder": []
     },
     {
-      "haus_id": "282",
+      "haus_id": "HC0275",
       "hausname": "Lindnergut",
       "existiert": "",
       "tooltip": "Lindnergut",
@@ -15336,7 +15336,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Thannhofer Joseph",
+          "name": "Thannhofer Joseph",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15361,7 +15361,7 @@
       "bilder": []
     },
     {
-      "haus_id": "283",
+      "haus_id": "HC0276",
       "hausname": "Waigerlehengut",
       "existiert": "nein",
       "tooltip": "Waigerlehengut",
@@ -15396,7 +15396,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Hofstötter Michael",
+          "name": "Hofstötter Michael",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15421,7 +15421,7 @@
       "bilder": []
     },
     {
-      "haus_id": "284",
+      "haus_id": "HC0277",
       "hausname": "Hainlehen",
       "existiert": "",
       "tooltip": "Hainlehen",
@@ -15456,7 +15456,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Rigler Johann",
+          "name": "Rigler Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15481,7 +15481,7 @@
       "bilder": []
     },
     {
-      "haus_id": "285",
+      "haus_id": "HC0278",
       "hausname": "Großwürzenbergergut",
       "existiert": "",
       "tooltip": "Großwürzenbergergut",
@@ -15541,7 +15541,7 @@
       "bilder": []
     },
     {
-      "haus_id": "286",
+      "haus_id": "HC0279",
       "hausname": "Zeughaus",
       "existiert": "",
       "tooltip": "Zeughaus",
@@ -15576,7 +15576,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Kranzer Johann",
+          "name": "Kranzer Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15601,7 +15601,7 @@
       "bilder": []
     },
     {
-      "haus_id": "287",
+      "haus_id": "HC0280",
       "hausname": "Strasserlehen",
       "existiert": "nein",
       "tooltip": "Strasserlehen",
@@ -15661,7 +15661,7 @@
       "bilder": []
     },
     {
-      "haus_id": "288",
+      "haus_id": "HC0281",
       "hausname": "Gut in der Leithen",
       "existiert": "",
       "tooltip": "Gut in der Leithen",
@@ -15721,7 +15721,7 @@
       "bilder": []
     },
     {
-      "haus_id": "289",
+      "haus_id": "HC0282",
       "hausname": "Wasserberg",
       "existiert": "nein",
       "tooltip": "Wasserberg",
@@ -15756,7 +15756,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lindner Anton",
+          "name": "Lindner Anton",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15781,7 +15781,7 @@
       "bilder": []
     },
     {
-      "haus_id": "290",
+      "haus_id": "HC0283",
       "hausname": "Hof zu Langacker ",
       "existiert": "",
       "tooltip": "Hof zu Langacker ",
@@ -15816,7 +15816,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Fröschl Johann",
+          "name": "Fröschl Johann",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15829,7 +15829,7 @@
       "bilder": []
     },
     {
-      "haus_id": "291",
+      "haus_id": "HC0284",
       "hausname": "Tafern",
       "existiert": "",
       "tooltip": "Tafern",
@@ -15864,7 +15864,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Painberger Georg",
+          "name": "Painberger Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15889,7 +15889,7 @@
       "bilder": []
     },
     {
-      "haus_id": "292",
+      "haus_id": "HC0285",
       "hausname": "Schwarzbäckhof der halbe",
       "existiert": "nein",
       "tooltip": "Schwarzbäckhof der halbe",
@@ -15925,7 +15925,7 @@
       "bilder": []
     },
     {
-      "haus_id": "293",
+      "haus_id": "HC0286",
       "hausname": "Gumpetshof",
       "existiert": "",
       "tooltip": "Gumpetshof",
@@ -15960,7 +15960,7 @@
           "quelle": "JL",
           "quelle_id": "",
           "quelle_link": "",
-          "name": " Lienhardtsberger Georg",
+          "name": "Lienhardtsberger Georg",
           "geburtsjahr": "",
           "sterbejahr": "",
           "myheritage_link": "",
@@ -15985,7 +15985,7 @@
       "bilder": []
     },
     {
-      "haus_id": "294",
+      "haus_id": "HC0287",
       "hausname": "Kammerhof",
       "existiert": "",
       "tooltip": "Kammerhof",
@@ -16045,7 +16045,7 @@
       "bilder": []
     },
     {
-      "haus_id": "296",
+      "haus_id": "HC0288",
       "hausname": "Walterhof",
       "existiert": "",
       "tooltip": "Walterhof",
@@ -16105,7 +16105,7 @@
       "bilder": []
     },
     {
-      "haus_id": "297",
+      "haus_id": "HC0289",
       "hausname": "Obergrimbergergut",
       "existiert": "",
       "tooltip": "Obergrimbergergut",
@@ -16165,7 +16165,7 @@
       "bilder": []
     },
     {
-      "haus_id": "298",
+      "haus_id": "HC0290",
       "hausname": "Marthofergut",
       "existiert": "",
       "tooltip": "Marthofergut",
@@ -16225,7 +16225,7 @@
       "bilder": []
     },
     {
-      "haus_id": "299",
+      "haus_id": "HC0291",
       "hausname": "Ysperleithen",
       "existiert": "",
       "tooltip": "Ysperleithen",
@@ -16285,7 +16285,7 @@
       "bilder": []
     },
     {
-      "haus_id": "300",
+      "haus_id": "HC0292",
       "hausname": "Äussere Hofstatt",
       "existiert": "nein",
       "tooltip": "Äussere Hofstatt",
@@ -16345,7 +16345,7 @@
       "bilder": []
     },
     {
-      "haus_id": "301",
+      "haus_id": "HC0293",
       "hausname": "Hofstatt am Stein",
       "existiert": "",
       "tooltip": "Hofstatt am Stein",
@@ -16405,7 +16405,7 @@
       "bilder": []
     },
     {
-      "haus_id": "302",
+      "haus_id": "HC0294",
       "hausname": "Hofaichinger",
       "existiert": "nein",
       "tooltip": "Hofaichinger",
@@ -16465,7 +16465,7 @@
       "bilder": []
     },
     {
-      "haus_id": "303",
+      "haus_id": "HC0295",
       "hausname": "Lehen auf der Straß",
       "existiert": "nein",
       "tooltip": "Lehen auf der Straß",
@@ -16525,7 +16525,7 @@
       "bilder": []
     },
     {
-      "haus_id": "304",
+      "haus_id": "HC0296",
       "hausname": "Stromayrrigl ",
       "existiert": "",
       "tooltip": "Stromayrrigl ",
@@ -16585,7 +16585,7 @@
       "bilder": []
     },
     {
-      "haus_id": "305",
+      "haus_id": "HC0297",
       "hausname": "Priemühle",
       "existiert": "",
       "tooltip": "Priemühle",
@@ -16645,7 +16645,7 @@
       "bilder": []
     },
     {
-      "haus_id": "A-PE-KL-0009",
+      "haus_id": "HC0002",
       "hausname": "Schusterhäusel",
       "existiert": "",
       "tooltip": "Schusterhäusel",
@@ -16717,7 +16717,7 @@
       ]
     },
     {
-      "haus_id": "A-AM-SB-0001",
+      "haus_id": "HC0000",
       "hausname": "Tannamühle",
       "existiert": "nein",
       "tooltip": "Tannamühle",
@@ -16789,7 +16789,7 @@
       ]
     },
     {
-      "haus_id": "A-PE-KL-0001",
+      "haus_id": "HC0001",
       "hausname": "Bäck- und Wirtshaus",
       "existiert": "",
       "tooltip": "Bäck- und Wirtshaus",
@@ -16861,7 +16861,7 @@
       ]
     },
     {
-      "haus_id": "A-PE-KL-0013",
+      "haus_id": "HC0004",
       "hausname": "Bachwirt",
       "existiert": "",
       "tooltip": "Bachwirt",
@@ -16938,7 +16938,7 @@
       ]
     },
     {
-      "haus_id": "A-PE-KL-0022",
+      "haus_id": "HC0007",
       "hausname": "Sailerhaus",
       "existiert": "",
       "tooltip": "Sailerhaus",
@@ -17063,7 +17063,7 @@
       ]
     },
     {
-      "haus_id": "A-PE-KL-0023",
+      "haus_id": "HC0008",
       "hausname": "Maurermeister",
       "existiert": "",
       "tooltip": "Maurermeister",
@@ -17135,7 +17135,7 @@
       ]
     },
     {
-      "haus_id": "A-PE-KL-0051",
+      "haus_id": "HC0010",
       "hausname": "Hubergut",
       "existiert": "",
       "tooltip": "Hubergut",
@@ -17156,7 +17156,7 @@
       "besitzer": [
         {
           "quelle": "KB",
-          "quelle_id": "A-PE-KL-0051_01",
+          "quelle_id": "QC0007",
           "quelle_link": "https://data.matricula-online.eu/de/oesterreich/oberoesterreich/saxen/201%252F03/?pg=40",
           "name": "Aichinger Jakob",
           "geburtsjahr": 1634,
@@ -17168,7 +17168,7 @@
         },
         {
           "quelle": "HS",
-          "quelle_id": "A-PE-KL-0051_02",
+          "quelle_id": "QC0008",
           "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSV7-LJ3?view=explore&groupId=M9DY-D3Q&lang=de",
           "name": "Aichinger Jakob",
           "geburtsjahr": 1675,
@@ -17180,7 +17180,7 @@
         },
         {
           "quelle": "HS",
-          "quelle_id": "A-PE-KL-0051_03",
+          "quelle_id": "QC0009",
           "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-DC5?i=93&wc=MYQB-ZNG%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051712501&cc=1929847&lang=de&groupId=1929847",
           "name": "Aichinger Jakob",
           "geburtsjahr": 1715,
@@ -17192,7 +17192,7 @@
         },
         {
           "quelle": "HS",
-          "quelle_id": "A-PE-KL-0051_04",
+          "quelle_id": "QC0010",
           "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
           "name": "Achleitner Johann",
           "geburtsjahr": 1750,
@@ -17204,7 +17204,7 @@
         },
         {
           "quelle": "HS",
-          "quelle_id": "A-PE-KL-0051_05",
+          "quelle_id": "QC0011",
           "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:9Q97-YSVQ-QG1?view=explore&groupId=M969-4QL&lang=de",
           "name": "Achleitner Ignaz",
           "geburtsjahr": 1806,
@@ -17216,7 +17216,7 @@
         },
         {
           "quelle": "HS",
-          "quelle_id": "A-PE-KL-0051_06",
+          "quelle_id": "QC0012",
           "quelle_link": "https://www.familysearch.org/ark:/61903/3:1:33S7-95JQ-9TQK?i=560&wc=MY7T-6TL%3A1047408501%2C1050273501%2C1051708301%2C1051708302%2C1051721301&cc=1929847&lang=de&groupId=1929847",
           "name": "Brandstetter Leopold",
           "geburtsjahr": 1828,
@@ -17261,7 +17261,7 @@
       "bilder": []
     },
     {
-      "haus_id": "A-PE-NK-0001",
+      "haus_id": "HC0028",
       "hausname": "Daxbaurnhof ",
       "existiert": "",
       "tooltip": "Daxbaurnhof ",
@@ -17327,7 +17327,7 @@
       "bilder": []
     },
     {
-      "haus_id": "A-PE-SA-0001",
+      "haus_id": "HC0047",
       "hausname": "Rabbäckgütl in Raba",
       "existiert": "",
       "tooltip": "Rabbäckgütl in Raba",
