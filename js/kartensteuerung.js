@@ -258,7 +258,7 @@ function gemeindeFilterErstellen(haeuser) {
 // --------------------------------
 // Google Maps in neuem Tab öffnen
 // --------------------------------
-
+var googleMapsFenster = null;
 var GoogleMapsControl = L.Control.extend({
 
     options: {
@@ -302,8 +302,16 @@ var GoogleMapsControl = L.Control.extend({
                 position.lng + "," +
                 zoom + "z";
 
-            window.open(url, "GoogleMaps");
+			if (!googleMapsFenster || googleMapsFenster.closed) {
 
+				googleMapsFenster = window.open(url, "GoogleMaps");
+
+			} else {
+
+				googleMapsFenster.location.href = url;
+				googleMapsFenster.focus();
+
+			}
         });
 
         return container;
