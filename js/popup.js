@@ -89,13 +89,13 @@ function erstelleHausPopup(haus) {
          .join(" – ");
 
         return `<tr>
-            <td style="padding:2px 6px;">
+            <td style="padding:1px 4px; vertical-align:top;">
                 ${e.quelle_link
                     ? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
                     : (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
             </td>
-            <td style="padding:2px 6px;">${besitzerAnzeige}</td>
-            <td style="padding:2px 6px;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
+            <td style="padding:1px 4px; vertical-align:top;">${besitzerAnzeige}</td>
+            <td style="padding:1px 4px; vertical-align:top;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
         </tr>`;
     }).join("");
 
@@ -105,9 +105,9 @@ function erstelleHausPopup(haus) {
 
     const sonstigeQuellen = (haus.quellen || []).map(function(q) {
         return `<tr>
-            <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
-            <td style="padding:2px 6px;">${htmlSicher(q.quellenart)}</td>
-            <td style="padding:2px 6px;">
+            <td style="padding:1px 4px; vertical-align:top;">${htmlSicher(q.quelle_kuerzel)}</td>
+            <td style="padding:1px 4px; vertical-align:top;">${htmlSicher(q.quellenart)}</td>
+            <td style="padding:1px 4px; vertical-align:top;">
                 ${q.link
                     ? `<a href="${htmlSicher(q.link)}"
                          target="_blank"
@@ -124,9 +124,9 @@ function erstelleHausPopup(haus) {
             <table id="quellenTabelle"
                    style="width:100%; border-collapse:collapse; line-height:1.2;">
                 <tr style="background:#eeeeee;">
-                    <th style="padding:3px 6px; text-align:left;">Kürzel</th>
-                    <th style="padding:3px 6px; text-align:left;">Quellenart</th>
-                    <th style="padding:3px 6px; text-align:left;">Link</th>
+                    <th style="padding:2px 4px; text-align:left;">Kürzel</th>
+                    <th style="padding:2px 4px; text-align:left;">Quellenart</th>
+                    <th style="padding:2px 4px; text-align:left;">Link</th>
                 </tr>
                 ${sonstigeQuellen}
             </table>
@@ -160,9 +160,9 @@ function erstelleHausPopup(haus) {
 
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
-                <th style="padding:3px 6px; text-align:left;">Quelle</th>
-                <th style="padding:3px 6px; text-align:left;">Besitzer – Zeitraum – Beruf – Anmerkung</th>
-                <th style="padding:3px 6px; text-align:left;">Jahr</th>
+                <th style="padding:2px 4px; text-align:left;">Quelle</th>
+                <th style="padding:2px 4px; text-align:left;">Besitzer/Bewohner – Beruf – Anmerkung</th>
+                <th style="padding:2px 4px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
         </table>
