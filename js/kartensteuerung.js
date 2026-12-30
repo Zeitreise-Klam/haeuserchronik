@@ -79,18 +79,20 @@ var HilfeControl = L.Control.extend({
 
         var button = L.DomUtil.create('a', '', container);
 
-        button.href = '#';
-        button.innerHTML = '?';
-        button.title = 'Hilfe zur Häuserchronik';
-        button.style.width = '30px';
-        button.style.height = '30px';
-        button.style.lineHeight = '30px';
-        button.style.textAlign = 'center';
-        button.style.fontWeight = 'bold';
-        button.style.fontSize = '20px';
-        button.style.color = '#333';
-        button.style.background = 'white';
-
+			button.href = '#';
+			button.innerHTML = 'Info';
+			button.title = 'Info zur Häuserchronik';
+			button.style.width = 'auto';
+			button.style.padding = '0 8px';
+			button.style.height = '30px';
+			button.style.lineHeight = '30px';
+			button.style.textAlign = 'center';
+			button.style.fontWeight = 'bold';
+			button.style.fontSize = '12px';
+			button.style.color = '#333';
+			button.style.background = 'white';
+			button.style.whiteSpace = 'nowrap';
+			
         L.DomEvent.disableClickPropagation(container);
 
         L.DomEvent.on(button, 'click', function(e) {
