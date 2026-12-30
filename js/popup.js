@@ -94,8 +94,8 @@ function erstelleHausPopup(haus) {
                     ? `<a href="${htmlSicher(e.quelle_link)}" target="_blank" rel="noopener noreferrer">${abk(htmlSicher(e.quelle))}</a>`
                     : (e.quelle ? abk(htmlSicher(e.quelle)) : "")}
             </td>
-            <td style="padding:1px 4px; vertical-align:top;">${besitzerAnzeige}</td>
             <td style="padding:1px 4px; vertical-align:top;">${e.jahr === "nb" ? abk("nb") : htmlSicher(e.jahr)}</td>
+			<td style="padding:1px 4px; vertical-align:top;">${besitzerAnzeige}</td>
         </tr>`;
     }).join("");
 
@@ -161,8 +161,8 @@ function erstelleHausPopup(haus) {
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:2px 4px; text-align:left;">Quelle</th>
+				<th style="padding:2px 4px; text-align:left;">Jahr</th>
                 <th style="padding:2px 4px; text-align:left;">Besitzer/Bewohner – Beruf – Anmerkung</th>
-                <th style="padding:2px 4px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
         </table>

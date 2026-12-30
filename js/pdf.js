@@ -245,13 +245,13 @@ async function erstellePDF(button) {
         var spalten = zeilen[0].cells.length;
         var spaltenBreiten;
 
-        if (tabelle.id === "quellenTabelle") {
-            spaltenBreiten = [35, 115, 24];
-        } else {
-            spaltenBreiten = spalten === 3
-                ? [20, 130, 24]
-                : [48, 126];
-        }
+		if (tabelle.id === "quellenTabelle") {
+			spaltenBreiten = [35, 115, 24];
+		} else {
+			spaltenBreiten = spalten === 3
+				? [17, 18, 139]
+				: [48, 126];
+		}
 
         zeilen.forEach(function(zeile, index) {
 
