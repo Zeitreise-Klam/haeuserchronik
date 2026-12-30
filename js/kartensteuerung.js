@@ -62,7 +62,6 @@ L.control.layers(karten, null, {
     position: 'topright'
 }).addTo(karte);
 
-
 // --------------------------------
 // Hilfe-Button unter Kartenauswahl
 // --------------------------------
@@ -254,3 +253,61 @@ function gemeindeFilterErstellen(haeuser) {
         });
 
 } // Ende gemeindeFilterErstellen()
+
+
+// --------------------------------
+// Google Maps in neuem Tab öffnen
+// --------------------------------
+
+var GoogleMapsControl = L.Control.extend({
+
+    options: {
+        position: "topright"
+    },
+
+    onAdd: function() {
+
+        var container = L.DomUtil.create(
+            "div",
+            "leaflet-bar leaflet-control"
+        );
+
+        var link = L.DomUtil.create(
+            "a",
+            "",
+            container
+        );
+
+        link.innerHTML = "Google Maps öffnen";
+        link.href = "#";
+        link.title = "Aktuellen Kartenausschnitt in Google Maps öffnen";
+
+        link.style.width = "auto";
+        link.style.padding = "0 8px";
+        link.style.fontSize = "12px";
+        link.style.whiteSpace = "nowrap";
+
+        L.DomEvent.disableClickPropagation(container);
+
+        L.DomEvent.on(link, "click", function(e) {
+
+            L.DomEvent.preventDefault(e);
+
+            var position = karte.getCenter();
+            var zoom = karte.getZoom();
+
+            var url =
+                "https://www.google.com/maps/@" +
+                position.lat + "," +
+                position.lng + "," +
+                zoom + "z";
+
+            window.open(url, "_blank");
+
+        });
+
+        return container;
+    }
+});
+
+karte.addControl(new GoogleMapsControl());
