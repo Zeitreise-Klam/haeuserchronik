@@ -49,17 +49,44 @@ function erstelleHausPopup(haus) {
         </tr>`;
     }).join("");
 
-    // Besitzer
+    // --------------------------------
+    // Besitzer und Bewohner
+    // --------------------------------
+
     const besitzer = (haus.besitzer || []).map(function(e) {
 
+        // Personenname mit MyHeritage-Link
+        const name = htmlSicher(e.name || "");
+        const link = String(e.myheritage_link || "").trim();
+
+        const nameAnzeige = name && /^https?:\/\//i.test(link)
+            ? `<a href="${htmlSicher(link)}" target="MyHeritage"
+                 onclick="myHeritageLinkOeffnen(this.href); return false;">${name}</a>`
+            : name;
+
+        // Geburtsjahr und Sterbejahr
+        const geburt = String(e.geburtsjahr ?? "").trim();
+        const tod = String(e.sterbejahr ?? "").trim();
+
+        // Zeitraum bilden
+        const zeitraum = [
+            geburt ? "*" + geburt : "",
+            tod ? "†" + tod : ""
+        ].filter(Boolean).join(" ");
+
+        // Name und Zeitraum zusammenfügen
+        const personAnzeige = [
+            nameAnzeige,
+            zeitraum ? "(" + htmlSicher(zeitraum) + ")" : ""
+        ].filter(Boolean).join(" ");
+
+        // Besitzer, Zeitraum, Beruf und Anmerkung
         const besitzerAnzeige = [
-            e.name,
-            e.beruf,
-            e.bemerkung
-        ]
-        .filter(wert => wert && String(wert).trim() !== "")
-        .map(wert => htmlSicher(wert))
-        .join(" – ");
+            personAnzeige,
+            htmlSicher(e.beruf || ""),
+            htmlSicher(e.bemerkung || "")
+        ].filter(wert => String(wert).trim() !== "")
+         .join(" – ");
 
         return `<tr>
             <td style="padding:2px 6px;">
@@ -72,7 +99,10 @@ function erstelleHausPopup(haus) {
         </tr>`;
     }).join("");
 
+    // --------------------------------
     // Sonstige Quellen
+    // --------------------------------
+
     const sonstigeQuellen = (haus.quellen || []).map(function(q) {
         return `<tr>
             <td style="padding:2px 6px;">${htmlSicher(q.quelle_kuerzel)}</td>
@@ -104,26 +134,6 @@ function erstelleHausPopup(haus) {
         : "";
 
     // --------------------------------
-    // MyHeritage-Personen vorbereiten
-    // --------------------------------
-
-    const myheritage = haus.myheritage || [];
-
-    window.myHeritageNachHaus = window.myHeritageNachHaus || {};
-    window.myHeritageNachHaus[haus.haus_id] = myheritage;
-
-    const myHeritageButton = myheritage.length > 0
-        ? `
-            <button
-                onclick="myHeritageOeffnen(this)"
-                data-haus-id="${htmlSicher(haus.haus_id)}"
-                style="margin-top:8px; padding:7px 14px; cursor:pointer;">
-                Öffne Person in MyHeritage
-            </button>
-          `
-        : "";
-
-    // --------------------------------
     // Popup zusammenstellen
     // --------------------------------
 
@@ -151,7 +161,7 @@ function erstelleHausPopup(haus) {
         <table style="width:100%; border-collapse:collapse; line-height:1.2;">
             <tr style="background:#eeeeee;">
                 <th style="padding:3px 6px; text-align:left;">Quelle</th>
-                <th style="padding:3px 6px; text-align:left;">Besitzer - Beruf - Anmerkung</th>
+                <th style="padding:3px 6px; text-align:left;">Besitzer – Zeitraum – Beruf – Anmerkung</th>
                 <th style="padding:3px 6px; text-align:left;">Jahr</th>
             </tr>
             ${besitzer}
@@ -166,109 +176,13 @@ function erstelleHausPopup(haus) {
         PDF erstellen
     </button>
 
-    ${myHeritageButton}`;
+    `;
 }
 
 
 // --------------------------------
-// MyHeritage-Fenster öffnen
+// MyHeritage-Link im vorhandenen Tab öffnen
 // --------------------------------
-
-function myHeritageOeffnen(button) {
-
-    const hausId = button.dataset.hausId;
-    const personen = window.myHeritageNachHaus[hausId] || [];
-
-    myHeritageSchliessen();
-
-    const personenListe = personen.map(function(p) {
-
-        const name = htmlSicher(p.person || "");
-        const zeitraum = htmlSicher(p.zeitraum || "");
-        const link = String(p.link || "").trim();
-
-		const personenName = link && /^https?:\/\//i.test(link)
-			? `<a href="#"
-				 onclick="myHeritageLinkOeffnen('${htmlSicher(link)}'); return false;">
-				 ${name}
-			   </a>`
-			: name;
-
-		return `
-			<div style="
-				display:flex;
-				align-items:baseline;
-				padding:5px 4px;
-				gap:12px;
-			">
-				<span style="flex:1;">
-					${personenName}
-				</span>
-				<span style="
-					width:110px;
-					color:#666;
-					text-align:left;
-				">
-					${zeitraum}
-				</span>
-			</div>
-		`;
-
-    }).join("");
-
-    const fenster = document.createElement("div");
-    fenster.id = "myHeritageFenster";
-
-    fenster.style.cssText = `
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,0.5);
-        z-index:10000;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:15px;
-    `;
-
-    fenster.innerHTML = `
-        <div style="
-            background:white;
-            width:450px;
-            max-width:100%;
-            max-height:80vh;
-            overflow:auto;
-            padding:18px;
-            border-radius:8px;
-            box-shadow:0 4px 15px rgba(0,0,0,0.3);
-        ">
-            <h3 style="margin:0 0 12px 0; color:#1f5a94;">
-                Öffne Person(en) in MyHeritage
-            </h3>
-
-            ${personenListe}
-
-			<div style="
-				display:block;
-				width:100%;
-				text-align:left !important;
-				margin-top:10px;
-			">
-				<button onclick="myHeritageSchliessen()"
-					style="padding:7px 16px; cursor:pointer;">
-					Schließen
-				</button>
-			</div>
-        </div>
-    `;
-
-    fenster.addEventListener("click", function(e) {
-        if (e.target === fenster) {
-            myHeritageSchliessen();
-        }
-    });
-
-    document.body.appendChild(fenster);
-}
 
 var myHeritageFenster = null;
 
@@ -277,22 +191,14 @@ function myHeritageLinkOeffnen(link) {
     if (!/^https?:\/\//i.test(link)) return;
 
     if (!myHeritageFenster || myHeritageFenster.closed) {
+
         myHeritageFenster = window.open(link, "MyHeritage");
+
     } else {
+
         myHeritageFenster.location.href = link;
         myHeritageFenster.focus();
-    }
-}
 
-// --------------------------------
-// MyHeritage-Fenster schließen
-// --------------------------------
-
-function myHeritageSchliessen() {
-    const fenster = document.getElementById("myHeritageFenster");
-
-    if (fenster) {
-        fenster.remove();
     }
 }
 
@@ -302,10 +208,14 @@ function myHeritageSchliessen() {
 // --------------------------------
 
 function zeigeGross(bild) {
+
     document.getElementById("grossesBild").src = bild;
     document.getElementById("bildGross").style.display = "flex";
+
 }
 
 function schliesseGross() {
+
     document.getElementById("bildGross").style.display = "none";
+
 }
