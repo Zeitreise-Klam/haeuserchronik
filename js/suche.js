@@ -281,7 +281,20 @@ var HerrschaftSucheControl = L.Control.extend({
                 return;
 
             }
+			// Gemeindefilter auf "Alle Gemeinden" zurücksetzen
+			var gemeindeFilter =
+				document.getElementById("gemeindeFilter");
 
+			if (gemeindeFilter && gemeindeFilter.value !== "") {
+
+				gemeindeFilter.value = "";
+
+				herrschaftSuchfilter = "";
+				herrschaftExakt = false;
+
+				hausFilterAnwenden();
+
+			}
             // Alle gefundenen Herrschaften anzeigen
             if (treffer.length > 1) {
 
