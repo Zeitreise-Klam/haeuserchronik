@@ -2,6 +2,14 @@
 // Suche nach Hausnamen und historischen Bezeichnungen
 // --------------------------------
 
+// --------------------------------
+// Anzeigevariante der Haussuchergebnisse
+// 1 = Hausname – Historische Bezeichnungen
+// 2 = Hausname – Gemeinde
+// --------------------------------
+
+const HAUS_SUCHE_ANZEIGEVARIANTE = 2;
+
 var HausSucheControl = L.Control.extend({
 
     options: {
@@ -93,11 +101,16 @@ var HausSucheControl = L.Control.extend({
 
 				var zeile = document.createElement("div");
 
+				var anzeigeName = haus.hausname || haus.adresse || "Unbekannt";
+
+				var anzeigeZusatz =
+					HAUS_SUCHE_ANZEIGEVARIANTE === 2
+						? haus.gemeinde
+						: haus.historische_bezeichnungen;
+
 				zeile.textContent =
-					(haus.hausname || haus.adresse || "Unbekannt") +
-					(haus.historische_bezeichnungen
-						? " – " + haus.historische_bezeichnungen
-						: "");
+					anzeigeName +
+					(anzeigeZusatz ? " – " + anzeigeZusatz : "");
 
 				zeile.addEventListener("click", function() {
 
