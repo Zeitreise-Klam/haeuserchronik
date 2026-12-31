@@ -83,23 +83,62 @@ html, body { height:100%; margin:0; }
     background: rgba(0,0,0,0.4);
 }
 
-/* Suche nach Hausnamen */
-.haus-suche {
+/* --------------------------------
+   Hausnamensuche und Gemeindefilter
+   -------------------------------- */
+
+.haus-suche,
+.gemeinde-filter {
     background: white;
     padding: 5px;
     border-radius: 4px;
     box-shadow: 0 1px 5px rgba(0,0,0,0.4);
     width: 240px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
 }
 
-.haus-suche input {
+/* Einheitliche Ausrichtung */
+
+.such-zeile,
+.gemeinde-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Symbole für Haus und Gemeinde */
+
+.such-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 30px;
+    flex-shrink: 0;
+    font-size: 25px;
+    line-height: 28px;
+    color: #8B0000;
+    cursor: pointer;
+}
+
+/* Eingabefeld und Gemeindeauswahl */
+
+.haus-suche input,
+.gemeinde-filter select {
+    flex: 1;
     width: 100%;
+    min-width: 0;
+    height: 30px;
     box-sizing: border-box;
-    padding: 7px;
+    padding: 4px 6px;
     border: 1px solid #aaa;
     border-radius: 3px;
     font-size: 13px;
+    background: white;
 }
+
+/* Suchergebnisse */
 
 .haus-suche-ergebnisse {
     max-height: 220px;
@@ -116,22 +155,6 @@ html, body { height:100%; margin:0; }
 
 .haus-suche-ergebnisse div:hover {
     background: #eee;
-}
-
-.gemeinde-filter {
-    background: white;
-    padding: 8px 10px;
-    border-radius: 5px;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-}
-
-.gemeinde-filter select {
-    padding: 5px;
-    max-width: 180px;
-    border: 1px solid #aaa;
-    border-radius: 3px;
 }
 
 /* Passwortschutz */
