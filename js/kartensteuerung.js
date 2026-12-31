@@ -241,49 +241,145 @@ function gemeindeFilterErstellen(haeuser) {
 
     filter.addTo(karte);
 
-    // Filter anwenden und Kartenausschnitt anpassen
+    // Gemeindefilter anwenden
     document.getElementById("gemeindeFilter")
-        .addEventListener("change", function() {
+        .addEventListener("change", hausFilterAnwenden);
 
-            const auswahl = this.value;
-            const sichtbareMarker = [];
-
-            hausMarkerListe.forEach(function(eintrag) {
-
-                if (!auswahl || eintrag.haus.gemeinde === auswahl) {
-
-                    eintrag.marker.addTo(karte);
-                    sichtbareMarker.push(eintrag.marker);
-
-                } else {
-
-                    karte.removeLayer(eintrag.marker);
-
-                }
-
-            });
-
-            // Zoom auf die ausgewählten Häuser
-            if (sichtbareMarker.length > 0) {
-
-                const gruppenBereich = L.featureGroup(sichtbareMarker);
-
-                karte.fitBounds(gruppenBereich.getBounds(), {
-                    padding: [40, 40],
-                    maxZoom: 16
-                });
-
-            } else {
-
-                // Keine Häuser gefunden: zurück zur Gesamtansicht
-                karte.setView([48.227266, 14.785529], 13);
-
-            }
-
-        });
+    // Herrschaftsfilter erstellen
+    herrschaftFilterErstellen(haeuser);
 
 } // Ende gemeindeFilterErstellen()
 
+// --------------------------------
+// Herrschafts- und Amtsfilter
+// --------------------------------
+
+function herrschaftFilterErstellen(haeuser) {
+
+    // Vorhandene Herrschaften und Ämter ermitteln
+    const herrschaften = [...new Set(
+        hausMarkerListe
+            .map(eintrag =>
+                String(eintrag.haus.herrschaft_amt || "").trim()
+            )
+            .filter(wert => wert !== "")
+    )].sort((a, b) => a.localeCompare(b, "de"));
+
+    // Leaflet-Steuerelement erstellen
+    const filter = L.control({
+        position: "topleft"
+    });
+
+    filter.onAdd = function() {
+
+        const div = L.DomUtil.create(
+            "div",
+            "gemeinde-filter"
+        );
+
+        div.innerHTML = `
+
+            <label for="herrschaftFilter"
+                   class="such-symbol"
+                   title="Herrschaft oder Amt auswählen">
+                🏰
+            </label>
+
+            <select id="herrschaftFilter"
+                    aria-label="Herrschaft oder Amt auswählen">
+
+                <option value="">
+                    Alle Herrschaften/Ämter
+                </option>
+
+                ${herrschaften.map(herrschaft =>
+                    `<option value="${htmlSicher(herrschaft)}">
+                        ${htmlSicher(herrschaft)}
+                    </option>`
+                ).join("")}
+
+            </select>
+        `;
+
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+
+        return div;
+    };
+
+    filter.addTo(karte);
+
+    // Herrschaftsfilter anwenden
+    document.getElementById("herrschaftFilter")
+        .addEventListener("change", hausFilterAnwenden);
+
+}
+
+
+// --------------------------------
+// Gemeinsame Filterfunktion
+// Gemeinde und Herrschaft/Amt
+// --------------------------------
+
+function hausFilterAnwenden() {
+
+    const gemeinde =
+        document.getElementById("gemeindeFilter")?.value || "";
+
+    const herrschaft =
+        document.getElementById("herrschaftFilter")?.value || "";
+
+    const sichtbareMarker = [];
+
+    hausMarkerListe.forEach(function(eintrag) {
+
+        const haus = eintrag.haus;
+
+        const hausGemeinde =
+            String(haus.gemeinde || "").trim();
+
+        const hausHerrschaft =
+            String(haus.herrschaft_amt || "").trim();
+
+        const gemeindePasst =
+            !gemeinde || hausGemeinde === gemeinde;
+
+        const herrschaftPasst =
+            !herrschaft || hausHerrschaft === herrschaft;
+
+        // Beide Filterbedingungen müssen erfüllt sein
+        if (gemeindePasst && herrschaftPasst) {
+
+            eintrag.marker.addTo(karte);
+            sichtbareMarker.push(eintrag.marker);
+
+        } else {
+
+            karte.removeLayer(eintrag.marker);
+
+        }
+
+    });
+
+    // Zoom auf die ausgewählten Häuser
+    if (sichtbareMarker.length > 0) {
+
+        const gruppenBereich =
+            L.featureGroup(sichtbareMarker);
+
+        karte.fitBounds(gruppenBereich.getBounds(), {
+            padding: [40, 40],
+            maxZoom: 16
+        });
+
+    } else {
+
+        // Keine Häuser gefunden
+        karte.setView([48.227266, 14.785529], 13);
+
+    }
+
+}
 
 // --------------------------------
 // Google Maps in neuem Tab öffnen

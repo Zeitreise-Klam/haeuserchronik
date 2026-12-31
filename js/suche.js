@@ -63,12 +63,35 @@ var HausSucheControl = L.Control.extend({
 
 			if (suchtext.length < 2) return;
 
-			// Gemeindefilter auf "Alle Gemeinden" zurücksetzen
-			var gemeindeFilter = document.getElementById("gemeindeFilter");
+			// Gemeinde- und Herrschaftsfilter zurücksetzen
+
+			var gemeindeFilter =
+				document.getElementById("gemeindeFilter");
+
+			var herrschaftFilter =
+				document.getElementById("herrschaftFilter");
+
+			var filterGeaendert = false;
 
 			if (gemeindeFilter && gemeindeFilter.value !== "") {
+
 				gemeindeFilter.value = "";
-				gemeindeFilter.dispatchEvent(new Event("change"));
+				filterGeaendert = true;
+
+			}
+
+			if (herrschaftFilter && herrschaftFilter.value !== "") {
+
+				herrschaftFilter.value = "";
+				filterGeaendert = true;
+
+			}
+
+			// Gemeinsame Filterfunktion einmal ausführen
+			if (filterGeaendert) {
+
+				hausFilterAnwenden();
+
 			}
 
 			// Häuser nach Namen und historischen Bezeichnungen durchsuchen
