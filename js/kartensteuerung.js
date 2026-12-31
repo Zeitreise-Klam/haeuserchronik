@@ -241,9 +241,42 @@ function gemeindeFilterErstellen(haeuser) {
 
     filter.addTo(karte);
 
-    // Gemeindefilter anwenden
-    document.getElementById("gemeindeFilter")
-        .addEventListener("change", hausFilterAnwenden);
+	// Gemeindefilter anwenden
+	document.getElementById("gemeindeFilter")
+		.addEventListener("change", function() {
+
+			// Haus- und Herrschaftssuche leeren
+			[
+				"hausSucheEingabe",
+				"herrschaftSucheEingabe"
+			].forEach(function(id) {
+
+				const feld = document.getElementById(id);
+
+				if (feld) feld.value = "";
+
+			});
+
+			// Trefferlisten leeren
+			[
+				"hausSucheErgebnisse",
+				"herrschaftSucheErgebnisse"
+			].forEach(function(id) {
+
+				const liste = document.getElementById(id);
+
+				if (liste) liste.innerHTML = "";
+
+			});
+
+			// Aktiven Herrschaftsfilter zurücksetzen
+			herrschaftSuchfilter = "";
+			herrschaftExakt = false;
+
+			// Gemeindefilter anwenden
+			hausFilterAnwenden();
+
+		});
 
     // Herrschaftssuche erstellen
     karte.addControl(new HerrschaftSucheControl());
