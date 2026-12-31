@@ -197,3 +197,18 @@ html, body { height:100%; margin:0; }
     color: darkred;
     font-size: 13px;
 }
+
+/* Größere Suchfelder auf Smartphones */
+@media (max-width: 600px) {
+
+    #hausSucheEingabe,
+    #herrschaftSucheEingabe,
+    #gemeindeFilter,
+    .leaflet-control-geocoder-form input {
+
+        font-size: 16px;
+        min-height: 32px;
+
+    }
+
+}
