@@ -68,11 +68,15 @@ var HausSucheControl = L.Control.extend({
 			var gemeindeFilter =
 				document.getElementById("gemeindeFilter");
 
-			var herrschaftFilter =
-				document.getElementById("herrschaftFilter");
+			var herrschaftEingabe =
+				document.getElementById("herrschaftSucheEingabe");
+
+			var herrschaftErgebnisse =
+				document.getElementById("herrschaftSucheErgebnisse");
 
 			var filterGeaendert = false;
 
+			// Gemeindefilter zurücksetzen
 			if (gemeindeFilter && gemeindeFilter.value !== "") {
 
 				gemeindeFilter.value = "";
@@ -80,10 +84,25 @@ var HausSucheControl = L.Control.extend({
 
 			}
 
-			if (herrschaftFilter && herrschaftFilter.value !== "") {
+			// Herrschaftsfilter zurücksetzen
+			if (herrschaftSuchfilter !== "") {
 
-				herrschaftFilter.value = "";
+				herrschaftSuchfilter = "";
+				herrschaftExakt = false;
 				filterGeaendert = true;
+
+			}
+
+			// Herrschaftssuche leeren
+			if (herrschaftEingabe) {
+
+				herrschaftEingabe.value = "";
+
+			}
+
+			if (herrschaftErgebnisse) {
+
+				herrschaftErgebnisse.innerHTML = "";
 
 			}
 
@@ -160,3 +179,167 @@ var HausSucheControl = L.Control.extend({
 });
 
 karte.addControl(new HausSucheControl());
+
+// --------------------------------
+// Suche nach Herrschaften und Ämtern
+// --------------------------------
+
+var HerrschaftSucheControl = L.Control.extend({
+
+    options: {
+        position: "topleft"
+    },
+
+    onAdd: function() {
+
+        var container = L.DomUtil.create(
+            "div",
+            "haus-suche"
+        );
+
+        container.innerHTML = `
+
+            <div class="such-zeile">
+
+                <label for="herrschaftSucheEingabe"
+                       class="such-symbol"
+                       title="Herrschaft oder Amt suchen">
+                    🏰
+                </label>
+
+                <input
+                    type="text"
+                    id="herrschaftSucheEingabe"
+                    placeholder="Herrschaft/Amt suchen..."
+                    aria-label="Herrschaft oder Amt suchen"
+                >
+
+            </div>
+
+            <div
+                id="herrschaftSucheErgebnisse"
+                class="haus-suche-ergebnisse">
+            </div>
+
+        `;
+
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+
+        var eingabe = container.querySelector("input");
+
+        var ergebnisse = container.querySelector(
+            "#herrschaftSucheErgebnisse"
+        );
+
+        eingabe.addEventListener("input", function() {
+
+            var suchtext =
+                eingabe.value.trim().toLowerCase();
+
+            ergebnisse.innerHTML = "";
+
+            // Filter bei weniger als zwei Zeichen aufheben
+            if (suchtext.length < 2) {
+
+                if (herrschaftSuchfilter !== "") {
+
+                    herrschaftSuchfilter = "";
+                    herrschaftExakt = false;
+
+                    hausFilterAnwenden();
+
+                }
+
+                return;
+
+            }
+
+            // Herrschaften und Ämter ermitteln
+            // Mehrfacheinträge entfernen
+            var treffer = [...new Set(
+
+                hausMarkerListe
+                    .map(eintrag =>
+                        String(
+                            eintrag.haus.herrschaft_amt || ""
+                        ).trim()
+                    )
+                    .filter(wert =>
+                        wert !== "" &&
+                        wert.toLowerCase().includes(suchtext)
+                    )
+
+            )].sort((a, b) => a.localeCompare(b, "de"));
+
+            // Keine Treffer
+            if (treffer.length === 0) {
+
+                ergebnisse.innerHTML =
+                    "<div>Keine Herrschaft gefunden</div>";
+
+                return;
+
+            }
+
+            // Alle gefundenen Herrschaften anzeigen
+            if (treffer.length > 1) {
+
+                var alleZeile =
+                    document.createElement("div");
+
+                alleZeile.textContent =
+                    "Alle Treffer anzeigen (" +
+                    treffer.length + ")";
+
+                alleZeile.style.fontWeight = "bold";
+                alleZeile.style.background = "#eeeeee";
+
+                alleZeile.addEventListener("click", function() {
+
+                    herrschaftSuchfilter = suchtext;
+                    herrschaftExakt = false;
+
+                    ergebnisse.innerHTML = "";
+
+                    hausFilterAnwenden();
+
+                });
+
+                ergebnisse.appendChild(alleZeile);
+
+            }
+
+            // Einzelne Herrschaften und Ämter anzeigen
+            treffer.forEach(function(herrschaft) {
+
+                var zeile = document.createElement("div");
+
+                zeile.textContent = herrschaft;
+
+                zeile.addEventListener("click", function() {
+
+                    herrschaftSuchfilter =
+                        herrschaft.toLowerCase();
+
+                    herrschaftExakt = true;
+
+                    eingabe.value = herrschaft;
+
+                    ergebnisse.innerHTML = "";
+
+                    hausFilterAnwenden();
+
+                });
+
+                ergebnisse.appendChild(zeile);
+
+            });
+
+        });
+
+        return container;
+
+    }
+
+});

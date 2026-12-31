@@ -245,75 +245,17 @@ function gemeindeFilterErstellen(haeuser) {
     document.getElementById("gemeindeFilter")
         .addEventListener("change", hausFilterAnwenden);
 
-    // Herrschaftsfilter erstellen
-    herrschaftFilterErstellen(haeuser);
+    // Herrschaftssuche erstellen
+    karte.addControl(new HerrschaftSucheControl());
 
 } // Ende gemeindeFilterErstellen()
 
 // --------------------------------
-// Herrschafts- und Amtsfilter
+// Einstellungen der Herrschaftssuche
 // --------------------------------
 
-function herrschaftFilterErstellen(haeuser) {
-
-    // Vorhandene Herrschaften und Ämter ermitteln
-    const herrschaften = [...new Set(
-        hausMarkerListe
-            .map(eintrag =>
-                String(eintrag.haus.herrschaft_amt || "").trim()
-            )
-            .filter(wert => wert !== "")
-    )].sort((a, b) => a.localeCompare(b, "de"));
-
-    // Leaflet-Steuerelement erstellen
-    const filter = L.control({
-        position: "topleft"
-    });
-
-    filter.onAdd = function() {
-
-        const div = L.DomUtil.create(
-            "div",
-            "gemeinde-filter"
-        );
-
-        div.innerHTML = `
-
-            <label for="herrschaftFilter"
-                   class="such-symbol"
-                   title="Herrschaft oder Amt auswählen">
-                🏰
-            </label>
-
-            <select id="herrschaftFilter"
-                    aria-label="Herrschaft oder Amt auswählen">
-
-                <option value="">
-                    Alle Herrschaften/Ämter
-                </option>
-
-                ${herrschaften.map(herrschaft =>
-                    `<option value="${htmlSicher(herrschaft)}">
-                        ${htmlSicher(herrschaft)}
-                    </option>`
-                ).join("")}
-
-            </select>
-        `;
-
-        L.DomEvent.disableClickPropagation(div);
-        L.DomEvent.disableScrollPropagation(div);
-
-        return div;
-    };
-
-    filter.addTo(karte);
-
-    // Herrschaftsfilter anwenden
-    document.getElementById("herrschaftFilter")
-        .addEventListener("change", hausFilterAnwenden);
-
-}
+var herrschaftSuchfilter = "";
+var herrschaftExakt = false;
 
 
 // --------------------------------
@@ -326,9 +268,6 @@ function hausFilterAnwenden() {
     const gemeinde =
         document.getElementById("gemeindeFilter")?.value || "";
 
-    const herrschaft =
-        document.getElementById("herrschaftFilter")?.value || "";
-
     const sichtbareMarker = [];
 
     hausMarkerListe.forEach(function(eintrag) {
@@ -339,13 +278,17 @@ function hausFilterAnwenden() {
             String(haus.gemeinde || "").trim();
 
         const hausHerrschaft =
-            String(haus.herrschaft_amt || "").trim();
+            String(haus.herrschaft_amt || "")
+                .trim().toLowerCase();
 
         const gemeindePasst =
             !gemeinde || hausGemeinde === gemeinde;
 
         const herrschaftPasst =
-            !herrschaft || hausHerrschaft === herrschaft;
+            !herrschaftSuchfilter ||
+            (herrschaftExakt
+                ? hausHerrschaft === herrschaftSuchfilter
+                : hausHerrschaft.includes(herrschaftSuchfilter));
 
         // Beide Filterbedingungen müssen erfüllt sein
         if (gemeindePasst && herrschaftPasst) {
