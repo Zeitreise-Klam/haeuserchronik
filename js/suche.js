@@ -178,7 +178,7 @@ var HausSucheControl = L.Control.extend({
     }
 });
 
-karte.addControl(new HausSucheControl());
+// karte.addControl(new HausSucheControl());
 
 // --------------------------------
 // Suche nach Herrschaften und Ämtern

@@ -169,20 +169,77 @@ L.Control.geocoder({
 // Gemeinde-Filter
 // --------------------------------
 
+// Eindeutiger Schlüssel für eine Gemeinde
+function gemeindeSchluessel(haus) {
+
+    return JSON.stringify([
+        String(haus.bezirk_staat || "").trim(),
+        String(haus.bezirk_land || "").trim(),
+        String(haus.bezirk || "").trim(),
+        String(haus.gemeinde || "").trim()
+    ]);
+
+}
+
 function gemeindeFilterErstellen(haeuser) {
 
     // Vorhandene Gemeinden ermitteln
-    const gemeinden = [...new Set(
-        haeuser
-            .filter(haus =>
-                Number.isFinite(Number(haus.breitengrad)) &&
-                Number.isFinite(Number(haus.laengengrad)) &&
-                String(haus.breitengrad).trim() !== "" &&
-                String(haus.laengengrad).trim() !== ""
-            )
-            .map(haus => String(haus.gemeinde || "").trim())
-            .filter(gemeinde => gemeinde !== "")
-    )].sort((a, b) => a.localeCompare(b, "de"));
+    const gemeinden = new Map();
+
+    haeuser.forEach(function(haus) {
+
+        // Nur Häuser mit gültigen Koordinaten
+        if (
+            !Number.isFinite(Number(haus.breitengrad)) ||
+            !Number.isFinite(Number(haus.laengengrad)) ||
+            String(haus.breitengrad).trim() === "" ||
+            String(haus.laengengrad).trim() === ""
+        ) return;
+
+        const gemeinde =
+            String(haus.gemeinde || "").trim();
+
+        if (!gemeinde) return;
+
+        const schluessel = gemeindeSchluessel(haus);
+
+        gemeinden.set(schluessel, {
+            schluessel: schluessel,
+            staat: String(haus.bezirk_staat || "").trim(),
+            land: String(haus.bezirk_land || "").trim(),
+            bezirk: String(haus.bezirk || "").trim(),
+            gemeinde: gemeinde
+        });
+
+    });
+
+    // Sortierung nach Staat, Land, Bezirk und Gemeinde
+    const sortierteGemeinden =
+        [...gemeinden.values()].sort((a, b) =>
+            a.staat.localeCompare(b.staat, "de") ||
+            a.land.localeCompare(b.land, "de") ||
+            a.bezirk.localeCompare(b.bezirk, "de") ||
+            a.gemeinde.localeCompare(b.gemeinde, "de")
+        );
+
+    // Gemeinden nach Staat, Land und Bezirk gruppieren
+    const gruppen = new Map();
+
+    sortierteGemeinden.forEach(function(eintrag) {
+
+        const gruppe = [
+            eintrag.staat,
+            eintrag.land,
+            eintrag.bezirk
+        ].join(" – ");
+
+        if (!gruppen.has(gruppe)) {
+            gruppen.set(gruppe, []);
+        }
+
+        gruppen.get(gruppe).push(eintrag);
+
+    });
 
     // Leaflet-Steuerelement erstellen
     const filter = L.control({ position: "topleft" });
@@ -224,14 +281,22 @@ function gemeindeFilterErstellen(haeuser) {
 				</svg>
 			</label>
 
-            <select id="gemeindeFilter">
-                <option value="">Alle Gemeinden</option>
-                ${gemeinden.map(gemeinde =>
-                    `<option value="${htmlSicher(gemeinde)}">
-                        ${htmlSicher(gemeinde)}
-                    </option>`
-                ).join("")}
-            </select>
+			<select id="gemeindeFilter">
+				<option value="">Alle Gemeinden</option>
+
+				${[...gruppen.entries()].map(([gruppe, orte]) => `
+					<optgroup label="${htmlSicher(gruppe)}">
+
+						${orte.map(ort => `
+							<option value="${htmlSicher(ort.schluessel)}">
+								${htmlSicher(ort.gemeinde)}
+							</option>
+						`).join("")}
+
+					</optgroup>
+				`).join("")}
+
+			</select>
         `;
 
         L.DomEvent.disableClickPropagation(div);
@@ -278,8 +343,11 @@ function gemeindeFilterErstellen(haeuser) {
 
 		});
 
-    // Herrschaftssuche erstellen
-    karte.addControl(new HerrschaftSucheControl());
+		// Haussuche erstellen
+		karte.addControl(new HausSucheControl());
+
+		// Herrschaftssuche erstellen
+		karte.addControl(new HerrschaftSucheControl());
 
 } // Ende gemeindeFilterErstellen()
 
@@ -307,8 +375,8 @@ function hausFilterAnwenden() {
 
         const haus = eintrag.haus;
 
-        const hausGemeinde =
-            String(haus.gemeinde || "").trim();
+		const hausGemeinde =
+			gemeindeSchluessel(haus);
 
         const hausHerrschaft =
             String(haus.herrschaft_amt || "")
