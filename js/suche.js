@@ -15,17 +15,29 @@ var HausSucheControl = L.Control.extend({
             "haus-suche"
         );
 
-        container.innerHTML = `
-            <input
-                type="text"
-                id="hausSucheEingabe"
-                placeholder="Hausname oder historische Bezeichnung..."
-            >
-            <div
-                id="hausSucheErgebnisse"
-                class="haus-suche-ergebnisse">
-            </div>
-        `;
+		container.innerHTML = `
+			<div class="such-zeile">
+
+				<label for="hausSucheEingabe"
+					   class="such-symbol"
+					   title="Hausname oder historische Bezeichnung suchen">
+					🏠
+				</label>
+
+				<input
+					type="text"
+					id="hausSucheEingabe"
+					placeholder="Hausname suchen..."
+					aria-label="Hausname oder historische Bezeichnung suchen"
+				>
+
+			</div>
+
+			<div
+				id="hausSucheErgebnisse"
+				class="haus-suche-ergebnisse">
+			</div>
+		`;
 
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);

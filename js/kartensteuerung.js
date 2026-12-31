@@ -192,10 +192,38 @@ function gemeindeFilterErstellen(haeuser) {
         const div = L.DomUtil.create("div", "gemeinde-filter");
 
         div.innerHTML = `
-            <label for="gemeindeFilter"
-                style="font-weight:bold; margin-right:6px;">
-                Gemeinde:
-            </label>
+			<label for="gemeindeFilter"
+				   class="such-symbol"
+				   title="Gemeinde auswählen"
+				   aria-label="Gemeinde auswählen">
+				<svg viewBox="0 0 48 48"
+					 width="26"
+					 height="26"
+					 aria-hidden="true">
+					<g fill="#345888">
+						<path d="M22 2h3v13h-3z
+								 M25 3c5 2 8-2 12 0v7
+								 c-5-2-8 2-12 0z"/>
+						<path d="M5 43V23h10v-6l9-7
+								 9 7v6h10v20H29V32
+								 a5 5 0 0 0-10 0v11z"/>
+						<path d="M2 45h44v2H2z
+								 M5 41h38v3H5z"/>
+					</g>
+					<g fill="white">
+						<circle cx="24" cy="20" r="3.5"/>
+
+						<rect x="9" y="27" width="4" height="3"/>
+						<rect x="9" y="33" width="4" height="3"/>
+						<rect x="9" y="39" width="4" height="3"/>
+
+						<rect x="35" y="27" width="4" height="3"/>
+						<rect x="35" y="33" width="4" height="3"/>
+						<rect x="35" y="39" width="4" height="3"/>
+					</g>
+				</svg>
+			</label>
+
             <select id="gemeindeFilter">
                 <option value="">Alle Gemeinden</option>
                 ${gemeinden.map(gemeinde =>
