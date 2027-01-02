@@ -197,18 +197,39 @@ html, body { height:100%; margin:0; }
     color: darkred;
     font-size: 13px;
 }
+/* --------------------------------
+   Ladeanzeige beim Programmstart
+   -------------------------------- */
 
-/* Größere Suchfelder auf Smartphones */
-@media (max-width: 600px) {
+#ladeAnzeige {
+    position: fixed;
+    inset: 0;
+    z-index: 15000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.8);
+    cursor: wait;
+}
 
-    #hausSucheEingabe,
-    #herrschaftSucheEingabe,
-    #gemeindeFilter,
-    .leaflet-control-geocoder-form input {
+.lade-fenster {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: #1f5a94;
+}
 
-        font-size: 16px;
-        min-height: 32px;
+.lade-sanduhr {
+    font-size: 45px;
+    margin-bottom: 12px;
+    animation: sanduhrDrehen 2s infinite;
+}
 
-    }
-
+@keyframes sanduhrDrehen {
+    0%, 40%   { transform: rotate(0deg); }
+    50%, 90%  { transform: rotate(180deg); }
+    100%      { transform: rotate(360deg); }
 }
