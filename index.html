@@ -17,6 +17,13 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
 
 </head>
 <body>
+<div id="ladeAnzeige" role="status">
+    <div class="lade-fenster">
+        <div class="lade-sanduhr">⏳</div>
+        <strong>Häuserchronik wird geladen …</strong>
+        <p>Bitte um etwas Geduld.</p>
+    </div>
+</div>
 
 <div id="passwortSperre" class="passwort-hintergrund" style="display:none;">
 
@@ -90,8 +97,8 @@ href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css">
 		Über die Kartenauswahl rechts oben können verschiedene
         Kartenhintergründe ausgewählt werden.
         Mit der Suchfunktion (Lupe) links oben können Orte und Adressen
-        gesucht werden. Darunter gibt es eine Suche nach „Hausnamen“ und
-		darunter nach „Gemeinden“.
+        gesucht werden. Darunter gibt es eine Suche nach „Gemeinden“,
+		„Hausnamen“ und „Herrschaften“.
     </p>
 
     <h4 style="margin-bottom: 0;">Häuser und Hofnamen</h4>
@@ -291,6 +298,9 @@ async function haeuserLaden() {
     } catch (fehler) {
         console.error("Fehler beim Laden der Häuserdaten:", fehler);
         alert("Die Häuserdaten konnten nicht geladen werden. Bitte prüfen, ob haeuser.json im selben GitHub-Ordner wie index.html liegt.");
+    } finally {
+        document.getElementById("ladeAnzeige")
+            .style.display = "none";
     }
 }
 
