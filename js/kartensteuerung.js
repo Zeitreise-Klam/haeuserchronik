@@ -18,6 +18,40 @@ var hausIcon = L.divIcon({
     popupAnchor: [0, -18]
 });
 
+// --------------------------------
+// Darstellungsvariante der Häuser
+// --------------------------------
+
+// 1 = bisheriges Haussymbol
+// 2 = ausgefüllter Canvas-Kreis
+const HAUS_SYMBOL_VARIANTE = 2;
+
+// Aussehen der Kreismarkierung
+const HAUS_KREIS_RADIUS = 6;
+const HAUS_KREIS_FARBE = "#8B0000";
+
+// Gemeinsame Zeichenfläche für alle Kreise
+const hausCanvas = L.canvas();
+
+function hausMarkerErstellen(lat, lon) {
+
+    if (HAUS_SYMBOL_VARIANTE === 2) {
+
+        return L.circleMarker([lat, lon], {
+            renderer: hausCanvas,
+            radius: HAUS_KREIS_RADIUS,
+            fillColor: HAUS_KREIS_FARBE,
+            fillOpacity: 1,
+            color: "#FFFFFF",
+            weight: 1,
+            bubblingMouseEvents: false
+        });
+    }
+
+    return L.marker([lat, lon], {
+        icon: hausIcon
+    });
+}
 
 // --------------------------------
 // Verschiedene Kartenhintergründe
