@@ -261,12 +261,14 @@ async function haeuserLaden() {
 			const marker = L.marker([lat, lon], {icon: hausIcon})
 				.addTo(karte)
 				.bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
-					permanent: true,
+					permanent: false,
 					direction: "right",
 					offset: [8, 0],
 					className: "haus-label"
 				})
-				.bindPopup(erstelleHausPopup(haus), {
+				.bindPopup(function() {
+					return erstelleHausPopup(haus);
+				}, {
 					maxWidth: 460
 				});
 
