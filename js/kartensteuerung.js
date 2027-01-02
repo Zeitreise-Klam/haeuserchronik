@@ -481,3 +481,110 @@ var GoogleMapsControl = L.Control.extend({
 });
 
 karte.addControl(new GoogleMapsControl());
+
+// --------------------------------
+// Koordinaten aus Karte übernehmen
+// --------------------------------
+
+// Dezimalzeichen für Excel
+const koordinatenDezimalzeichen = ",";
+
+var KoordinatenControl = L.Control.extend({
+
+    options: {
+        position: "topright"
+    },
+
+    onAdd: function(karte) {
+
+        var container = L.DomUtil.create(
+            "div",
+            "leaflet-bar leaflet-control"
+        );
+
+        var button = L.DomUtil.create("a", "", container);
+
+        button.href = "#";
+        button.innerHTML = "⌖ Koord.";
+        button.title = "Koordinaten ermitteln";
+        button.style.width = "auto";
+        button.style.padding = "0 8px";
+        button.style.height = "30px";
+        button.style.lineHeight = "30px";
+        button.style.fontWeight = "bold";
+        button.style.fontSize = "12px";
+        button.style.background = "white";
+
+        var aktiv = false;
+
+        L.DomEvent.disableClickPropagation(container);
+
+        function modusSetzen(wert) {
+
+            aktiv = wert;
+
+            karte.getContainer().style.cursor =
+                aktiv ? "crosshair" : "";
+
+            button.style.background =
+                aktiv ? "#1f5a94" : "white";
+
+            button.style.color =
+                aktiv ? "white" : "#333";
+        }
+
+        // Koordinatenauswahl ein- und ausschalten
+        L.DomEvent.on(button, "click", function(e) {
+
+            L.DomEvent.preventDefault(e);
+
+            modusSetzen(!aktiv);
+        });
+
+        // Klick auf die Karte
+        karte.on("click", async function(e) {
+
+            if (!aktiv) return;
+
+            modusSetzen(false);
+
+            const breite = e.latlng.lat.toFixed(6)
+                .replace(".", koordinatenDezimalzeichen);
+
+            const laenge = e.latlng.lng.toFixed(6)
+                .replace(".", koordinatenDezimalzeichen);
+
+            // Tabulator als Spaltentrenner für Excel
+            const koordinaten = breite + "\t" + laenge;
+
+            let meldung;
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    koordinaten
+                );
+
+                meldung = "<b>Koordinaten kopiert!</b>";
+
+            } catch (fehler) {
+
+                meldung = "<b>Bitte Koordinaten manuell kopieren.</b>";
+            }
+
+            L.popup()
+                .setLatLng(e.latlng)
+                .setContent(
+                    meldung +
+                    "<br>Breitengrad: " + breite +
+                    "<br>Längengrad: " + laenge
+                )
+                .openOn(karte);
+
+        });
+
+        return container;
+    }
+});
+
+karte.addControl(new KoordinatenControl());
