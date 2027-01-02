@@ -236,6 +236,48 @@ function zelle(text, fett) {
 
 // Häuser und zugehörige Kartenmarker speichern
 var hausMarkerListe = [];
+// --------------------------------
+// Zoomabhängige Anzeige der Hausnamen
+// --------------------------------
+
+// Ab welcher Zoomstufe Hausnamen angezeigt werden
+const HAUSNAMEN_AB_ZOOM = 15;
+
+function hausnamenAktualisieren() {
+
+    const zoomErreicht =
+        karte.getZoom() >= HAUSNAMEN_AB_ZOOM;
+
+    const sichtbereich = karte.getBounds();
+
+    hausMarkerListe.forEach(function(eintrag) {
+
+        const marker = eintrag.marker;
+        const tooltip = marker.getTooltip();
+
+        if (!tooltip) return;
+
+        const anzeigen =
+            zoomErreicht &&
+            sichtbereich.contains(marker.getLatLng());
+
+        // Nur bei einer Änderung neu zuordnen
+        if (tooltip.options.permanent === anzeigen) return;
+
+        const inhalt = tooltip.getContent();
+
+        const optionen = {
+            ...tooltip.options,
+            permanent: anzeigen
+        };
+
+        marker.unbindTooltip();
+        marker.bindTooltip(inhalt, optionen);
+    });
+}
+
+// Nach Zoomen oder Verschieben der Karte aktualisieren
+karte.on("moveend", hausnamenAktualisieren);
 
 async function haeuserLaden() {
     try {
@@ -261,7 +303,9 @@ async function haeuserLaden() {
 			const marker = L.marker([lat, lon], {icon: hausIcon})
 				.addTo(karte)
 				.bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
-					permanent: false,
+					permanent:
+						karte.getZoom() >= HAUSNAMEN_AB_ZOOM &&
+						karte.getBounds().contains([lat, lon]),
 					direction: "right",
 					offset: [8, 0],
 					className: "haus-label"
