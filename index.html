@@ -300,7 +300,7 @@ async function haeuserLaden() {
                 return;
             }
 
-			const marker = L.marker([lat, lon], {icon: hausIcon})
+			const marker = hausMarkerErstellen(lat, lon)
 				.addTo(karte)
 				.bindTooltip(haus.tooltip || haus.hausname || haus.adresse, {
 					permanent:
